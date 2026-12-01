@@ -1,0 +1,9 @@
+app/build/
+app/assets/*
+!app/assets/fonts/
+!app/assets/lib/
+dist/
+*.apk
+*.idsig
+*.keystore
+*.jks

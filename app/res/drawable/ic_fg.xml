@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Sun -->
+    <path android:fillColor="#DCAE55" android:pathData="M66,38m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0"/>
+    <!-- Tower (Burj Khalifa-like silhouette) -->
+    <path android:fillColor="#FFFFFF" android:pathData="M53,24 L55,24 L56,40 L58,40 L59,56 L62,56 L63,74 L45,74 L46,56 L49,56 L50,40 L52,40 Z"/>
+    <!-- Water line -->
+    <path android:fillColor="#FFFFFF" android:pathData="M34,78 L74,78 L74,81 L34,81 Z"/>
+</vector>

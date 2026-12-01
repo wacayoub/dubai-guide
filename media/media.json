@@ -1,0 +1,482 @@
+{
+ "airport": {
+  "img": "img/airport.jpg",
+  "title": "File:Dubai International Airport interior of Terminal 3, 2019, 04.jpg",
+  "lat": 25.25277778,
+  "lon": 55.36444444,
+  "credit": "Chris Olszewski",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_International_Airport_interior_of_Terminal_3,_2019,_04.jpg",
+  "bytes": 264128
+ },
+ "mediacity": {
+  "img": "img/mediacity.jpg",
+  "title": "File:Dubai Media City, Dubai Marina - Dubai - United Arab Emirates - panoramio.jpg",
+  "lat": 25.09277778,
+  "lon": 55.15277778,
+  "credit": "trolvag",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_Media_City,_Dubai_Marina_-_Dubai_-_United_Arab_Emirates_-_panoramio.jpg",
+  "bytes": 176246
+ },
+ "burj": {
+  "img": "img/burj.jpg",
+  "title": "Burj Khalifa",
+  "lat": 25.1972,
+  "lon": 55.2742,
+  "credit": "imran shahabuddin",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(worlds_tallest_building)_and_the_Dubai_skyline_(25781049892).jpg",
+  "bytes": 82861
+ },
+ "fountain": {
+  "img": "img/fountain.jpg",
+  "title": "Dubai Fountain",
+  "lat": 25.1951849,
+  "lon": 55.2750599,
+  "credit": "GinaD",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_Fountain.jpg",
+  "bytes": 109785
+ },
+ "aquarium": {
+  "img": "img/aquarium.jpg",
+  "title": "File:Dubai Mall Aquarium Christina Pravi.jpg",
+  "lat": 25.19755556,
+  "lon": 55.27841667,
+  "credit": "Pravichris",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_Mall_Aquarium_Christina_Pravi.jpg",
+  "bytes": 141423
+ },
+ "palm": {
+  "img": "img/palm.jpg",
+  "title": "Palm Jumeirah",
+  "lat": 25.11805556,
+  "lon": 55.13333333,
+  "credit": "Member of the Expedition 22 crew.",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Artificial_Archipelagos,_Dubai,_United_Arab_Emirates_ISS022-E-024940_lrg_(cropped).jpg",
+  "bytes": 243288
+ },
+ "monorail": {
+  "img": "img/monorail.jpg",
+  "title": "Palm Monorail",
+  "lat": null,
+  "lon": null,
+  "credit": "Bjoertvedt",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_Monorail_01.jpg",
+  "bytes": 178717
+ },
+ "marina": {
+  "img": "img/marina.jpg",
+  "title": "Dubai Marina",
+  "lat": 25.08135,
+  "lon": 55.144075,
+  "credit": "Norlando Pobre",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_Marina_Skyline.jpg",
+  "bytes": 220409
+ },
+ "jbr": {
+  "img": "img/jbr.jpg",
+  "title": "Jumeirah Beach Residence",
+  "lat": 25.07722222,
+  "lon": 55.13486944,
+  "credit": "pe-sa",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_Jumeirah_Beach.JPG",
+  "bytes": 199491
+ },
+ "bluewaters": {
+  "img": "img/bluewaters.jpg",
+  "title": "Bluewaters Island",
+  "lat": 25.07981,
+  "lon": 55.12206,
+  "credit": "Roxy3115",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Ain_Dubai.jpg",
+  "bytes": 149568
+ },
+ "aindubai": {
+  "img": "img/aindubai.jpg",
+  "title": "Ain Dubai",
+  "lat": 25.08011111,
+  "lon": 55.12405556,
+  "credit": "anoldent",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2022_Ain_Dubai_6_(51824167326).jpg",
+  "bytes": 164528
+ },
+ "madinat": {
+  "img": "img/madinat.jpg",
+  "title": "Madinat Jumeirah",
+  "lat": 25.13277778,
+  "lon": 55.18472222,
+  "credit": "Donaldytong",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Madinat_Jumeirah_(C).jpg",
+  "bytes": 146715
+ },
+ "fahidi": {
+  "img": "img/fahidi.jpg",
+  "title": "Al Bastakiya",
+  "lat": 25.26388889,
+  "lon": 55.3,
+  "credit": "Phil6007",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Al_Bastakiya_of_Dubai.jpg",
+  "bytes": 300508
+ },
+ "creek": {
+  "img": "img/creek.jpg",
+  "title": "Dubai Creek",
+  "lat": 25.25583333,
+  "lon": 55.31666667,
+  "credit": "Phil6007",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_view_of_Dubai_Creek.jpg",
+  "bytes": 173340
+ },
+ "abra": {
+  "img": "img/abra.jpg",
+  "title": "Abra (boat)",
+  "lat": null,
+  "lon": null,
+  "credit": "Alberto-g-rovi",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_creek-2011_(5).JPG",
+  "bytes": 252635
+ },
+ "goldsouk": {
+  "img": "img/goldsouk.jpg",
+  "title": "Dubai Gold Souk",
+  "lat": 25.27166667,
+  "lon": 55.29861111,
+  "credit": "Imre Solt",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_Gold_Souk_on_31_May_2007_Pict_1.jpg",
+  "bytes": 166668
+ },
+ "spicesouk": {
+  "img": "img/spicesouk.jpg",
+  "title": "Dubai Spice Souk",
+  "lat": 25.2675,
+  "lon": 55.297,
+  "credit": "A.Savin",
+  "license": "FAL",
+  "source": "https://commons.wikimedia.org/wiki/File:UAE_Dubai_Spice_Souq_img2_asv2018-01.jpg",
+  "bytes": 275828
+ },
+ "globalvillage": {
+  "img": "img/globalvillage.jpg",
+  "title": "Global Village (Dubai)",
+  "lat": 25.0687,
+  "lon": 55.3067,
+  "credit": "Philosographer",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Global_village_Dubai6.jpg",
+  "bytes": 145671
+ },
+ "desert": {
+  "img": "img/desert.jpg",
+  "title": "Dubai Desert Conservation Reserve",
+  "lat": 24.827,
+  "lon": 55.641,
+  "credit": "Mlewis114",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dunes_in_the_Dubai_Desert_Conservation.jpg",
+  "bytes": 244655
+ },
+ "metro": {
+  "img": "img/metro.jpg",
+  "title": "File:Dubai metro rail & station.JPG",
+  "lat": null,
+  "lon": null,
+  "credit": "Shahroozporia",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_metro_rail_%26_station.JPG",
+  "bytes": 154910
+ },
+ "tram": {
+  "img": "img/tram.jpg",
+  "title": "Dubai Tram",
+  "lat": null,
+  "lon": null,
+  "credit": "A.Savin",
+  "license": "FAL",
+  "source": "https://commons.wikimedia.org/wiki/File:UAE_Dubai_Marina_img2_asv2018-01.jpg",
+  "bytes": 201249
+ },
+ "miracle": {
+  "img": "img/miracle.jpg",
+  "title": "Dubai Miracle Garden",
+  "lat": 25.05981,
+  "lon": 55.24454,
+  "credit": "Dayneferrera",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Miracle_Garden_1.jpg",
+  "bytes": 202577
+ },
+ "kite": {
+  "img": "img/kite.jpg",
+  "title": "File:Kite Beach dusk with Burj al Arab in the background.jpg",
+  "lat": 25.2219,
+  "lon": 55.2559,
+  "credit": "MaryJaneB",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kite_Beach_dusk_with_Burj_al_Arab_in_the_background.jpg",
+  "bytes": 183187
+ },
+ "dubai": {
+  "img": "img/dubai.jpg",
+  "title": "File:Dubai Night Time (Pexels-804915).jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Zaib Azhar",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_Night_Time_(Pexels-804915).jpg",
+  "bytes": 113633
+ },
+ "atlantis": {
+  "img": "img/atlantis.jpg",
+  "title": "File:Road and monorail leading up to the Palm Atlantis Hotel - panoramio.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "ianpudsey",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Road_and_monorail_leading_up_to_the_Palm_Atlantis_Hotel_-_panoramio.jpg",
+  "bytes": 139247
+ },
+ "burjalarab": {
+  "img": "img/burjalarab.jpg",
+  "title": "File:Burj Al Arab, Dubai.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Heba Hashem",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Burj_Al_Arab,_Dubai.jpg",
+  "bytes": 177191
+ },
+ "frame": {
+  "img": "img/frame.jpg",
+  "title": "File:DONIS Dubai Frame Nighttime.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Sachimo",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:DONIS_Dubai_Frame_Nighttime.jpg",
+  "bytes": 62537
+ },
+ "view": {
+  "img": "img/view.jpg",
+  "title": "File:Palm jumeirah core.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Aheilner",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Palm_jumeirah_core.jpg",
+  "bytes": 253887
+ },
+ "moe": {
+  "img": "img/moe.jpg",
+  "title": "File:Ski Dubai,Mall of the Emirates, Dubai (Ank Kumar) 05.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Ank Kumar",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ski_Dubai,Mall_of_the_Emirates,_Dubai_(Ank_Kumar)_05.jpg",
+  "bytes": 150918
+ },
+ "ski": {
+  "img": "img/ski.jpg",
+  "title": "File:Ski Dubai Slope.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Filipe Fortes from New York, United States",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ski_Dubai_Slope.jpg",
+  "bytes": 74719
+ },
+ "ibn": {
+  "img": "img/ibn.jpg",
+  "title": "File:Ibn Battuta Mall Persian Court.JPG",
+  "lat": null,
+  "lon": null,
+  "credit": "Shahroozporia",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ibn_Battuta_Mall_Persian_Court.JPG",
+  "bytes": 283742
+ },
+ "shindagha": {
+  "img": "img/shindagha.jpg",
+  "title": "File:Shindagha Museum- Dubai.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Vaishnavi.vinodkumar",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Shindagha_Museum-_Dubai.jpg",
+  "bytes": 149316
+ },
+ "jmosque": {
+  "img": "img/jmosque.jpg",
+  "title": "File:Jumeirah Mosque Full View.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "ZI Jony",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jumeirah_Mosque_Full_View.jpg",
+  "bytes": 129952
+ },
+ "opera": {
+  "img": "img/opera.jpg",
+  "title": "File:UAE Philharmonic Orchestra at Dubai Opera House.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Xenia Baknina",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:UAE_Philharmonic_Orchestra_at_Dubai_Opera_House.jpg",
+  "bytes": 102810
+ },
+ "motf": {
+  "img": "img/motf.jpg",
+  "title": "File:Museum of the Future DNA Library-Dubai UAE-Andres Larin.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Saaremees",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Museum_of_the_Future_DNA_Library-Dubai_UAE-Andres_Larin.jpg",
+  "bytes": 179990
+ },
+ "creekharbour": {
+  "img": "img/creekharbour.jpg",
+  "title": "File:Dubai Creek Harbour, Dubai, UAE.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Lxs",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_Creek_Harbour,_Dubai,_UAE.jpg",
+  "bytes": 97637
+ },
+ "alserkal": {
+  "img": "img/alserkal.jpg",
+  "title": "File:Dubai Alserkal Avenue 2024-11-17.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Fuzheado",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_Alserkal_Avenue_2024-11-17.jpg",
+  "bytes": 215334
+ },
+ "butterfly": {
+  "img": "img/butterfly.jpg",
+  "title": "File:Dubai Butterfly Garden.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Ginevrajocosa88",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_Butterfly_Garden.jpg",
+  "bytes": 260877
+ },
+ "safari": {
+  "img": "img/safari.jpg",
+  "title": "File:Dubai Safari Main Enterence.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Engr.IkramAbbas",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_Safari_Main_Enterence.jpg",
+  "bytes": 216936
+ },
+ "img": {
+  "img": "img/img.jpg",
+  "title": "File:Velociraptor (IMG Worlds of Adventure) 1.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Jeremy Thompson",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Velociraptor_(IMG_Worlds_of_Adventure)_1.jpg",
+  "bytes": 145256
+ },
+ "citywalk": {
+  "img": "img/citywalk.jpg",
+  "title": "File:City Walk Meraas-Float4.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Lyn972",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:City_Walk_Meraas-Float4.jpg",
+  "bytes": 188690
+ },
+ "hills": {
+  "img": "img/hills.jpg",
+  "title": "File:Dubai Hills Mall Arcade.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Alaaeldahshan",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_Hills_Mall_Arcade.jpg",
+  "bytes": 194918
+ },
+ "festival": {
+  "img": "img/festival.jpg",
+  "title": "File:Festival City Dubai.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Titoni Thomas",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Festival_City_Dubai.jpg",
+  "bytes": 151740
+ },
+ "deiracc": {
+  "img": "img/deiracc.jpg",
+  "title": "File:Deira City Centre on 6 June 2007 Pict 1.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Imre Solt",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Deira_City_Centre_on_6_June_2007_Pict_1.jpg",
+  "bytes": 176706
+ },
+ "burjuman": {
+  "img": "img/burjuman.jpg",
+  "title": "File:BurJuman Metro Station 1.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Gaurav Dhwaj Khadka",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:BurJuman_Metro_Station_1.jpg",
+  "bytes": 139711
+ },
+ "dolphin": {
+  "img": "img/dolphin.jpg",
+  "title": "File:Dubai Children's City, Dolphinarium - panoramio.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Vladimir Yaitskiy",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_Children%27s_City,_Dolphinarium_-_panoramio.jpg",
+  "bytes": 238092
+ },
+ "dragon": {
+  "img": "img/dragon.jpg",
+  "title": "File:Dragon mart pano.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Challiyan",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dragon_mart_pano.jpg",
+  "bytes": 59187
+ },
+ "shopping": {
+  "img": "img/shopping.jpg",
+  "title": "File:Cloth shop in dragon mart.jpg",
+  "lat": null,
+  "lon": null,
+  "credit": "Challiyan",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cloth_shop_in_dragon_mart.jpg",
+  "bytes": 174235
+ }
+}
