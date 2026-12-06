@@ -99,6 +99,9 @@ window.PLACES = {
 /* Shopping: plans + budget items (AED per unit; tiers = economy / mid / brand on sale). Estimates. */
 window.SHOP = {
   plans: [
+    { k: "ps5", ar: "🎮 PS5 لـ FIFA (الأولوية)", where: "Sharaf DG · Mall of the Emirates أو Dubai Marina Mall · قارن Amazon.ae وNoon", when: "الأحد 13 (أو مساء الأربعاء 16)", img: "moe", color: "#1d3f8f",
+      what: "PS5 Slim مع قارئ الأقراص، ويفضَّل Bundle مع FC 26 (~2 400–2 500 AED ≈ 6 000–6 250 DH، مقابل ~7 600–8 500 DH في المغرب). + يد DualSense ثانية (~250–300 AED). لا داعي لـ Pro ولا لـ Switch. الطريق: مترو الخط الأحمر من Dubai Internet City باتجاه Centrepoint إلى محطة Mall of the Emirates (بضع محطات، ~10 د)، والمحطة موصولة بالمول بممر مكيّف. البديل: ترام إلى Dubai Marina Mall.",
+      tips: ["اطلب Tax Free عند الدفع، واسترجع 5% في المطار يوم 19 قبل الجوازات (كن هناك ~04:30)", "جهاز واحد فقط واحتفظ بالفاتورة للجمارك المغربية، وصرّح بصدق أنه للاستعمال الشخصي", "ضع الجهاز في الحقيبة اليدوية (~5–6 كغ)", "الفيشة بريطانية: غيّر الكابل في المغرب أو خذ محولاً", "PS Plus Essential ضروري للعب أونلاين، يمكن شراؤه لاحقاً", "الأسعار تقديرية: تحقق يوم الشراء"] },
     { k: "outlet", ar: "ماركات بأسعار المصنع", where: "Dubai Outlet Mall", when: "الأحد صباحاً", img: null, color: "#0e7a78",
       what: "أحذية رياضية وملابس رياضية (Nike، Adidas)، جينز وبولو وقمصان (Tommy Hilfiger، Calvin Klein). ماركات الموسم الماضي بتخفيضات 25–60% حسب الأدلة.",
       tips: ["قارن السعر الأصلي على البطاقة بالسعر بعد التخفيض", "اسأل عن تخفيض إضافي عند الصندوق", "جرّب المقاسات: المقاسات الأمريكية أكبر أحياناً"] },
@@ -114,6 +117,8 @@ window.SHOP = {
   ],
   // [name, qty, economy, mid, brand-on-sale] AED per unit
   items: [
+    ["PS5 Slim (قارئ أقراص) + FC 26", 1, 2400, 2450, 2500],
+    ["يد DualSense إضافية", 1, 250, 280, 300],
     ["حقيبة سفر كبيرة", 1, 100, 180, 350],
     ["قميص عمل", 2, 40, 80, 120],
     ["سروال عمل", 2, 60, 100, 150],
