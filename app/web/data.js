@@ -99,19 +99,19 @@ window.PLACES = {
 /* Shopping: plans + budget items (AED per unit; tiers = economy / mid / brand on sale). Estimates. */
 window.SHOP = {
   plans: [
-    { k: "ps5", ar: "🎮 PS5 لـ FIFA (الأولوية)", where: "Sharaf DG · Mall of the Emirates أو Dubai Marina Mall · قارن Amazon.ae وNoon", when: "الأحد 13 (أو مساء الأربعاء 16)", img: "moe", color: "#1d3f8f",
-      what: "PS5 Slim مع قارئ الأقراص، ويفضَّل Bundle مع FC 26 (~2 400–2 500 AED ≈ 6 000–6 250 DH، مقابل ~7 600–8 500 DH في المغرب). + يد DualSense ثانية (~250–300 AED). لا داعي لـ Pro ولا لـ Switch. الطريق: مترو الخط الأحمر من Dubai Internet City باتجاه Centrepoint إلى محطة Mall of the Emirates (بضع محطات، ~10 د)، والمحطة موصولة بالمول بممر مكيّف. البديل: ترام إلى Dubai Marina Mall.",
-      tips: ["اطلب Tax Free عند الدفع، واسترجع 5% في المطار يوم 19 قبل الجوازات (كن هناك ~04:30)", "جهاز واحد فقط واحتفظ بالفاتورة للجمارك المغربية، وصرّح بصدق أنه للاستعمال الشخصي", "ضع الجهاز في الحقيبة اليدوية (~5–6 كغ)", "الفيشة بريطانية: غيّر الكابل في المغرب أو خذ محولاً", "PS Plus Essential ضروري للعب أونلاين، يمكن شراؤه لاحقاً", "الأسعار تقديرية: تحقق يوم الشراء"] },
-    { k: "outlet", ar: "ماركات بأسعار المصنع", where: "Dubai Outlet Mall", when: "الأحد صباحاً", img: null, color: "#0e7a78",
+    { k: "ps5", ar: "🎮 PS5 لـ FIFA (الأولوية)", where: "Sharaf DG · Mall of the Emirates أو Dubai Marina Mall · قارن Amazon.ae وNoon", when: "مساء الاثنين 14", img: "moe", color: "#1d3f8f",
+      what: "PS5 Slim مع قارئ الأقراص، ويفضَّل Bundle مع FC 26 (~2 400–2 500 AED ≈ 6 000–6 250 DH، مقابل ~7 600–8 500 DH في المغرب). + يد DualSense ثانية (~250–300 AED). لا داعي لـ Pro ولا لـ Switch. الطريق: ترام إلى Sobha Realty، ثم الخط الأحمر باتجاه Centrepoint إلى محطة Mall of the Emirates (موصولة بالمول). العودة بالتاكسي مع الجهاز (~15 د).",
+      tips: ["اطلب Tax Free عند الدفع، واسترجع 5% في المطار يوم 19 قبل الجوازات (التسجيل 03:00)", "جهاز واحد فقط واحتفظ بالفاتورة للجمارك المغربية، وصرّح بصدق أنه للاستعمال الشخصي", "ضع الجهاز في الحقيبة اليدوية (~5–6 كغ)", "الفيشة بريطانية: غيّر الكابل في المغرب أو خذ محولاً", "PS Plus Essential ضروري للعب أونلاين، يمكن شراؤه لاحقاً", "الأسعار تقديرية: تحقق يوم الشراء"] },
+    { k: "outlet", ar: "ماركات بأسعار المصنع", where: "Dubai Outlet Mall", when: "الأحد بعد الظهر", img: null, color: "#0e7a78",
       what: "أحذية رياضية وملابس رياضية (Nike، Adidas)، جينز وبولو وقمصان (Tommy Hilfiger، Calvin Klein). ماركات الموسم الماضي بتخفيضات 25–60% حسب الأدلة.",
       tips: ["قارن السعر الأصلي على البطاقة بالسعر بعد التخفيض", "اسأل عن تخفيض إضافي عند الصندوق", "جرّب المقاسات: المقاسات الأمريكية أكبر أحياناً"] },
-    { k: "dragon", ar: "الأرخص: حقيبة وأغراض", where: "Dragon Mart", when: "الأحد بعد الظهر", img: "dragon", color: "#a27a12",
+    { k: "dragon", ar: "الأرخص: حقيبة وأغراض", where: "Dragon Mart", when: "الأحد صباحاً (أول محطة)", img: "dragon", color: "#a27a12",
       what: "حقيبة سفر كبيرة (من ~100 AED)، إكسسوارات، ساعات عادية، أغراض صغيرة وهدايا بالجملة.",
       tips: ["افحص العجلات والسحّاب والمقبض قبل الدفع", "فاوض: ابدأ بنصف السعر في المحلات الصغيرة", "لا تشترِ ماركات مقلدة"] },
-    { k: "moe", ar: "مولات وعروض مهرجان التسوق", where: "Mall of the Emirates · Ibn Battuta · Dubai Marina Mall", when: "أي مساء (اختياري)", img: "moe", color: "#2f6fb0",
+    { k: "moe", ar: "مولات وعروض مهرجان التسوق", where: "Mall of the Emirates · Ibn Battuta · Dubai Marina Mall", when: "مساء الاثنين (مع PS5)", img: "moe", color: "#2f6fb0",
       what: "قمصان وسراويل عمل من سلاسل بأسعار متوسطة، عروض مهرجان دبي للتسوق (4 ديسمبر – 17 يناير). Carrefour للتمر والعطور الرخيصة.",
       tips: ["التخفيضات الكبرى للمهرجان تبدأ عادة لاحقاً في ديسمبر؛ العروض خلال رحلتك تختلف حسب المحل", "Dubai Marina Mall على خط الترام: الأسهل بعد العمل"] },
-    { k: "souk", ar: "الهدايا: عطور، عود، تمر، زعفران", where: "سوق التوابل · سوق نايف · سوق العطور في ديرة · القرية العالمية", when: "الخميس والجمعة مساءً", img: "spicesouk", color: "#b0472f",
+    { k: "souk", ar: "الهدايا: عطور، عود، تمر، زعفران", where: "سوق التوابل · سوق نايف · سوق العطور في ديرة · القرية العالمية", when: "الخميس مساءً (ديرة) · الأحد (القرية العالمية)", img: "spicesouk", color: "#b0472f",
       what: "زعفران وبهارات وبخور من سوق التوابل، عود وعطور عربية، تمر من Carrefour أو الأسواق، تذكارات من القرية العالمية.",
       tips: ["قارن بين 2–3 محلات قبل الشراء", "زعفران رخيص جداً قد يكون مغشوشاً", "اطلب تغليفاً محكماً للعطور في الحقيبة"] }
   ],
@@ -140,92 +140,91 @@ window.SHOP = {
 
 /* tag: off = رسمي، ver = يحتاج تحقق، est = تقدير، opt = اختياري (خطة B)، co = على الشركة */
 window.DAYS = [
-  { id: "sun", date: "2026-12-13", label: "الأحد", dm: "13 ديسمبر", title: "يوم التسوق", sub: "Dubai Outlet Mall · Dragon Mart · Marina", hero: "shopping", cost: 460, shop: true,
-    intro: "يوم كامل بلا عمل للتسوق: ماركات بأسعار المصنع في Dubai Outlet Mall، ثم حقيبة وأغراض رخيصة في Dragon Mart، ثم المساء في المارينا. ميزانية المشتريات منفصلة: افتح «خطة التسوق».",
+  { id: "sun", date: "2026-12-13", label: "الأحد", dm: "13 ديسمبر", title: "الشرق البعيد: تسوق وقرية عالمية", sub: "Dragon Mart · Dubai Outlet Mall · Global Village", hero: "shopping", cost: 525, shop: true,
+    intro: "اليوم الحر الوحيد، فخصصناه لأبعد منطقة: الأماكن الثلاثة قريبة من بعضها شرق دبي (15–20 د بالتاكسي بين كل واحد). الترتيب جغرافي: Dragon Mart ← Outlet Mall ← القرية العالمية ← الفندق. تاكسي طوال اليوم، لا مترو قريب.",
     stops: [
       { t: "02:00", p: "dxb", title: "الهبوط في مطار دبي", desc: "الجوازات والأمتعة 45–75 دقيقة.", move: "—", dur: "1–1.5 س" },
-      { t: "03:15", p: "hotel", title: "تاكسي إلى الفندق وتسجيل الدخول", desc: "موقف تاكسي RTA الرسمي. لا مترو قبل 08:00 يوم الأحد. ليلة 12 ديسمبر مدفوعة، فالغرفة جاهزة إذا أبلغت الفندق.", move: "تاكسي 30–35 د", dur: "35 د", cost: 120, tag: "est" },
-      { t: "10:00", p: "hotel", title: "فطور الفندق", desc: "نَم حتى 09:30 تقريباً: الفطور حتى 10:30. خذ حقيبة ظهر فارغة للمشتريات.", move: "—", dur: "40 د", cost: 0 },
-      { t: "10:45", p: "outlet", title: "تاكسي إلى Dubai Outlet Mall", desc: "يفتح 10:00. لا مترو قريب: بالمترو + الحافلة 66 يستغرق 1.5–2 ساعة، فالتاكسي أوفر للوقت.", move: "تاكسي 35–40 د", dur: "40 د", cost: 85, tag: "est" },
-      { t: "11:25", p: "outlet", title: "ماركات بأسعار المصنع", desc: "رياضة وأحذية (Nike وAdidas)، جينز وبولو (Tommy Hilfiger وCalvin Klein) بتخفيضات 25–60% حسب الأدلة. ابدأ بالأحذية الرياضية والملابس الأساسية.", move: "مشي", dur: "2 س 20 د", cost: 0 },
-      { t: "13:45", p: "outlet", title: "غداء في ساحة الطعام", desc: "استراحة وسط التسوق.", move: "—", dur: "45 د", cost: 45, tag: "est" },
-      { t: "14:35", p: "dragon", title: "تاكسي إلى Dragon Mart", desc: "أرخص مكان للحقائب (من ~100 AED) والإكسسوارات. الجودة متفاوتة: افحص العجلات والسحّاب.", move: "تاكسي 20–25 د", dur: "25 د", cost: 40, tag: "est" },
-      { t: "15:00", p: "dragon", title: "الحقيبة والأغراض الرخيصة", desc: "المبنى طوله أكثر من كيلومتر: ركّز على قسم الحقائب. اشترِ الحقيبة هنا وضع فيها مشتريات الصباح. فاوض على السعر.", move: "مشي", dur: "1 س 45 د", cost: 0 },
-      { t: "16:50", p: "hotel", title: "تاكسي إلى الفندق", desc: "زحمة آخر النهار. ضع المشتريات في الغرفة وارتح ساعة.", move: "تاكسي 45–55 د", dur: "1 س 55 د", cost: 90, tag: "est" },
-      { t: "18:45", p: "sobha", title: "شراء بطاقة Nol Gold", desc: "ترام إلى محطة Dubai Marina، ومنها مكتب تذاكر مترو Sobha Realty. البطاقة ~25 AED، والشحن 100.", move: "ترام Gold 15 د", dur: "30 د", cost: 25, tag: "co" },
-      { t: "19:15", p: "marinamall", title: "Marina Walk وMarina Mall وعشاء", desc: "ممشى المارينا ليلاً على مهلك، صور اليخوت والأبراج، ثم عشاء: ساحة طعام Marina Mall (25–40) أو Zaroob أو Pickl. انظر «أين آكل؟».", move: "مشي", dur: "2 س 30 د", cost: 80, tag: "est" },
-      { t: "21:45", p: "hotel", title: "العودة ونوم مبكر", desc: "ترام Dubai Marina Mall ← Media City.", move: "ترام Gold", dur: "25 د", cost: 6, tag: "co" },
-      { t: "10:45", p: "moe", title: "بديل أقرب: Mall of the Emirates", desc: "بدل Outlet Mall إذا أردت يوماً أقل تنقلاً: 15 د بالتاكسي، Carrefour وسلاسل بأسعار متوسطة وعروض مهرجان التسوق.", move: "تاكسي 15 د", dur: "4 س", cost: 50, tag: "opt" }
+      { t: "03:15", p: "hotel", title: "تاكسي إلى الفندق وتسجيل الدخول", desc: "موقف تاكسي RTA الرسمي. لا مترو قبل 08:00 يوم الأحد. ليلة 12 ديسمبر محجوزة، فالغرفة جاهزة إذا أبلغت الفندق بوصولك المتأخر.", move: "تاكسي 30–35 د", dur: "35 د", cost: 120, tag: "est" },
+      { t: "10:00", p: "hotel", title: "فطور الفندق", desc: "نَم حتى 09:30 تقريباً. خذ حقيبة ظهر للمشتريات الصغيرة.", move: "—", dur: "45 د", cost: 0 },
+      { t: "11:00", p: "dragon", title: "تاكسي إلى Dragon Mart", desc: "أبعد نقطة أولاً، ثم نقترب من الفندق خلال اليوم.", move: "تاكسي 35–40 د", dur: "40 د", cost: 90, tag: "est" },
+      { t: "11:40", p: "dragon", title: "🧳 الحقيبة الكبيرة", desc: "أرخص مكان للحقائب (من ~100 AED). خذ حقيبة 28–30 إنش بعجلات 360°، وافحص العجلات والسحّاب والمقبض. فاوض. ستحمل فيها مشتريات بقية اليوم.", move: "مشي", dur: "1 س 30 د", cost: 0 },
+      { t: "13:15", p: "outlet", title: "تاكسي إلى Dubai Outlet Mall", desc: "", move: "تاكسي 15–20 د", dur: "20 د", cost: 40, tag: "est" },
+      { t: "13:35", p: "outlet", title: "غداء ثم ماركات بأسعار المصنع", desc: "غداء في ساحة الطعام، ثم 👕 الأحذية الرياضية والملابس (Nike، Adidas، Tommy Hilfiger، Calvin Klein) بتخفيضات الموسم الماضي. اطلب Tax Free للفواتير فوق 250 AED.", move: "مشي", dur: "2 س 45 د", cost: 45, tag: "est" },
+      { t: "16:20", p: "gv", title: "تاكسي إلى القرية العالمية", desc: "⚠️ تحقق من مواعيد الفتح يوم الأحد (تفتح عادةً حوالي 16:00).", move: "تاكسي ~15 د", dur: "20 د", cost: 40, tag: "est" },
+      { t: "16:40", p: "gv", title: "القرية العالمية: جولة وعشاء", desc: "الأجنحة، أكل من الأكشاك، وهدايا إضافية إن أردت (دلة قهوة، الاسم بالخط العربي، جلد). فاوض دائماً.", move: "مشي", dur: "4 س 30 د", cost: 110, tag: "est" },
+      { t: "21:15", p: "hotel", title: "العودة ونوم مبكر", desc: "العمل غداً 08:00.", move: "تاكسي 25–30 د", dur: "30 د", cost: 80, tag: "est" }
     ]},
-  { id: "mon", date: "2026-12-14", label: "الاثنين", dm: "14 ديسمبر", title: "JBR وبلوواترز", sub: "The Walk · Bluewaters · Marina", hero: "jbr", cost: 120,
-    intro: "أول يوم عمل. المساء على البحر: ممشى JBR، ثم الجسر إلى Bluewaters تحت عين دبي (مغلقة مؤقتاً حسب التقارير، لكنها تُرى من الخارج).",
+  { id: "mon", date: "2026-12-14", label: "الاثنين", dm: "14 ديسمبر", title: "مول الإمارات (PS5)", sub: "Nol Gold · Mall of the Emirates · Ski Dubai", hero: "moe", cost: 148, shop: true,
+    intro: "أول يوم عمل. قدّم الحلويات المغربية للفريق. المساء في أقرب مول: شراء PS5 والشوكولاتة، ثم العودة مبكراً بالتاكسي مع الجهاز.",
     stops: [
-      { t: "06:45", p: "hotel", title: "فطور", desc: "", move: "—", dur: "40 د", cost: 0 },
-      { t: "07:40", p: "office", title: "مشي إلى العمل", desc: "عبر Al Burooj St. العمل 08:00–18:00.", move: "مشي 400 م", dur: "5 د", cost: 0 },
+      { t: "06:45", p: "hotel", title: "فطور", desc: "خذ معك علبة الحلويات المغربية للمكتب.", move: "—", dur: "40 د", cost: 0 },
+      { t: "07:40", p: "office", title: "مشي إلى العمل", desc: "عبر Al Burooj St. العمل 08:00–18:00. 🍪 قدّم الحلويات المغربية للفريق.", move: "مشي 400 م", dur: "5 د", cost: 0 },
       { t: "12:30", p: "falafel", title: "غداء: Operation: Falafel", desc: "راب فلافل. CNBC Building C7.", move: "مشي 6 د", dur: "45 د", cost: 35, tag: "est" },
-      { t: "18:05", p: "jbr", title: "ترام إلى JBR 1", desc: "مشي 7 د إلى محطة Media City + انتظار الترام.", move: "ترام Gold", dur: "30 د", cost: 6, tag: "co" },
-      { t: "18:35", p: "jbr", title: "The Walk وشاطئ JBR", desc: "ممشى المطاعم والشاطئ ليلاً، وقت للصور على الرمل.", move: "مشي", dur: "1 س", cost: 0 },
-      { t: "19:35", p: "bluewaters", title: "الجسر إلى Bluewaters", desc: "الجسر 10–15 د مشياً، ثم الجزيرة وإطلالة المارينا وعين دبي من الأسفل.", move: "مشي 10–15 د", dur: "1 س", cost: 0 },
-      { t: "20:00", p: "aindubai", title: "ركوب عين دبي (إن أُعيد فتحها)", desc: "خطة B. مغلقة مؤقتاً منذ مارس 2026 حسب التقارير: تحقق في aindubai.com قبل الذهاب.", move: "—", dur: "45 د", cost: 145, tag: "opt" },
-      { t: "20:35", p: "jbr", title: "عشاء في JBR أو Bluewaters", desc: "Bluewaters غالية: الأوفر Operation: Falafel على The Walk (30–45). انظر «أين آكل؟».", move: "—", dur: "1 س", cost: 85, tag: "est" },
-      { t: "21:40", p: "hotel", title: "العودة للفندق", desc: "مشي إلى ترام JBR 2 ← Media City.", move: "ترام Gold", dur: "40 د", cost: 6, tag: "co" }
+      { t: "18:05", p: "sobha", title: "ترام إلى Sobha Realty وشراء Nol Gold", desc: "ترام من Media City إلى محطة Dubai Marina، ثم مكتب تذاكر مترو Sobha Realty: بطاقة Nol Gold ~25 AED + شحن 100.", move: "ترام Gold 15 د", dur: "30 د", cost: 25, tag: "co" },
+      { t: "18:35", p: "moe", title: "مترو إلى Mall of the Emirates", desc: "الخط الأحمر باتجاه Centrepoint حتى محطة Mall of the Emirates، والمحطة موصولة بالمول بممر.", move: "مترو Gold", dur: "15 د", cost: 8, tag: "co" },
+      { t: "18:50", p: "moe", title: "🎮 PS5 + يد ثانية", desc: "Sharaf DG: PS5 Slim مع قارئ الأقراص، ويفضَّل Bundle مع FC 26، + DualSense. قارن السعر مع Amazon.ae وNoon على هاتفك. اطلب Tax Free واحتفظ بالفاتورة للجمارك.", move: "مشي", dur: "45 د", cost: 0 },
+      { t: "19:35", p: "moe", title: "🐪 Carrefour: شوكولاتة الهدايا", desc: "Al Nassma (حليب الناقة) وعلبة Samha. قارن مع Spinneys إن مررت به.", move: "مشي", dur: "30 د", cost: 0 },
+      { t: "20:05", p: "moe", title: "عشاء ومشاهدة Ski Dubai", desc: "ساحة الطعام (25–40)، ثم واجهة Ski Dubai الزجاجية.", move: "مشي", dur: "1 س", cost: 45, tag: "est" },
+      { t: "21:05", p: "hotel", title: "العودة للفندق بالتاكسي", desc: "مع علبة PS5 التاكسي أريح من المترو.", move: "تاكسي ~15 د", dur: "20 د", cost: 35, tag: "est" }
     ]},
-  { id: "tue", date: "2026-12-15", label: "الثلاثاء", dm: "15 ديسمبر", title: "برج خليفة ووسط المدينة", sub: "Dubai Mall · Fountain · At The Top", hero: "burj", cost: 308,
-    intro: "أهم ليلة في الرحلة: حوض دبي مول، عرض النافورة، ثم قمة برج خليفة ليلاً في وقت خارج الذروة.",
+  { id: "tue", date: "2026-12-15", label: "الثلاثاء", dm: "15 ديسمبر", title: "JBR وبلوواترز والمارينا", sub: "The Walk · Bluewaters · Marina Walk", hero: "jbr", cost: 132,
+    intro: "أقرب منطقة للفندق، كلها بالترام والمشي: ممشى JBR والشاطئ، الجسر إلى Bluewaters تحت عين دبي، ثم ممشى المارينا ليلاً.",
     stops: [
       { t: "12:30", p: "taqado", title: "غداء: Taqado", desc: "Burrito Bowl.", move: "مشي 8 د", dur: "45 د", cost: 50, tag: "est" },
-      { t: "18:05", p: "bkmetro", title: "ترام + مترو إلى برج خليفة", desc: "ترام إلى Dubai Marina، ثم الخط الأحمر من Sobha Realty باتجاه Centrepoint. عربة Gold في مقدمة القطار.", move: "ترام + مترو Gold", dur: "1 س", cost: 15, tag: "co" },
-      { t: "19:05", p: "mall", title: "حوض دبي مول", desc: "من المترو ممر مكيّف طويل إلى المول (10–15 د مشياً). الحوض الكبير مجاناً من المول، وقت للصور.", move: "مشي", dur: "40 د", cost: 0 },
-      { t: "19:20", p: "mall", last: "20:15", title: "Dubai Aquarium & Underwater Zoo", desc: "خطة B: النفق وحديقة الحيوانات المائية. إن أخذتها فشاهد النافورة 21:30 بدل 20:00.", move: "—", dur: "1 س", cost: 169, tag: "opt" },
-      { t: "19:45", p: "fountain", title: "عرض النافورة", desc: "خذ مكاناً قبل العرض بـ 10 د (Burj Park أو جسر سوق البحار). عرض 20:00 ثم صور البرج.", move: "مشي", dur: "35 د", cost: 0 },
-      { t: "20:30", p: "burj", fix: 1, title: "At The Top 124/125", desc: "احجز وقت 20:30 (كن عند المدخل في الطابق LG قبل 15 د). الطابور والمصعد والصور تأخذ ساعة وربع.", move: "مدخل من دبي مول", dur: "1 س 15 د", cost: 173, tag: "ver" },
-      { t: "21:45", p: "soukbahar", title: "عشاء وعرض 22:00", desc: "الأوفر والأسرع: ساحة طعام دبي مول (25–40). عرض النافورة 22:00 من الخارج.", move: "مشي", dur: "1 س", cost: 85, tag: "est" },
-      { t: "22:45", p: "hotel", title: "العودة للفندق", desc: "مترو أحمر ← Sobha Realty ← ترام. آخر مترو حوالي منتصف الليل: لا تتأخر بعد 23:00.", move: "مترو + ترام Gold", dur: "60 د", cost: 15, tag: "co" }
+      { t: "18:05", p: "jbr", title: "ترام إلى JBR 1", desc: "مشي 7 د إلى محطة Media City + انتظار الترام.", move: "ترام Gold", dur: "25 د", cost: 6, tag: "co" },
+      { t: "18:30", p: "jbr", title: "The Walk وشاطئ JBR", desc: "ممشى المطاعم والشاطئ ليلاً، وقت للصور على الرمل.", move: "مشي", dur: "1 س", cost: 0 },
+      { t: "19:30", p: "bluewaters", title: "الجسر إلى Bluewaters", desc: "الجسر 10–15 د مشياً، ثم الجزيرة وعين دبي من الأسفل.", move: "مشي 10–15 د", dur: "50 د", cost: 0 },
+      { t: "19:45", p: "aindubai", title: "ركوب عين دبي (إن أُعيد فتحها)", desc: "خطة B. مغلقة مؤقتاً منذ مارس 2026 حسب التقارير: تحقق في aindubai.com.", move: "—", dur: "45 د", cost: 145, tag: "opt" },
+      { t: "20:20", p: "marinamall", title: "Marina Walk وعشاء", desc: "عودة مشياً أو تاكسي قصير إلى ممشى المارينا: اليخوت والأبراج المضاءة. عشاء: ساحة طعام Marina Mall (25–40) أو Zaroob أو Pickl.", move: "مشي أو تاكسي قصير", dur: "1 س 30 د", cost: 70, tag: "est" },
+      { t: "21:50", p: "hotel", title: "العودة للفندق", desc: "ترام Dubai Marina Mall ← Media City.", move: "ترام Gold", dur: "20 د", cost: 6, tag: "co" }
     ]},
-  { id: "wed", date: "2026-12-16", label: "الأربعاء", dm: "16 ديسمبر", title: "النخلة وبرج العرب", sub: "The View · Atlantis · Souk Madinat", hero: "view", cost: 335,
-    intro: "النخلة انتقلت إلى هنا لأن الأحد صار للتسوق. اخرج من العمل في 18:00 تماماً: آخر دخول إلى The View حوالي 19:30. ثم أتلانتس ليلاً، وعشاء في سوق مدينة جميرا أمام برج العرب.",
+  { id: "wed", date: "2026-12-16", label: "الأربعاء", dm: "16 ديسمبر", title: "النخلة وبرج العرب", sub: "The View · Atlantis · Souk Madinat", hero: "view", cost: 341,
+    intro: "منطقة قريبة جنوب الفندق. اخرج من العمل في 18:00 تماماً: آخر دخول إلى The View حوالي 19:30. ثم أتلانتس ليلاً، وعشاء في سوق مدينة جميرا أمام برج العرب.",
     stops: [
       { t: "12:30", p: "kaak", title: "غداء: Kaak Al Manara", desc: "الكعك اللبناني.", move: "مشي 6 د", dur: "45 د", cost: 40, tag: "est" },
-      { t: "18:05", p: "gateway", title: "إلى Palm Gateway", desc: "حوالي 1 كم: مشياً 12–15 د، أو ترام محطة واحدة (Media City ← Palm Jumeirah) ثم الممر إلى المونوريل.", move: "ترام Gold", dur: "25 د", cost: 6, tag: "co" },
-      { t: "18:30", p: "nakheel", title: "مونوريل إلى Nakheel Mall", desc: "اسأل في الشباك عن تذكرة تشمل النزول في Nakheel Mall ثم الإكمال إلى Atlantis.", move: "مونوريل", dur: "20 د", cost: 20, tag: "est" },
-      { t: "19:00", p: "view", fix: 1, last: "19:30", title: "The View at The Palm", desc: "احجز وقت 19:00 مسبقاً. إطلالة النخلة مضاءة ليلاً، خذ وقتك للصور.", move: "مدخل من المول", dur: "1 س", cost: 105, tag: "ver" },
+      { t: "18:05", p: "gateway", title: "إلى Palm Gateway", desc: "ترام محطة واحدة (Media City ← Palm Jumeirah) ثم الممر إلى المونوريل، أو مشياً 12–15 د.", move: "ترام Gold", dur: "25 د", cost: 6, tag: "co" },
+      { t: "18:30", p: "nakheel", title: "مونوريل إلى Nakheel Mall", desc: "اسأل عن تذكرة تشمل النزول في Nakheel Mall ثم الإكمال إلى Atlantis.", move: "مونوريل", dur: "20 د", cost: 20, tag: "est" },
+      { t: "19:00", p: "view", fix: 1, last: "19:30", title: "The View at The Palm", desc: "⚠️ احجز وقت 19:00 مسبقاً. النخلة مضاءة ليلاً.", move: "مدخل من المول", dur: "1 س", cost: 105, tag: "ver" },
       { t: "20:05", p: "atlantis", title: "أتلانتس ليلاً", desc: "مونوريل Nakheel Mall ← Atlantis، ثم الواجهة المضاءة والصور.", move: "مونوريل 5 د", dur: "50 د", cost: 20, tag: "est" },
-      { t: "21:00", p: "madinat", title: "سوق مدينة جميرا وعشاء", desc: "تاكسي، ثم السوق والقنوات وإطلالة برج العرب. المطاعم هنا أغلى قليلاً.", move: "تاكسي 15–20 د", dur: "1 س 30 د", cost: 115, tag: "est" },
+      { t: "21:00", p: "madinat", title: "سوق مدينة جميرا وعشاء", desc: "السوق والقنوات وإطلالة برج العرب. المطاعم هنا أغلى قليلاً.", move: "تاكسي 15–20 د", dur: "1 س 30 د", cost: 115, tag: "est" },
       { t: "22:35", p: "hotel", title: "العودة للفندق", desc: "", move: "تاكسي 15–20 د", dur: "20 د", cost: 35, tag: "est" },
-      { t: "21:00", p: "kite", title: "بديل: Kite Beach", desc: "بدل سوق مدينة جميرا: شاطئ ومطاعم أرخص وإطلالة برج العرب.", move: "تاكسي 20 د", dur: "1 س", cost: 75, tag: "opt" },
-      { t: "18:20", p: "miracle", title: "بديل: Dubai Miracle Garden", desc: "بدل جميرا. تاكسي ذهاب وإياب حوالي 70.", move: "تاكسي", dur: "2.5 س", cost: 170, tag: "opt" }
+      { t: "21:00", p: "kite", title: "بديل: Kite Beach", desc: "بدل سوق مدينة جميرا: شاطئ ومطاعم أرخص وإطلالة برج العرب.", move: "تاكسي 20 د", dur: "1 س", cost: 75, tag: "opt" }
     ]},
-  { id: "thu", date: "2026-12-17", label: "الخميس", dm: "17 ديسمبر", title: "دبي القديمة", sub: "Al Fahidi · Abra · Souks · Al Seef", hero: "fahidi", cost: 127,
-    intro: "الوجه التاريخي للمدينة: أزقة الفهيدي، عبور الخور بالعبرة بـ 1 AED، أسواق التوابل والذهب، ثم عشاء في السيف.",
+  { id: "thu", date: "2026-12-17", label: "الخميس", dm: "17 ديسمبر", title: "إطار دبي ودبي القديمة", sub: "Dubai Frame · Gold Souk · Souks · Abra · Al Seef", hero: "fahidi", cost: 221, shop: true,
+    intro: "أبعد منطقة في أيام العمل، وكلها متجاورة: إطار دبي ثم أسواق ديرة (الذهب والعطور والتوابل) ثم العبرة إلى الفهيدي والسيف. اطلب القلادة مع التوصيل إلى الفندق يوم الجمعة، فلا تعود إلى ديرة.",
     stops: [
       { t: "12:30", p: "joga", title: "غداء: Joga", desc: "Balanced Bowl أو راب.", move: "مشي 7 د", dur: "45 د", cost: 45, tag: "est" },
-      { t: "18:05", p: "ghubaiba", title: "ترام + مترو إلى الغبيبة", desc: "ترام ← Sobha Realty ← الأحمر إلى BurJuman ← الأخضر إلى Al Ghubaiba.", move: "ترام + مترو Gold", dur: "65 د", cost: 15, tag: "co" },
-      { t: "19:10", p: "fahidi", title: "حي الفهيدي وسوق بر دبي", desc: "أزقة البستكية وأبراج الرياح، على مهلك مع الصور.", move: "مشي", dur: "1 س 10 د", cost: 0 },
-      { t: "20:20", p: "abraBD", title: "العبرة إلى ديرة", desc: "قارب خشبي تقليدي. انتظار بضع دقائق حتى يمتلئ.", move: "عبرة", dur: "15 د", cost: 1, tag: "off" },
-      { t: "20:35", p: "spicesouk", title: "سوق التوابل", desc: "زعفران وبهارات. فاوض.", move: "مشي", dur: "35 د", cost: 0 },
-      { t: "21:10", p: "goldsouk", title: "سوق الذهب", desc: "", move: "مشي", dur: "25 د", cost: 0 },
-      { t: "21:10", p: "naif", title: "بديل: سوق نايف", desc: "بدل سوق الذهب إن أردت التسوق الرخيص: عبايات، عطور، ملابس وهدايا. 10 د مشياً من سوق التوابل. فاوض دائماً. العودة إلى محطة العبرة حوالي 12 د مشياً.", move: "مشي 10 د", dur: "35 د", cost: 0, tag: "opt" },
-      { t: "21:40", p: "abraDeira", title: "العبرة عودة", desc: "", move: "عبرة", dur: "15 د", cost: 1, tag: "off" },
-      { t: "21:55", p: "alseef", title: "عشاء في السيف", desc: "مشي على الخور 10–15 د. أو الأشهر والأرخص: Al Ustad Special Kabab (منذ 1978) قرب الفهيدي، 40–70. انظر «أين آكل؟».", move: "مشي", dur: "50 د", cost: 80, tag: "est" },
-      { t: "22:45", p: "hotel", title: "العودة للفندق", desc: "الأخضر ← BurJuman ← الأحمر ← Sobha Realty ← ترام. آخر مترو حوالي منتصف الليل: إن تأخرت بعد 22:45 فتاكسي (~70 AED).", move: "مترو + ترام Gold", dur: "70 د", cost: 15, tag: "co" }
+      { t: "18:05", p: "maxmetro", title: "ترام + مترو إلى Max", desc: "ترام ← Sobha Realty ← الأحمر باتجاه Centrepoint إلى Max، ثم مشي 10–15 د إلى البوابة 4.", move: "ترام + مترو Gold", dur: "1 س 5 د", cost: 15, tag: "co" },
+      { t: "19:10", p: "frame", last: "20:30", title: "إطار دبي", desc: "الجسر الزجاجي في الأعلى والمنظر على دبي القديمة والجديدة.", move: "—", dur: "1 س", cost: 50, tag: "ver" },
+      { t: "20:15", p: "goldsouk", title: "تاكسي إلى سوق الذهب", desc: "", move: "تاكسي 15–20 د", dur: "20 د", cost: 25, tag: "est" },
+      { t: "20:35", p: "goldsouk", title: "🥇 اطلب قلادة الاسم", desc: "عيار 18، حوالي 2 غ. سعر الغرام ثابت حسب السوق: فاوض على أجرة الصنعة فقط. اطلب فاتورة بالوزن والعيار، والتوصيل إلى الفندق يوم الجمعة.", move: "مشي", dur: "30 د", cost: 0 },
+      { t: "21:05", p: "spicesouk", title: "🧴 سوق العطور وسوق التوابل", desc: "العطور المركّبة ودهن العود (فاوض 30–50%)، والزعفران (الرخيص جداً قد يكون مغشوشاً).", move: "مشي 5 د", dur: "40 د", cost: 0 },
+      { t: "21:45", p: "abraDeira", title: "العبرة إلى بر دبي", desc: "قارب خشبي تقليدي.", move: "عبرة", dur: "10 د", cost: 1, tag: "off" },
+      { t: "21:55", p: "alseef", title: "الفهيدي والسيف وعشاء", desc: "مشي قصير في أزقة الفهيدي، ثم عشاء في السيف، أو Al Ustad Special Kabab (40–70) الأرخص والأشهر.", move: "مشي", dur: "50 د", cost: 70, tag: "est" },
+      { t: "22:45", p: "hotel", title: "العودة للفندق وترتيب الحقائب", desc: "الأخضر ← BurJuman ← الأحمر ← Sobha Realty ← ترام (70 د). آخر مترو حوالي منتصف الليل: إن تأخرت فتاكسي (~70 AED). ابدأ ترتيب الحقائب الليلة.", move: "مترو + ترام Gold", dur: "70 د", cost: 15, tag: "co" }
     ]},
-  { id: "fri", date: "2026-12-18", label: "الجمعة", dm: "18 ديسمبر", title: "إطار دبي والقرية العالمية", sub: "Dubai Frame · Global Village · ليلة بيضاء", hero: "globalvillage", cost: 355,
-    intro: "آخر يوم عمل، ثم ليلة بلا نوم: إطار دبي، القرية العالمية حتى منتصف الليل، الفندق، ثم المطار. جهّز حقيبتك صباحاً.",
+  { id: "fri", date: "2026-12-18", label: "الجمعة", dm: "18 ديسمبر", title: "برج خليفة ودبي مول", sub: "Dubai Mall · Fountain · At The Top · نوم مبكر", hero: "burj", cost: 358, shop: true,
+    intro: "آخر يوم عمل. مساء خفيف في وسط المدينة ثم عودة بالتاكسي ونوم مبكر، لأن الطائرة السبت 07:00. القلادة تصل إلى الفندق.",
     stops: [
-      { t: "06:30", p: "hotel", title: "فطور وتجهيز الحقيبة", desc: "اترك الحقيبة في الغرفة؛ الحجز حتى ظهر 19 ديسمبر.", move: "—", dur: "—", cost: 0 },
+      { t: "06:30", p: "hotel", title: "فطور", desc: "", move: "—", dur: "40 د", cost: 0 },
       { t: "12:30", p: "circle", title: "غداء: Circle Cafe", desc: "Sandwich & Side أو طبق.", move: "مشي 6 د", dur: "45 د", cost: 55, tag: "est" },
-      { t: "18:05", p: "maxmetro", title: "ترام + مترو إلى Max", desc: "ثم مشي 10–15 د (أو حافلة F09) إلى البوابة 4.", move: "ترام + مترو Gold", dur: "1 س 5 د", cost: 15, tag: "co" },
-      { t: "19:10", p: "frame", last: "20:30", title: "إطار دبي", desc: "الجسر الزجاجي في الأعلى والصور. آخر دخول حوالي 20:30.", move: "—", dur: "1 س 10 د", cost: 50, tag: "ver" },
-      { t: "20:25", p: "gv", title: "تاكسي إلى القرية العالمية", desc: "", move: "تاكسي 20–25 د", dur: "25 د", cost: 55, tag: "est" },
-      { t: "20:55", p: "gv", title: "القرية العالمية", desc: "الأجنحة، عشاء من الأكشاك، هدايا. مفتوحة حتى 01:00.", move: "مشي", dur: "3 س 20 د", cost: 110, tag: "est" },
-      { t: "00:15", p: "hotel", title: "تاكسي إلى الفندق", desc: "اخرج قبل الإغلاق: الطابور يطول بعد منتصف الليل.", move: "تاكسي 30–35 د", dur: "35 د", cost: 85, tag: "est" },
-      { t: "00:55", p: "hotel", title: "حمّام وتسجيل الخروج", desc: "تسجيل الخروج حوالي 02:15.", move: "—", dur: "80 د", cost: 0 }
+      { t: "14:00", p: "office", title: "🍫 اطلب شوكولاتة FIX", desc: "من تطبيق Careem إلى المكتب (3 قطع، ~68 AED للقطعة). الكمية محدودة وتنفد بسرعة. إن فاتتك: كشك FIX في المطار حسب أحد الأدلة.", move: "—", dur: "10 د", cost: 0, tag: "ver" },
+      { t: "18:05", p: "bkmetro", title: "ترام + مترو إلى برج خليفة", desc: "ترام ← Sobha Realty ← الأحمر باتجاه Centrepoint إلى Burj Khalifa/Dubai Mall.", move: "ترام + مترو Gold", dur: "1 س", cost: 15, tag: "co" },
+      { t: "19:05", p: "fountain", title: "عرض النافورة", desc: "العروض كل 30 د مساءً: شاهد عرض 19:30.", move: "مشي 10–15 د", dur: "35 د", cost: 0 },
+      { t: "19:45", p: "burj", fix: 1, title: "At The Top 124/125", desc: "⚠️ احجز وقت 19:45 مسبقاً. المنظر ليلاً.", move: "مدخل من دبي مول", dur: "1 س 15 د", cost: 173, tag: "ver" },
+      { t: "21:00", p: "mall", title: "🌴 Bateel وعشاء سريع", desc: "علب Bateel الصغيرة للهدايا (نفس الجودة بسعر أقل)، ثم ساحة الطعام (25–40).", move: "مشي", dur: "45 د", cost: 40, tag: "est" },
+      { t: "21:45", p: "hotel", title: "تاكسي إلى الفندق", desc: "أسرع من المترو.", move: "تاكسي ~30 د", dur: "30 د", cost: 75, tag: "est" },
+      { t: "22:15", p: "hotel", title: "🧳 إغلاق الحقائب ونوم", desc: "تأكد من وصول القلادة. اليدوية: PS5، القلادة، الشوكولاتة. المسجلة: العطور ملفوفة، Bateel، الملابس، الزعفران. سدّد الفاتورة في الاستقبال الليلة. نوم 22:45.", move: "—", dur: "30 د", cost: 0 }
     ]},
-  { id: "sat", date: "2026-12-19", label: "السبت", dm: "19 ديسمبر", title: "العودة", sub: "DXB · رحلة 07:00", hero: "airport", cost: 120,
-    intro: "تاكسي ليلي بلا رسوم سالك (مجانية 1–6 صباحاً)، وصول 4 ساعات قبل الإقلاع.",
+  { id: "sat", date: "2026-12-19", label: "السبت", dm: "19 ديسمبر", title: "العودة", sub: "DXB · Tax Free · Duty Free · رحلة 07:00", hero: "airport", cost: 95,
+    intro: "تاكسي ليلي بلا رسوم سالك. وصول 4 ساعات قبل الإقلاع لاسترجاع الضريبة والمنطقة الحرة.",
     stops: [
-      { t: "02:30", p: "dxb", title: "تاكسي إلى المطار", desc: "لا مترو قبل 05:00 يوم السبت.", move: "تاكسي 25–30 د", dur: "30 د", cost: 95, tag: "est" },
-      { t: "03:00", p: "dxb", title: "تسجيل الرحلة والأمن", desc: "تحقق من المبنى حسب شركة الطيران.", move: "—", dur: "90 د", cost: 25, tag: "est" },
+      { t: "02:00", p: "hotel", title: "الاستيقاظ", desc: "", move: "—", dur: "30 د", cost: 0 },
+      { t: "02:30", p: "dxb", title: "تاكسي إلى المطار", desc: "لا مترو قبل 05:00 يوم السبت. ⚠️ تحقق من رقم المبنى حسب شركة الطيران.", move: "تاكسي 25–30 د", dur: "30 د", cost: 95, tag: "est" },
+      { t: "03:00", p: "dxb", title: "تسجيل الحقائب والأمن", desc: "", move: "—", dur: "30 د", cost: 0 },
+      { t: "03:30", p: "dxb", title: "استرجاع الضريبة (Planet)", desc: "امسح الفواتير في نقطة Planet.", move: "—", dur: "30 د", cost: 0 },
+      { t: "04:00", p: "dxb", title: "🧴 Dubai Duty Free", desc: "عطر لزوجتك ومستحضرات تجميل (Gift Sets أوفر). لا تفتح الكيس المختوم قبل المغرب.", move: "—", dur: "2 س", cost: 0 },
+      { t: "06:15", p: "dxb", title: "البوابة", desc: "", move: "—", dur: "45 د", cost: 0 },
       { t: "07:00", p: "dxb", title: "الإقلاع", desc: "نوم في الطائرة.", move: "—", dur: "—", cost: 0 }
     ]}
 ];
@@ -271,19 +270,19 @@ window.FOOD = [
     { n: "Taqado", what: "Burrito Bowl مكسيكي", lo: 40, hi: 50, q: "Taqado Dubai Media City", p: "taqado" },
     { n: "Joga", what: "بول وسلطات وراب", lo: 40, hi: 50, q: "Joga Dubai Media City", p: "joga" } ],
     tip: "الفطور مشمول في الفندق: كُل جيداً صباحاً فيكفيك غداء خفيف." },
-  { day: "sun", title: "الأحد · التسوق والمارينا", area: "Outlet Mall · Marina", items: [
+  { day: "sun", title: "الأحد · الشرق البعيد", area: "Outlet Mall · Global Village", items: [
     { n: "Dubai Outlet Mall food court", what: "غداء سريع وسط التسوق", lo: 25, hi: 45, q: "Dubai Outlet Mall food court" },
-    { n: "Dubai Marina Mall food court", what: "الأوفر في المارينا: سلاسل كثيرة", lo: 25, hi: 40, q: "Dubai Marina Mall food court" },
-    { n: "Zaroob (Marina)", what: "أكل شارع شامي مشهور: شاورما، مناقيش، فلافل", lo: 40, hi: 70, q: "Zaroob Dubai Marina" },
-    { n: "Pickl", what: "برغر دجاج مقلي، سلسلة دبي المشهورة", lo: 40, hi: 60, q: "Pickl Dubai Marina" } ],
-    tip: "كلما اقتربت من الماء ارتفع السعر: شارع واحد للداخل يوفّر كثيراً." },
-  { day: "mon", title: "الاثنين · JBR وBluewaters", area: "The Walk · JBR", items: [
+    { n: "أكشاك القرية العالمية", what: "أكل من كل البلدان: لقيمات، كباب تركي، أكل شارع", lo: 30, hi: 60, q: "Global Village Dubai" } ],
+    tip: "في القرية العالمية جرّب أكثر من كشك بحصص صغيرة." },
+  { day: "mon", title: "الاثنين · مول الإمارات", area: "Al Barsha", items: [
+    { n: "Mall of the Emirates food court", what: "خيارات كثيرة بسعر معقول", lo: 25, hi: 40, q: "Mall of the Emirates food court" } ],
+    tip: "كُل في ساحة الطعام: المطاعم المطلة على Ski Dubai أغلى." },
+  { day: "tue", title: "الثلاثاء · JBR والمارينا", area: "The Walk · Marina", items: [
     { n: "Operation: Falafel (The Walk JBR)", what: "نفس السلسلة الرخيصة على الممشى", lo: 30, hi: 45, q: "Operation Falafel The Walk JBR" },
-    { n: "Seven Hot Pot (JBR 1)", what: "هوت بوت مفتوح (بوفيه)", lo: 60, hi: 60, q: "Seven Hot Pot JBR Dubai" } ],
-    tip: "مطاعم Bluewaters غالية: تمشَّ وصوّر هناك، وكُل في JBR." },
-  { day: "tue", title: "الثلاثاء · دبي مول", area: "Downtown", items: [
-    { n: "Dubai Mall food court", what: "عشرات الخيارات بسعر معقول، أسرع من المطاعم", lo: 25, hi: 40, q: "The Dubai Mall food court" } ],
-    tip: "مطاعم الجلوس حول النافورة تبدأ من 100+ للشخص." },
+    { n: "Dubai Marina Mall food court", what: "الأوفر في المارينا: سلاسل كثيرة", lo: 25, hi: 40, q: "Dubai Marina Mall food court" },
+    { n: "Zaroob (Marina)", what: "أكل شارع شامي مشهور", lo: 40, hi: 70, q: "Zaroob Dubai Marina" },
+    { n: "Pickl", what: "برغر دجاج مقلي", lo: 40, hi: 60, q: "Pickl Dubai Marina" } ],
+    tip: "مطاعم Bluewaters غالية: صوّر هناك وكُل في JBR أو المارينا." },
   { day: "wed", title: "الأربعاء · النخلة وجميرا", area: "Nakheel Mall · Souk Madinat", items: [
     { n: "Nakheel Mall food court", what: "كُل خفيفاً قبل The View أو بعد أتلانتس", lo: 25, hi: 40, q: "Nakheel Mall food court Palm Jumeirah" },
     { n: "Saravana Bhavan (Souk Madinat)", what: "أكل هندي نباتي رخيص (دوسا وثالي): مذكور في سوق مدينة، تحقق", lo: 30, hi: 50, q: "Saravana Bhavan Souk Madinat Jumeirah", ver: 1 } ],
@@ -293,9 +292,9 @@ window.FOOD = [
     { n: "Arabian Tea House", what: "فناء تراثي في الفهيدي: شاي، فطائر، أطباق إماراتية. مقابل بريد المصلى", lo: 20, hi: 60, q: "Arabian Tea House Al Fahidi" },
     { n: "Al Mallah", what: "شاورما ومشاوي شامية، حصص كبيرة", lo: 18, hi: 35, q: "Al Mallah restaurant Dubai", ver: 1 } ],
     tip: "أرخص مناطق دبي للأكل. Al Ustad بدل عشاء السيف يوفّر حوالي 30 AED." },
-  { day: "fri", title: "الجمعة · القرية العالمية", area: "Global Village", items: [
-    { n: "أكشاك القرية العالمية", what: "أكل من كل البلدان: لقيمات، كباب تركي، أكل شارع", lo: 30, hi: 60, q: "Global Village Dubai" } ],
-    tip: "تجوّل وجرّب أكثر من كشك بحصص صغيرة." }
+  { day: "fri", title: "الجمعة · دبي مول", area: "Downtown", items: [
+    { n: "Dubai Mall food court", what: "عشرات الخيارات بسعر معقول، أسرع من المطاعم", lo: 25, hi: 40, q: "The Dubai Mall food court" } ],
+    tip: "مطاعم الجلوس حول النافورة تبدأ من 100+ للشخص. كُل بسرعة ونَم مبكراً." }
 ];
 
 /* Temporary: hotel search 12–19 Dec 2026. Price levels are rough December estimates, not quotes. lvl: 1 near budget, 2 borderline, 3 usually above. */
