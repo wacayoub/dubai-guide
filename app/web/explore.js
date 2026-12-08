@@ -61,18 +61,18 @@ window.EXPLORE = [
   { k: "img", cat: "fun", ar: "آي إم جي وورلدز", en: "IMG Worlds of Adventure", lat: 25.0823984, lng: 55.319675, img: "img", price: 340, note: "≈365 عند البوابة", hours: "نهاراً", tag: "ver", plan: "sun" },
   { k: "dhow", cat: "fun", ar: "رحلة داو في المارينا", en: "Marina Dhow Dinner Cruise", lat: 25.0805, lng: 55.1405, img: "marina", price: 150, note: "120–200 حسب القارب", hours: "حوالي 20:00–22:00", tag: "est" },
   // مولات
-  { k: "dubaimall", cat: "mall", ar: "دبي مول", en: "The Dubai Mall", lat: 25.1972295, lng: 55.279747, img: "fountain", price: 0, note: "الأكبر؛ عروض مهرجان التسوق؛ أغلى", hours: "حوالي 10:00–00:00", tag: "est", metro: "Burj Khalifa/Dubai Mall" },
-  { k: "moe", cat: "mall", ar: "مول الإمارات", en: "Mall of the Emirates", lat: 25.118107, lng: 55.200608, img: "moe", price: 0, note: "الأقرب لك؛ Carrefour؛ Ski Dubai؛ أسعار متوسطة", hours: "حوالي 10:00–22:00/00:00", tag: "est", metro: "Mall of the Emirates" },
+  { k: "dubaimall", cat: "mall", ar: "دبي مول", en: "The Dubai Mall", lat: 25.1972295, lng: 55.279747, img: "fountain", price: 0, note: "الأكبر؛ Primark وBateel؛ أغلى", hours: "حوالي 10:00–00:00", tag: "est", metro: "Burj Khalifa/Dubai Mall", plan: "fri" },
+  { k: "moe", cat: "mall", ar: "مول الإمارات", en: "Mall of the Emirates", lat: 25.118107, lng: 55.200608, img: "moe", price: 0, note: "الأقرب لك؛ Carrefour؛ Ski Dubai؛ مشارك في مهرجان التسوق", hours: "حوالي 10:00–22:00/00:00", tag: "est", metro: "Mall of the Emirates", plan: "mon" },
   { k: "marinamall", cat: "mall", ar: "دبي مارينا مول", en: "Dubai Marina Mall", lat: 25.07643, lng: 55.140504, img: "marina", price: 0, note: "على خط الترام؛ مريح", hours: "حوالي 10:00–22:00/00:00", tag: "est", metro: "ترام Dubai Marina Mall" },
-  { k: "ibn", cat: "mall", ar: "ابن بطوطة مول", en: "Ibn Battuta Mall", lat: 25.0445472, lng: 55.1202972, img: "ibn", price: 0, note: "6 أقسام بطابع بلدان؛ سلاسل بأسعار معقولة", hours: "حوالي 10:00–22:00/00:00", tag: "est", metro: "Ibn Battuta" },
+  { k: "ibn", cat: "mall", ar: "ابن بطوطة مول", en: "Ibn Battuta Mall", lat: 25.0445472, lng: 55.1202972, img: "ibn", price: 0, note: "أقوى عروض ملابس قريبة منك حتى 15 ديسمبر؛ سلاسل بأسعار معقولة", hours: "حوالي 10:00–22:00/00:00", tag: "est", metro: "Ibn Battuta", plan: "sun" },
   { k: "nakheel", cat: "mall", ar: "نخيل مول", en: "Nakheel Mall", lat: 25.1136296, lng: 55.1378115, img: "palm", price: 0, note: "على النخلة، تحت The View", hours: "حوالي 10:00–22:00/00:00", tag: "est", metro: "مونوريل Nakheel Mall" },
   { k: "hills", cat: "mall", ar: "دبي هيلز مول", en: "Dubai Hills Mall", lat: 25.1016938, lng: 55.2399376, img: "hills", price: 0, note: "حديث وهادئ نسبياً", hours: "حوالي 10:00–22:00/00:00", tag: "est" },
   { k: "citywalk", cat: "mall", ar: "سيتي ووك", en: "City Walk", lat: 25.2089, lng: 55.2611, img: "citywalk", price: 0, note: "مول مفتوح للمشي، مطاعم", hours: "حتى وقت متأخر", tag: "est" },
   { k: "burjuman", cat: "mall", ar: "برجمان", en: "BurJuman", lat: 25.2545229, lng: 55.303495, img: "burjuman", price: 0, note: "فوق محطة تبديل المترو؛ قرب بر دبي", hours: "حوالي 10:00–22:00/00:00", tag: "est", metro: "BurJuman" },
   { k: "deiracc", cat: "mall", ar: "سيتي سنتر ديرة", en: "City Centre Deira", lat: 25.2522653, lng: 55.3320096, img: "deiracc", price: 0, note: "مول كلاسيكي بأسعار متوسطة", hours: "حوالي 10:00–22:00/00:00", tag: "est", metro: "City Centre Deira" },
   { k: "festival", cat: "mall", ar: "دبي فستيفال سيتي مول", en: "Dubai Festival City Mall", lat: 25.2220904, lng: 55.3527947, img: "festival", price: 0, note: "على الخور؛ IKEA وماركات كثيرة", hours: "حوالي 10:00–22:00/00:00", tag: "est" },
-  { k: "outlet", cat: "mall", ar: "دبي أوتلت مول", en: "Dubai Outlet Mall", lat: 25.0727502, lng: 55.4001843, img: "outlet", price: 0, note: "تخفيضات ماركات؛ بعيد على طريق العين", hours: "10:00–22:00 (الجمعة–السبت حتى 00:00)", tag: "ver", plan: "sun" },
-  { k: "dragon", cat: "mall", ar: "دراجون مارت", en: "Dragon Mart", lat: 25.1744, lng: 55.4165, img: "dragon", price: 0, note: "أرخص مكان للحقائب والأغراض؛ جودة متفاوتة", hours: "حوالي 10:00–22:00", tag: "est", plan: "sun" }
+  { k: "outlet", cat: "mall", ar: "دبي أوتلت مول", en: "Dubai Outlet Mall", lat: 25.0727502, lng: 55.4001843, img: "outlet", price: 0, note: "تخفيضات ماركات؛ بعيد على طريق العين", hours: "10:00–22:00 (الجمعة–السبت حتى 00:00)", tag: "ver" },
+  { k: "dragon", cat: "mall", ar: "دراجون مارت", en: "Dragon Mart", lat: 25.1744, lng: 55.4165, img: "dragon", price: 0, note: "أرخص مكان للحقائب والأغراض؛ جودة متفاوتة. لا يستحق التاكسي (≈ 220 ذهاباً وإياباً)", hours: "حوالي 10:00–22:00", tag: "est" }
 ];
 
 window.MONEY = {
@@ -90,8 +90,8 @@ window.MONEY = {
   ],
   // Where exactly to exchange, following the itinerary
   spots: [
-    { day: "sun", name: "Al Ansari Exchange – Dubai Outlet Mall Branch", where: "Dubai Outlet Mall", lat: 25.071733, lng: 55.401406, note: "الصرف الرئيسي: أنت هناك من 10:55. صرف حوالي 300 AED نقداً.", main: true },
-    { day: "sun", name: "Al Ansari Exchange – Dubai Marina Mall Branch", where: "Dubai Marina Mall (Marina Promenade)", lat: 25.076503, lng: 55.140374, phone: "+971 4 395 7127", note: "مساء الأحد. يفتح 8:00. قارن مع المكتب المجاور." },
+    { day: "sun", name: "Al Ansari Exchange – Ibn Battuta Mall", where: "Ibn Battuta Mall", lat: 25.0445472, lng: 55.1202972, note: "الصرف الرئيسي: أنت هناك من 11:30. صرف حوالي 300 AED نقداً. تحقق من موقع الفرع في دليل المول.", main: true },
+    { day: "sun", name: "Al Ansari Exchange – Dubai Marina Mall Branch", where: "Dubai Marina Mall (Marina Promenade)", lat: 25.076503, lng: 55.140374, phone: "+971 4 395 7127", note: "مساء الثلاثاء. يفتح 8:00. قارن مع المكتب المجاور." },
     { day: "sun", name: "Redha Al Ansari Exchange – Dubai Marina", where: "Dubai Marina Mall, PM-013", lat: 25.0764874, lng: 55.1406725, phone: "+971 4 430 8970", note: "شركة مختلفة في نفس المول: قارن السعر بين المكتبين قبل الصرف." },
     { day: "mon", name: "Al Ansari Exchange – The Beach JBR Branch", where: "The Beach, JBR (Kiosk TB-14)", lat: 25.075773, lng: 55.131419, phone: "+971 4 385 6226", note: "مساء الاثنين على The Walk. يفتح 9:00." },
     { day: "wed", name: "Al Ansari Exchange – Palm Jumeirah Mall Branch", where: "Nakheel Mall, Lower Ground", lat: 25.1140258, lng: 55.1387339, note: "مساء الأربعاء قبل The View." },
