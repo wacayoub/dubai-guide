@@ -39,7 +39,7 @@ window.EXPLORE = [
   { k: "spicesouk", cat: "old", ar: "سوق التوابل", en: "Spice Souk", lat: 25.2684, lng: 55.2967, img: "spicesouk", price: 0, hours: "صباحاً ومساءً", tag: "est", plan: "thu" },
   { k: "alseef", cat: "old", ar: "السيف", en: "Al Seef", lat: 25.2612446, lng: 55.3056745, img: "creek", price: 0, hours: "دائماً", tag: "off", plan: "thu" },
   { k: "madinat", cat: "old", ar: "سوق مدينة جميرا", en: "Souk Madinat Jumeirah", lat: 25.1331644, lng: 55.1862234, img: "madinat", price: 0, hours: "حتى ~23:00", tag: "est", plan: "wed" },
-  { k: "jmosque", cat: "old", ar: "مسجد جميرا (جولة ثقافية)", en: "Jumeirah Mosque tour", lat: 25.2338097, lng: 55.2654913, img: "jmosque", price: 35, note: "جولات 10:00 و14:00، السبت–الخميس", hours: "10:00 / 14:00", tag: "ver" },
+  { k: "jmosque", cat: "old", ar: "مسجد جميرا (جولة ثقافية)", en: "Jumeirah Mosque tour", lat: 25.2338097, lng: 55.2654913, img: "jmosque", price: 35, note: "جولات 10:00 و14:00، السبت–الخميس", hours: "10:00 / 14:00", tag: "ver", plan: "fri" },
   // متاحف
   { k: "shindagha", cat: "museum", ar: "متحف الشندغة", en: "Al Shindagha Museum", lat: 25.2685, lng: 55.2880, img: "shindagha", price: 50, note: "قرار حكومة دبي 2024", hours: "حوالي 10:00–20:00", tag: "off" },
   { k: "etihad", cat: "museum", ar: "متحف الاتحاد", en: "Etihad Museum", lat: 25.2412959, lng: 55.2692991, img: "etihad", price: 25, note: "قرار حكومة دبي 2024", hours: "حوالي 10:00–20:00", tag: "off" },
