@@ -432,7 +432,7 @@
       '<div class="in"><div class="eyebrow">رحلة عمل · Samsung Media City</div><h1>دبي</h1><p>13 – 19 ديسمبر 2026 · 7 ليالٍ في <bdi>Arjaan by Rotana</bdi></p></div></header>' +
       nowCard() + '<div class="wrap" style="margin-top:12px">' + gpsCardHtml() + "</div>" +
       '<div class="quick"><button data-go="hotel" data-from="here">' + ICON.car + '<b>إلى الفندق</b></button><button data-go="office" data-from="here">' + ICON.rail + '<b>إلى العمل</b></button><button data-go="dubaimall" data-from="here">' + ICON.pin + '<b>Dubai Mall</b></button><a href="#explore">' + ICON.nav + '<b>مكان آخر</b></a></div>' +
-      '<div class="wrap"><a class="shopban" href="#shop">' + photo("shopping") + '<span><small>الأحد · 4 خطط · ميزانية تقريبية</small><b>خطة التسوق</b><em dir="ltr">' + fmt(shopTotal()) + " AED · " + fmt(mad(shopTotal())) + " MAD · " + fmt(usd(shopTotal())) + " USD" + "</em></span></a>" +
+      '<div class="wrap"><a class="shopban" href="#shop">' + photo("shopping") + '<span><small>الأحد · ' + SHOP.plans.length + ' خطط · ميزانية تقريبية</small><b>خطة التسوق</b><em dir="ltr">' + fmt(shopTotal()) + " AED · " + fmt(mad(shopTotal())) + " MAD · " + fmt(usd(shopTotal())) + " USD" + "</em></span></a>" +
       '<div class="links" style="margin-top:10px"><a class="card lk" href="#dutyfree"><b dir="ltr" style="text-align:right">Duty Free</b><span>خطة السبت وحدود الجمارك</span></a><a class="card lk" href="#online"><b>تسوّق أونلاين</b><span>Amazon · Noon · Namshi</span></a><a class="card lk" href="#food"><b>أين آكل؟</b><span>مطاعم بسعر مناسب</span></a><a class="card lk" href="#hotels"><b>حجز فندق</b><span>5★ + فطور ≤ 150 USD</span></a></div>' +
       '<section class="sec"><div class="sec-h"><h2>أيام الرحلة</h2><a href="#days">الكل</a></div><div class="days">' + D.map(dayCard).join("") + "</div></section>" +
       '<section class="sec"><div class="sec-h"><h2>أماكن أخرى تستحق</h2><a href="#explore">استكشف ' + X.length + "</a></div>" +
@@ -1020,7 +1020,7 @@
         '<div class="wrap"><div class="card shopsum"><span class="muted">ميزانية التسوق التقريبية (منفصلة عن مصروفك اليومي)</span>' + money(tot, "xl") +
         '<div class="tierrow">' + SHOP.tiers.map(function (t, i) { return '<button data-tier="' + i + '" class="' + (i === st.tier ? "on" : "") + '"><b>' + t + "</b><small>" + fmt(shopTotal(st, i)) + " AED</small></button>"; }).join("") + "</div>" +
         '<p class="fine" style="margin:8px 0 0">المدى لنفس القائمة: ' + fmt(lo) + "–" + fmt(hi) + " AED · " + fmt(mad(lo)) + "–" + fmt(mad(hi)) + " MAD · " + fmt(usd(lo)) + "–" + fmt(usd(hi)) + " USD" + ". " + esc(SHOP.tierWhere[st.tier]) + ".</p></div>" +
-        '<section class="sec"><div class="sec-h"><h2>4 خطط للتسوق</h2></div><div class="plans">' +
+        '<section class="sec"><div class="sec-h"><h2>' + SHOP.plans.length + ' خطط للتسوق</h2></div><div class="plans">' +
         SHOP.plans.map(function (p, i) {
           return '<div class="plan"><div class="plh" style="background:' + p.color + '">' + photo(p.img) + '<span class="pn">' + (i + 1) + "</span></div>" +
             '<div class="plb"><b>' + esc(p.ar) + "</b><small>" + esc(p.where) + " · " + esc(p.when) + "</small><p>" + esc(p.what) + "</p>" +
@@ -1150,7 +1150,7 @@
       var m = {}; keys.forEach(function (k) { var t = window.CHECKLIST[+k]; if (c[k] && t && !/محوّل كهرباء/.test(t)) m[t] = 1; });
       c = m; save("check", JSON.stringify(c));
     }
-    var RN = { "حجز The View — الأربعاء 18:45": "حجز The View — الأربعاء 19:00", "حجز برج خليفة At The Top — الثلاثاء 20:15": "حجز برج خليفة At The Top — الثلاثاء 20:30" };
+    var RN = { "حجز The View — الأربعاء 18:45": "حجز The View — الأربعاء 19:00", "حجز برج خليفة At The Top — الثلاثاء 20:15": "حجز برج خليفة At The Top — الثلاثاء 19:30", "حجز برج خليفة At The Top — الجمعة 19:45": "حجز برج خليفة At The Top — الثلاثاء 19:30", "تذكرة القرية العالمية للأحد من الموقع الرسمي أو التطبيق": "تذكرة القرية العالمية للاثنين من الموقع الرسمي أو التطبيق", "Nol Silver (25 AED) من محطة Ibn Battuta يوم الأحد، واشحنها بـ 50": "Nol Silver (25 AED) من محطة Mall of the Emirates يوم الأحد، واشحنها بـ 50", "قبل الاثنين: التحقق في aindubai.com هل أُعيد فتح عين دبي": "قبل الجمعة: التحقق في aindubai.com هل أُعيد فتح عين دبي" };
     Object.keys(RN).forEach(function (o) { if (c[o]) { c[RN[o]] = 1; delete c[o]; save("check", JSON.stringify(c)); } });
     return c;
   }
