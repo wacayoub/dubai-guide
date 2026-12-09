@@ -1150,7 +1150,7 @@
       var m = {}; keys.forEach(function (k) { var t = window.CHECKLIST[+k]; if (c[k] && t && !/محوّل كهرباء/.test(t)) m[t] = 1; });
       c = m; save("check", JSON.stringify(c));
     }
-    var RN = { "حجز Dubai Aquarium — الجمعة 19:05 (والتحقق من آخر دخول)": "حجز Dubai Aquarium — الجمعة 19:35 (والتحقق من آخر دخول)", "حجز Sky Views مع الزحليقة — الجمعة 20:10 (والتحقق من آخر دخول)": "حجز Sky Views مع الزحليقة — الجمعة 20:40 (والتحقق من آخر دخول)", "حجز The View — الأربعاء 18:45": "حجز The View — الأربعاء 19:00", "حجز برج خليفة At The Top — الثلاثاء 20:15": "حجز برج خليفة At The Top — الثلاثاء 19:30", "حجز برج خليفة At The Top — الجمعة 19:45": "حجز برج خليفة At The Top — الثلاثاء 19:30", "تذكرة القرية العالمية للأحد من الموقع الرسمي أو التطبيق": "تذكرة القرية العالمية للاثنين من الموقع الرسمي أو التطبيق", "Nol Silver (25 AED) من محطة Ibn Battuta يوم الأحد، واشحنها بـ 50": "Nol Silver (25 AED) من محطة Mall of the Emirates يوم الأحد، واشحنها بـ 50", "قبل الاثنين: التحقق في aindubai.com هل أُعيد فتح عين دبي": "قبل الأحد: التحقق في aindubai.com هل أُعيد فتح عين دبي", "قبل الجمعة: التحقق في aindubai.com هل أُعيد فتح عين دبي": "قبل الأحد: التحقق في aindubai.com هل أُعيد فتح عين دبي" };
+    var RN = { "Nol Silver (25 AED) من محطة Mall of the Emirates يوم الأحد، واشحنها بـ 50": "Nol Silver (25 AED) من محطة ترام Media City أو مترو Sobha Realty صباح الأحد، واشحنها بـ 50", "حجز Dubai Aquarium — الجمعة 19:05 (والتحقق من آخر دخول)": "حجز Dubai Aquarium — الجمعة 19:35 (والتحقق من آخر دخول)", "حجز Sky Views مع الزحليقة — الجمعة 20:10 (والتحقق من آخر دخول)": "حجز Sky Views مع الزحليقة — الجمعة 20:40 (والتحقق من آخر دخول)", "حجز The View — الأربعاء 18:45": "حجز The View — الأربعاء 19:00", "حجز برج خليفة At The Top — الثلاثاء 20:15": "حجز برج خليفة At The Top — الثلاثاء 19:30", "حجز برج خليفة At The Top — الجمعة 19:45": "حجز برج خليفة At The Top — الثلاثاء 19:30", "تذكرة القرية العالمية للأحد من الموقع الرسمي أو التطبيق": "تذكرة القرية العالمية للاثنين من الموقع الرسمي أو التطبيق", "Nol Silver (25 AED) من محطة Ibn Battuta يوم الأحد، واشحنها بـ 50": "Nol Silver (25 AED) من محطة Mall of the Emirates يوم الأحد، واشحنها بـ 50", "قبل الاثنين: التحقق في aindubai.com هل أُعيد فتح عين دبي": "قبل الأحد: التحقق في aindubai.com هل أُعيد فتح عين دبي", "قبل الجمعة: التحقق في aindubai.com هل أُعيد فتح عين دبي": "قبل الأحد: التحقق في aindubai.com هل أُعيد فتح عين دبي" };
     Object.keys(RN).forEach(function (o) { if (c[o]) { c[RN[o]] = 1; delete c[o]; save("check", JSON.stringify(c)); } });
     return c;
   }
@@ -1306,4 +1306,39 @@
   if (GPS.on) gpsStart(true);
   if (!location.hash) { var tid = todayId(); if (tid) history.replaceState(null, "", "#day-" + tid); }
   route();
+})();
+
+/* Every AED amount in text also in MAD (user request): converts "N AED", "AED N", "≈ N" and "(N–M)" price ranges. Idempotent. */
+(function () {
+  var R = (window.TRIP && window.TRIP.rate) || 2.75;
+  function n(x) { return parseFloat(String(x).replace(/,/g, "")); }
+  function f(v) { v = Math.round(v); return v >= 1000 ? v.toLocaleString("en-US") : String(v); }
+  function conv(a, b) { var x = f(n(a) * R), y = b ? f(n(b) * R) : ""; return x + (y && y !== x ? "–" + y : "") + " MAD"; }
+  var rAedAfter = /(\d[\d,]*(?:\.\d+)?)(?:\s*[–-]\s*(\d[\d,]*(?:\.\d+)?))?\s*AED(?!\s*(?:\(≈|·\s*≈?\s*[\d,.–-]+\s*(?:MAD|USD)|=|≈\s*[\d,.–-]+\s*MAD))/g;
+  var rAedBefore = /AED\s+(\d[\d,]*(?:\.\d+)?)(?!\s*(?:\(≈|·\s*≈?\s*[\d,.]+\s*(?:MAD|USD)|[\d,.]))/g;
+  var rApprox = /≈\s?(\d[\d,]*(?:\.\d+)?)(?:\s*[–-]\s*(\d[\d,]*(?:\.\d+)?))?(?![\d,.–-]|\s*(?:MAD|USD|EUR|AED|\$|كم|km|د|غ|م|%|س|×|x|\+|=|\(≈|\(\d))/g;
+  var rParen = /\((\d{1,4})–(\d{1,4})\)/g;
+  function madify(t) {
+    if (!/\d/.test(t)) return t;
+    t = t.replace(rAedAfter, function (m, a, b) { return m + " (≈ " + conv(a, b) + ")"; });
+    t = t.replace(rAedBefore, function (m, a) { return m + " (≈ " + conv(a) + ")"; });
+    t = t.replace(rApprox, function (m, a, b) { return m + " = " + conv(a, b); });
+    t = t.replace(rParen, function (m, a, b) { return "(" + a + "–" + b + " AED ≈ " + conv(a, b) + ")"; });
+    return t;
+  }
+  window.madify = madify;
+  var SKIP = /^(SCRIPT|STYLE|INPUT|TEXTAREA|SELECT|OPTION)$/;
+  function walk(root) {
+    if (!root) return;
+    if (root.nodeType === 3) {
+      var p = root.parentNode;
+      if (p && !SKIP.test(p.nodeName) && !(p.closest && p.closest(".money,[data-nomad]"))) { var o = root.data, x = madify(o); if (x !== o) root.data = x; }
+      return;
+    }
+    if (root.nodeType !== 1 || SKIP.test(root.nodeName) || (root.matches && root.matches(".money,[data-nomad]"))) return;
+    for (var c = root.firstChild; c; c = c.nextSibling) walk(c);
+  }
+  function run() { walk(document.body); }
+  try { new MutationObserver(function (ms) { ms.forEach(function (m) { for (var i = 0; i < m.addedNodes.length; i++) walk(m.addedNodes[i]); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
 })();
