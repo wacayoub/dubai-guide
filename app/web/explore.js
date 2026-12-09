@@ -21,7 +21,7 @@ window.EXPLORE = [
   { k: "skyviews", cat: "sight", ar: "سكاي فيوز", en: "Sky Views Observatory", lat: 25.2007, lng: 55.2732, img: "skyviews", price: 80, note: "زحليقة زجاجية بإضافة ~25", hours: "حوالي 10:00–22:00", tag: "ver", plan: "fri" },
   { k: "motf", cat: "sight", ar: "متحف المستقبل", en: "Museum of the Future", lat: 25.2192034, lng: 55.2819328, img: "motf", price: null, note: "الداخل مغلق للتجديد منذ سبتمبر 2026 حتى الربع الأول 2027؛ صورة من الخارج يوم الخميس", hours: "مغلق", tag: "closed", plan: "thu" },
   { k: "fountain", cat: "sight", ar: "نافورة دبي", en: "The Dubai Fountain", lat: 25.1956, lng: 55.2753, img: "fountain", price: 0, hours: "كل 30 د من 18:00 إلى 23:00", tag: "press", plan: "tue" },
-  { k: "opera", cat: "sight", ar: "دار أوبرا دبي", en: "Dubai Opera", lat: 25.195617, lng: 55.271879, img: "opera", price: 80, note: "جولة مرشدة 60 د؛ المبنى من الخارج مجاناً", hours: "حسب الجولات", tag: "ver" },
+  { k: "opera", cat: "sight", ar: "دار أوبرا دبي", en: "Dubai Opera", lat: 25.195617, lng: 55.271879, img: "opera", price: 80, note: "جولة مرشدة 60 د؛ المبنى من الخارج مجاناً", hours: "حسب الجولات", tag: "ver", plan: "tue" },
   { k: "burjalarab", cat: "sight", ar: "برج العرب (من الخارج)", en: "Burj Al Arab viewpoint", lat: 25.1412, lng: 55.1853, img: "burjalarab", price: 0, hours: "دائماً", tag: "off", plan: "wed" },
   { k: "atlantis", cat: "sight", ar: "أتلانتس (من الخارج)", en: "Atlantis The Palm", lat: 25.1304, lng: 55.1171, img: "atlantis", price: 0, hours: "دائماً", tag: "off", plan: "wed" },
   // شواطئ وواجهات
@@ -59,7 +59,7 @@ window.EXPLORE = [
   { k: "greenplanet", cat: "fun", ar: "ذا جرين بلانيت", en: "The Green Planet", lat: 25.2063658, lng: 55.2606317, img: "greenplanet", price: 102, hours: "نهاراً", tag: "ver" },
   { k: "ski", cat: "fun", ar: "سكي دبي", en: "Ski Dubai", lat: 25.1170, lng: 55.1985, img: "ski", price: 250, note: "Snow Park ≈265", hours: "10:00–23:00 (آخر تذكرة 21:30)", tag: "ver", plan: "sun" },
   { k: "img", cat: "fun", ar: "آي إم جي وورلدز", en: "IMG Worlds of Adventure", lat: 25.0823984, lng: 55.319675, img: "img", price: 340, note: "≈365 عند البوابة", hours: "نهاراً", tag: "ver" },
-  { k: "dhow", cat: "fun", ar: "رحلة داو في المارينا", en: "Marina Dhow Dinner Cruise", lat: 25.0805, lng: 55.1405, img: "marina", price: 150, note: "120–200 حسب القارب", hours: "حوالي 20:00–22:00", tag: "est" },
+  { k: "dhow", cat: "fun", ar: "رحلة داو في المارينا", en: "Marina Dhow Dinner Cruise", lat: 25.0805, lng: 55.1405, img: "marina", price: 150, note: "120–200 حسب القارب", hours: "حوالي 20:00–22:00", tag: "est", plan: "sun" },
   // مولات
   { k: "dubaimall", cat: "mall", ar: "دبي مول", en: "The Dubai Mall", lat: 25.1972295, lng: 55.279747, img: "fountain", price: 0, note: "الأكبر؛ Primark وBateel؛ أغلى", hours: "حوالي 10:00–00:00", tag: "est", metro: "Burj Khalifa/Dubai Mall", plan: "tue" },
   { k: "moe", cat: "mall", ar: "مول الإمارات", en: "Mall of the Emirates", lat: 25.118107, lng: 55.200608, img: "moe", price: 0, note: "الأقرب لك؛ Carrefour؛ Ski Dubai؛ مشارك في مهرجان التسوق", hours: "حوالي 10:00–22:00/00:00", tag: "est", metro: "Mall of the Emirates", plan: "sun" },
