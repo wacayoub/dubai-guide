@@ -15,9 +15,9 @@ window.CATS = [
 window.EXPLORE = [
   // معالم
   { k: "burj", cat: "sight", ar: "برج خليفة — At The Top", en: "Burj Khalifa", lat: 25.1972, lng: 55.2744, img: "burj", price: 173, note: "124/125 خارج الذروة؛ ≈250 وقت الذروة", hours: "حتى 23:00–00:00", tag: "ver", link: "https://www.burjkhalifa.ae", plan: "tue" },
-  { k: "frame", cat: "sight", ar: "إطار دبي", en: "Dubai Frame", lat: 25.2354522, lng: 55.3003409, img: "frame", price: 50, hours: "08:00/09:00–21:00", tag: "ver", link: "https://www.dubaiframe.ae" },
+  { k: "frame", cat: "sight", ar: "إطار دبي", en: "Dubai Frame", lat: 25.2354522, lng: 55.3003409, img: "frame", price: 50, hours: "08:00/09:00–21:00", tag: "ver", link: "https://www.dubaiframe.ae", plan: "fri" },
   { k: "view", cat: "sight", ar: "ذا فيو آت ذا بالم", en: "The View at The Palm", lat: 25.1136296, lng: 55.1378115, img: "view", price: 105, note: "≈160 وقت الذروة", hours: "حوالي 09:00–20:30", tag: "ver", link: "https://www.theviewpalm.ae", plan: "wed" },
-  { k: "aindubai", cat: "sight", ar: "عين دبي", en: "Ain Dubai", lat: 25.0797, lng: 55.1236, img: "aindubai", price: null, note: "مغلقة مؤقتاً منذ مارس 2026 حسب التقارير، بلا موعد معلن لإعادة الفتح. تحقق في aindubai.com", hours: "مغلق مؤقتاً", tag: "closed", link: "https://www.aindubai.com", plan: "fri" },
+  { k: "aindubai", cat: "sight", ar: "عين دبي", en: "Ain Dubai", lat: 25.0797, lng: 55.1236, img: "aindubai", price: null, note: "مغلقة مؤقتاً منذ مارس 2026 حسب التقارير، بلا موعد معلن لإعادة الفتح. تحقق في aindubai.com", hours: "مغلق مؤقتاً", tag: "closed", link: "https://www.aindubai.com", plan: "sun" },
   { k: "skyviews", cat: "sight", ar: "سكاي فيوز", en: "Sky Views Observatory", lat: 25.2007, lng: 55.2732, img: "skyviews", price: 80, note: "زحليقة زجاجية بإضافة ~25", hours: "حوالي 10:00–22:00", tag: "ver" },
   { k: "motf", cat: "sight", ar: "متحف المستقبل", en: "Museum of the Future", lat: 25.2192034, lng: 55.2819328, img: "motf", price: null, note: "مغلق للتجديد حتى الربع الأول 2027 حسب التقارير", hours: "مغلق", tag: "closed" },
   { k: "fountain", cat: "sight", ar: "نافورة دبي", en: "The Dubai Fountain", lat: 25.1956, lng: 55.2753, img: "fountain", price: 0, hours: "كل 30 د من 18:00 إلى 23:00", tag: "press", plan: "tue" },
@@ -25,9 +25,9 @@ window.EXPLORE = [
   { k: "burjalarab", cat: "sight", ar: "برج العرب (من الخارج)", en: "Burj Al Arab viewpoint", lat: 25.1412, lng: 55.1853, img: "burjalarab", price: 0, hours: "دائماً", tag: "off", plan: "wed" },
   { k: "atlantis", cat: "sight", ar: "أتلانتس (من الخارج)", en: "Atlantis The Palm", lat: 25.1304, lng: 55.1171, img: "atlantis", price: 0, hours: "دائماً", tag: "off", plan: "wed" },
   // شواطئ وواجهات
-  { k: "marina", cat: "sea", ar: "ممشى دبي مارينا", en: "Dubai Marina Walk", lat: 25.0805, lng: 55.1405, img: "marina", price: 0, hours: "دائماً", tag: "off", plan: "fri" },
-  { k: "jbr", cat: "sea", ar: "ذا ووك وشاطئ JBR", en: "The Walk & JBR Beach", lat: 25.0766345, lng: 55.1326685, img: "jbr", price: 0, hours: "دائماً", tag: "off", plan: "fri" },
-  { k: "bluewaters", cat: "sea", ar: "جزيرة بلوواترز", en: "Bluewaters Island", lat: 25.0806, lng: 55.1196, img: "bluewaters", price: 0, hours: "دائماً", tag: "off", plan: "fri" },
+  { k: "marina", cat: "sea", ar: "ممشى دبي مارينا", en: "Dubai Marina Walk", lat: 25.0805, lng: 55.1405, img: "marina", price: 0, hours: "دائماً", tag: "off", plan: "sun" },
+  { k: "jbr", cat: "sea", ar: "ذا ووك وشاطئ JBR", en: "The Walk & JBR Beach", lat: 25.0766345, lng: 55.1326685, img: "jbr", price: 0, hours: "دائماً", tag: "off", plan: "sun" },
+  { k: "bluewaters", cat: "sea", ar: "جزيرة بلوواترز", en: "Bluewaters Island", lat: 25.0806, lng: 55.1196, img: "bluewaters", price: 0, hours: "دائماً", tag: "off", plan: "sun" },
   { k: "kite", cat: "sea", ar: "كايت بيتش", en: "Kite Beach", lat: 25.1647598, lng: 55.2076246, img: "kite", price: 0, hours: "دائماً", tag: "off", plan: null },
   { k: "lamer", cat: "sea", ar: "لا مير", en: "La Mer", lat: 25.2266634, lng: 55.2557005, img: "lamer", price: 0, note: "الشاطئ مجاني؛ قيد إعادة تطوير جزئي", hours: "دائماً", tag: "ver" },
   { k: "creekharbour", cat: "sea", ar: "خور دبي هاربر", en: "Dubai Creek Harbour", lat: 25.2075, lng: 55.3450, img: "creekharbour", price: 0, note: "ممشى وإطلالة على أفق دبي", hours: "دائماً", tag: "est" },
@@ -91,9 +91,9 @@ window.MONEY = {
   // Where exactly to exchange, following the itinerary
   spots: [
     { day: "sun", name: "محل صرافة في Mall of the Emirates", where: "Mall of the Emirates", lat: 25.118107, lng: 55.200608, note: "الصرف الرئيسي: أنت هناك من 11:15. صرف حوالي 300 AED نقداً. ابحث في دليل المول عن Al Ansari أو غيره وقارن السعر.", main: true, ver: 1 },
-    { day: "fri", name: "Al Ansari Exchange – Dubai Marina Mall Branch", where: "Dubai Marina Mall (Marina Promenade)", lat: 25.076503, lng: 55.140374, phone: "+971 4 395 7127", note: "مساء الجمعة. قارن مع المكتب المجاور." },
-    { day: "fri", name: "Redha Al Ansari Exchange – Dubai Marina", where: "Dubai Marina Mall, PM-013", lat: 25.0764874, lng: 55.1406725, phone: "+971 4 430 8970", note: "شركة مختلفة في نفس المول: قارن السعر بين المكتبين قبل الصرف." },
-    { day: "fri", name: "Al Ansari Exchange – The Beach JBR Branch", where: "The Beach, JBR (Kiosk TB-14)", lat: 25.075773, lng: 55.131419, phone: "+971 4 385 6226", note: "مساء الجمعة على The Walk." },
+    { day: "sun", name: "Al Ansari Exchange – Dubai Marina Mall Branch", where: "Dubai Marina Mall (Marina Promenade)", lat: 25.076503, lng: 55.140374, phone: "+971 4 395 7127", note: "مساء الأحد. قارن مع المكتب المجاور." },
+    { day: "sun", name: "Redha Al Ansari Exchange – Dubai Marina", where: "Dubai Marina Mall, PM-013", lat: 25.0764874, lng: 55.1406725, phone: "+971 4 430 8970", note: "شركة مختلفة في نفس المول: قارن السعر بين المكتبين قبل الصرف." },
+    { day: "sun", name: "Al Ansari Exchange – The Beach JBR Branch", where: "The Beach, JBR (Kiosk TB-14)", lat: 25.075773, lng: 55.131419, phone: "+971 4 385 6226", note: "مساء الأحد على The Walk." },
     { day: "wed", name: "Al Ansari Exchange – Palm Jumeirah Mall Branch", where: "Nakheel Mall, Lower Ground", lat: 25.1140258, lng: 55.1387339, note: "مساء الأربعاء قبل The View." },
     { day: "sun", name: "Travelex – DXB Terminal 1 / 3 Arrivals", where: "Dubai International Airport", lat: 25.2497144, lng: 55.3512297, note: "مفتوح 24 ساعة لكن أسعار المطار أسوأ. لا تصرف هنا إلا عند الضرورة: تاكسي RTA يقبل البطاقة.", airport: true }
   ],
