@@ -4,7 +4,7 @@
   var X = window.EXPLORE || [], CATS = window.CATS || [], MONEY = window.MONEY || { usdPeg: 3.6725, tips: [] };
   var app = document.getElementById("app");
   (function () { var h = null; try { h = JSON.parse(load("hotelSel") || "null"); } catch (e) {}
-    if (h && h.lat && h.k !== "arjaan") { P.hotel.lat = h.lat; P.hotel.lng = h.lng; P.hotel.en = h.n; P.hotel.ar = h.n; P.hotel.about = "فندقك الجديد (اخترته في صفحة حجز الفندق)."; P.hotel.link = null; T.hotel.name = h.n; T.hotel.addrEn = h.n + ", " + h.area + ", Dubai"; T.hotel.addrAr = h.n + " — " + h.area; } })();
+    if (h && h.lat && h.k !== "mediaone") { P.hotel.lat = h.lat; P.hotel.lng = h.lng; P.hotel.en = h.n; P.hotel.ar = h.n; P.hotel.about = "فندقك الجديد (اخترته في صفحة حجز الفندق)."; P.hotel.link = null; T.hotel.name = h.n; T.hotel.addrEn = h.n + ", " + h.area + ", Dubai"; T.hotel.addrAr = h.n + " — " + h.area; } })();
   var maps = [];
   var showB = load("showB") === "1";
   var DAY_COLORS = { sun: "#0e7a78", mon: "#2f6fb0", tue: "#b0472f", wed: "#7a4fb0", thu: "#a27a12", fri: "#c0397a", sat: "#5d6f72" };
@@ -429,7 +429,7 @@
     var totA = D.reduce(function (a, d) { return a + dayTotal(d); }, 0);
     var picks = X.filter(function (x) { return !x.plan && x.cat !== "mall" && x.tag !== "closed" && imgOf(x.img); }).slice(0, 8);
     app.innerHTML = '<div class="screen"><header class="hero home">' + photo("dubai") + '<span class="credit">' + esc(creditOf("dubai")) + "</span>" +
-      '<div class="in"><div class="eyebrow">رحلة عمل · Samsung Media City</div><h1>دبي</h1><p>13 – 19 ديسمبر 2026 · 7 ليالٍ في <bdi>Arjaan by Rotana</bdi></p></div></header>' +
+      '<div class="in"><div class="eyebrow">رحلة عمل · Samsung Media City</div><h1>دبي</h1><p>13 – 19 ديسمبر 2026 · 7 ليالٍ في <bdi>Media One Hotel</bdi></p></div></header>' +
       nowCard() + '<div class="wrap" style="margin-top:12px">' + gpsCardHtml() + "</div>" +
       '<div class="quick"><button data-go="hotel" data-from="here">' + ICON.car + '<b>إلى الفندق</b></button><button data-go="office" data-from="here">' + ICON.rail + '<b>إلى العمل</b></button><button data-go="dubaimall" data-from="here">' + ICON.pin + '<b>Dubai Mall</b></button><a href="#explore">' + ICON.nav + '<b>مكان آخر</b></a></div>' +
       '<div class="wrap"><a class="shopban" href="#shop">' + photo("shopping") + '<span><small>الأحد · ' + SHOP.plans.length + ' خطط · ميزانية تقريبية</small><b>خطة التسوق</b><em dir="ltr">' + fmt(shopTotal()) + " AED · " + fmt(mad(shopTotal())) + " MAD · " + fmt(usd(shopTotal())) + " USD" + "</em></span></a>" +
@@ -802,7 +802,7 @@
       '<label class="bkpill' + (only5 ? " on" : "") + '"><input type="checkbox" id="hs-only5"' + (only5 ? " checked" : "") + " hidden>5 نجوم فقط</label></div>" +
       '<div class="bkcount">دبي: ' + list.length + " فندقاً قرب مكتبك (Samsung, Media City)</div>" +
       '<div class="bklist">' + list.map(function (h) {
-        var w = walkEst(off, h), t = taxiEst(off, h, 8), lv = LV[h.lvl], q = best[h.k], ok = q && q._n <= budAed, mine = cur ? cur.k === h.k : h.k === "arjaan";
+        var w = walkEst(off, h), t = taxiEst(off, h, 8), lv = LV[h.lvl], q = best[h.k], ok = q && q._n <= budAed, mine = cur ? cur.k === h.k : h.k === "mediaone";
         var bfOk = !/إضافي|تحقق/.test(h.bf || "");
         return '<article class="bkcard">' +
           '<div class="bkimg" style="--h:' + (h.k.charCodeAt(0) * 37 % 360) + '"><span>' + esc(h.n.charAt(0)) + "</span>" + (mine ? '<i class="bkmine">فندقك</i>' : "") + "</div>" +
@@ -837,8 +837,8 @@
           (q.k && q.k !== "_" ? '<div style="display:flex;gap:8px;margin-top:8px"><button class="btn sm' + (cur && cur.k === q.k ? " gold" : " ghost") + '" data-hssel="' + q.k + '">' + (cur && cur.k === q.k ? "✓ فندقي الآن" : "حجزته: اجعله فندقي") + "</button></div>" : "") + "</div>";
       }).join("") + "</div>" : '<div class="card muted" style="font-size:14px">لا عروض بعد. ابحث في أي موقع، ثم أدخل السعر في المحاكي واضغط «احفظ في المقارنة». الترتيب: ضمن الميزانية أولاً، ثم الأكثر نجوماً، ثم الأقرب للمكتب، ثم الأرخص.</div>') + "</section>" +
       '<section class="sec"><div class="sec-h"><h2>قبل أن تحجز</h2></div><div class="card" style="font-size:14px;line-height:1.7">' +
-      "1. قارن نفس الفندق في 3 مواقع على الأقل: الفرق يصل أحياناً إلى 15%. المقارنات (trivago, KAYAK, Skyscanner) تبحث في كل المواقع دفعة واحدة.<br>2. اختر سعراً <b>قابلاً للإلغاء مجاناً</b>، ثم استمر في البحث.<br>3. لا تلغِ حجز Arjaan قبل تأكيد الفندق الجديد، وتحقق من شروط إلغائه.<br>4. درهم السياحة (20 AED لليلة في 5★) يُدفع غالباً في الفندق.<br>5. بعد الحجز اضغط «حجزته: اجعله فندقي» فيتحدث العنوان وبطاقة السائق والاتجاهات.<br>6. أرسل للفندق الجديد بريد الوصول المتأخر (الوصول 03:30 ليلة 12→13)." +
-      (cur && cur.k !== "arjaan" ? '<br><button class="btn sm ghost" id="hs-reset" style="margin-top:8px">رجوع إلى Arjaan by Rotana</button>' : "") + "</div></section></div></div>";
+      "1. قارن نفس الفندق في 3 مواقع على الأقل: الفرق يصل أحياناً إلى 15%. المقارنات (trivago, KAYAK, Skyscanner) تبحث في كل المواقع دفعة واحدة.<br>2. اختر سعراً <b>قابلاً للإلغاء مجاناً</b>، ثم استمر في البحث.<br>3. لا تلغِ حجز Media One قبل تأكيد الفندق الجديد، وتحقق من شروط إلغائه.<br>4. درهم السياحة (20 AED لليلة في 5★) يُدفع غالباً في الفندق.<br>5. بعد الحجز اضغط «حجزته: اجعله فندقي» فيتحدث العنوان وبطاقة السائق والاتجاهات.<br>6. أرسل للفندق الجديد بريد الوصول المتأخر (الوصول 03:30 ليلة 12→13)." +
+      (cur && cur.k !== "mediaone" ? '<br><button class="btn sm ghost" id="hs-reset" style="margin-top:8px">رجوع إلى Media One</button>' : "") + "</div></section></div></div>";
     bindHotels(budAed, relief);
   }
   function bindHotels(budAed, relief) {
@@ -1159,7 +1159,7 @@
   function more() {
     var checked = loadCheck();
     var n = window.CHECKLIST.filter(function (t) { return checked[t]; }).length, all = window.CHECKLIST.length;
-    var mail = "Subject: Late arrival – reservation 12–19 December 2026\n\nDear Arjaan by Rotana team,\n\nI have a reservation from 12 to 19 December 2026 (7 nights, 1 adult, breakfast included). My flight lands at DXB around 02:00 on 13 December, so I will arrive at about 03:30 on 13 December. Please keep my room guaranteed and do not mark it as a no-show for the night of 12 December.\n\nCould you also confirm the breakfast hours, that reception is open 24 hours for check-out at about 02:15 on 19 December, and that I can keep my luggage in the room until then?\n\nThank you,\n[Name] – [Phone]";
+    var mail = "Subject: Late arrival – reservation 12–19 December 2026\n\nDear Media One Hotel team,\n\nI have a reservation from 12 to 19 December 2026 (7 nights, 1 adult, breakfast included). My flight lands at DXB around 02:00 on 13 December, so I will arrive at about 03:30 on 13 December. Please keep my room guaranteed and do not mark it as a no-show for the night of 12 December.\n\nCould you also confirm the breakfast hours, that reception is open 24 hours for check-out at about 02:15 on 19 December, and that I can keep my luggage in the room until then?\n\nThank you,\n[Name] – [Phone]";
     var credits = Object.keys(M).sort().map(function (k) { var m = M[k]; return "<li>" + esc(m.title) + " — " + esc(m.credit || "Wikimedia Commons") + " — " + esc(m.license) + (m.source ? ' — <a href="' + esc(m.source) + '">المصدر</a>' : "") + "</li>"; }).join("");
     app.innerHTML = '<div class="screen"><div class="wrap" style="padding-top:18px">' +
       '<section><div class="sec-h"><h2 style="font-size:24px">قائمة التحضير</h2><span>' + n + " من " + all + ' تم</span></div><div class="prog" style="margin:0 0 10px"><div class="bar"><div style="width:' + Math.round(n / all * 100) + '%"></div></div></div><ul class="check">' +

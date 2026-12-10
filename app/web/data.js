@@ -7,20 +7,20 @@ window.TRIP = {
   start: "2026-12-13T02:00:00+04:00",
   end: "2026-12-19T07:00:00+04:00",
   hotel: {
-    name: "Arjaan by Rotana – Dubai Media City",
-    addrAr: "شارع الملك سلمان بن عبدالعزيز آل سعود، مدينة دبي للإعلام، بجانب محطة ترام ميديا سيتي",
-    addrEn: "Arjaan by Rotana, King Salman Bin Abdulaziz Al Saud St, Dubai Media City (next to Media City Tram Station)",
-    email: "Arjaan.dmc@rotana.com"
+    name: "Media One Hotel – Dubai Media City",
+    addrAr: "فندق ميديا ون، شارع الفلك، مدينة دبي للإعلام",
+    addrEn: "Media One Hotel, Al Falak St, Dubai Media City",
+    email: ""
   }
 };
 
 window.PLACES = {
-  hotel:      { ar: "فندق أرجان روتانا", en: "Arjaan by Rotana – Dubai Media City", lat: 25.0959964, lng: 55.1535793, img: "mediacity",
-                about: "فندقك لسبع ليالٍ. الفطور مشمول (06:30–10:30 حسب منصات الحجز). تسجيل الدخول 14:00 والخروج 12:00.", link: "https://www.rotana.com/arjaanbyrotanadubaimediacity" },
+  hotel:      { ar: "فندق ميديا ون", en: "Media One Hotel – Dubai Media City", lat: 25.0897789, lng: 55.1525559, img: "mediacity",
+                about: "فندقك لسبع ليالٍ (Arjaan كان ممتلئاً). غرفة Hip Room Queen، الفطور مشمول، ≈ 491 AED لليلة مع الضرائب (≈ 3,440 AED للأسبوع). الدفع في الفندق. ساعات الفطور وتسجيل الدخول/الخروج: تحقق منها في الاستقبال. اطلب غرفة بعيدة عن المسبح (شكاوى ضجيج في التقييمات).", link: "https://www.mediaonehotel.com" },
   office:     { ar: "مكتب سامسونج — Butterfly Building", en: "Samsung — Butterfly Building, Al Burooj St", lat: 25.0945732, lng: 55.1548621, img: "mediacity",
-                about: "مقر Samsung في مدينة دبي للإعلام. 400 متر و5 دقائق مشياً من الفندق." },
+                about: "مقر Samsung في مدينة دبي للإعلام. حوالي 600–700 متر و8–10 دقائق مشياً من الفندق (تقدير)." },
   tramMC:     { ar: "محطة ترام ميديا سيتي", en: "Media City Tram Station", lat: 25.0944919, lng: 55.1519598, img: "tram",
-                about: "7 دقائق مشياً من الفندق. منها إلى النخلة وJBR والمارينا ومحطات المترو." },
+                about: "حوالي 7–8 دقائق مشياً من الفندق (تقدير). منها إلى النخلة وJBR والمارينا ومحطات المترو." },
   dxb:        { ar: "مطار دبي الدولي DXB", en: "Dubai International Airport", lat: 25.25281, lng: 55.3561305, img: "airport",
                 about: "36 كم عن الفندق تقريباً، 30–35 دقيقة ليلاً بالتاكسي. تحقق من رقم المبنى حسب شركة الطيران." },
   gateway:    { ar: "محطة مونوريل Palm Gateway", en: "Palm Gateway Monorail", lat: 25.1005168, lng: 55.155082, img: "monorail",
@@ -164,7 +164,7 @@ window.DAYS = [
     intro: "يومك الحر الوحيد، كله في مكانين قريبين. الصباح في مول الإمارات: التزلج في الثلج داخل Ski Dubai أولاً (قبل أن تحمل المشتريات)، ثم غداء وكل التسوق الكبير. مساءً أقرب منطقة للفندق بالترام: غروب الشمس على شاطئ JBR، الجسر إلى Bluewaters، ثم عشاء في قارب داو تقليدي بين أبراج المارينا. العودة 22:20 لأن العمل غداً 08:00.",
     stops: [
       { t: "02:00", p: "dxb", title: "الهبوط في مطار دبي", desc: "الجوازات والأمتعة 45–75 دقيقة.", move: "—", dur: "1–1.5 س" },
-      { t: "03:15", p: "hotel", title: "تاكسي إلى Arjaan وتسجيل الدخول", desc: "موقف تاكسي RTA الرسمي (رسوم الانطلاق من المطار 20، ولا سالك بين 01:00 و06:00). ليلة 12 ديسمبر محجوزة، فالغرفة جاهزة. اطلب طابقاً عالياً بإطلالة على البحر بعيداً عن المصعد. 🧾 على حساب الشركة: اطلب الإيصال من السائق أو من التطبيق.", move: "تاكسي 30–35 د", dur: "35 د", cost: 90, tag: "co" },
+      { t: "03:15", p: "hotel", title: "تاكسي إلى Media One وتسجيل الدخول", desc: "موقف تاكسي RTA الرسمي (رسوم الانطلاق من المطار 20، ولا سالك بين 01:00 و06:00). ليلة 12 ديسمبر محجوزة، فالغرفة جاهزة. اطلب طابقاً عالياً بعيداً عن المسبح والمصعد. 🧾 على حساب الشركة: اطلب الإيصال من السائق أو من التطبيق.", move: "تاكسي 30–35 د", dur: "35 د", cost: 90, tag: "co" },
       { t: "09:45", p: "hotel", title: "فطور", desc: "نَم حتى 09:15. خذ جوارب طويلة.", move: "—", dur: "40 د", cost: 0 },
       { t: "10:30", p: "moe", title: "ترام + مترو إلى Mall of the Emirates", desc: "💳 اشترِ Nol Silver (25، فيها رصيد للرحلات) من آلة محطة ترام Media City أو مكتب محطة مترو Sobha Realty. ترام إلى Sobha Realty ثم المترو الأحمر باتجاه Centrepoint حتى Mall of the Emirates، والمحطة متصلة بالمول. إن لم تجد آلة تبيع Nol في محطة الترام: تاكسي 15 د (≈35).", move: "ترام + مترو 30 د", dur: "30 د", cost: 30, tag: "ver" },
       { t: "11:00", p: "ski", fix: 1, title: "⛷️ التزلج في الثلج: Ski Dubai", desc: "تذكرة Snow Plus (≈275): Snow Park كاملاً (زلاجات، تلفريك، بطاريق إن توفرت) + درس تزلج للمبتدئين ساعة واحدة، فالمنحدر وحده يحتاج مستوى متوسطاً. الجاكيت والبنطلون والحذاء مشمولة؛ القفازات عادة لا (تُشترى هناك). ⚠️ احجز مسبقاً وتأكد أن الدرس مشمول.", move: "مشي", dur: "2 س 30 د", cost: 275, tag: "ver" },
@@ -183,7 +183,7 @@ window.DAYS = [
     intro: "أول يوم عمل. قدّم الحلويات المغربية للفريق. المساء في مكان واحد: تاكسي مباشر إلى القرية العالمية، أكل من كل البلدان، ثم تاكسي مباشر إلى الفندق. أيام الأسبوع أقل زحاماً وأرخص (25).",
     stops: [
       { t: "06:45", p: "hotel", title: "فطور", desc: "خذ معك علبة الحلويات المغربية للمكتب.", move: "—", dur: "40 د", cost: 0 },
-      { t: "07:40", p: "office", title: "مشي إلى العمل", desc: "عبر Al Burooj St. العمل 08:00–18:00. 🍪 قدّم الحلويات المغربية للفريق.", move: "مشي 400 م", dur: "5 د", cost: 0 },
+      { t: "07:40", p: "office", title: "مشي إلى العمل", desc: "عبر Al Burooj St. العمل 08:00–18:00. 🍪 قدّم الحلويات المغربية للفريق.", move: "مشي ≈ 650 م", dur: "10 د", cost: 0 },
       { t: "12:30", p: "falafel", title: "غداء: Operation: Falafel", desc: "راب فلافل. CNBC Building C7.", move: "مشي 6 د", dur: "45 د", cost: 35, tag: "est" },
       { t: "18:05", p: "gv", title: "تاكسي مباشر إلى القرية العالمية", desc: "من باب المكتب (Careem Hala أو Zed). المترو والحافلة أطول من ساعة: التاكسي أريح.", move: "تاكسي 30–35 د", dur: "35 د", cost: 65, tag: "est" },
       { t: "18:45", p: "gv", title: "🌍 القرية العالمية: جولة وعشاء", desc: "الأجنحة وأكل الأكشاك (جرّب بحصص صغيرة من أكثر من بلد). 🍩 لا تفوّت اللقيمات الإماراتية بدبس التمر وشاي الكرك والعروض والألعاب النارية إن وُجدت. هدايا رخيصة إن أردت، وفاوض دائماً. التذكرة ≈ 25 من الموقع الرسمي أو التطبيق.", move: "مشي", dur: "3 س", cost: 90, tag: "est" },
@@ -224,7 +224,7 @@ window.DAYS = [
       { t: "20:20", p: "grandmosque", title: "🕌 المسجد الكبير ببر دبي", desc: "أطول مئذنة في دبي، على طريقك إلى العبرة. صلِّ العشاء هنا إن لم تصلِّها، ثم سوق القماش حتى محطة العبرة.", move: "مشي 5 د", dur: "20 د", cost: 0 },
       { t: "20:40", p: "abraDeira", title: "⛵ العبرة إلى ديرة", desc: "قارب خشبي تقليدي عبر الخور. ادفع نقداً.", move: "عبرة", dur: "10 د", cost: 1, tag: "off" },
       { t: "20:50", p: "spicesouk", title: "🧴 سوق التوابل والعطور", desc: "البخور 20–60، الزعفران ≈ 13 AED للغرام (تحت 11 غالباً مغشوش)، دهن العود (فاوض 30–50%).", move: "مشي", dur: "35 د", cost: 0 },
-      { t: "21:25", p: "goldsouk", title: "🥇 سوق الذهب: اطلب قلادة الاسم", desc: "عيار 18، حوالي 2 غ: ≈ 850–950 AED مع الضريبة. سعر الغرام ثابت حسب السوق: فاوض على أجرة الصنعة فقط. اطلب فاتورة بالوزن والعيار، والتوصيل إلى Arjaan يوم الجمعة.", move: "مشي 5 د", dur: "35 د", cost: 0 },
+      { t: "21:25", p: "goldsouk", title: "🥇 سوق الذهب: اطلب قلادة الاسم", desc: "عيار 18، حوالي 2 غ: ≈ 850–950 AED مع الضريبة. سعر الغرام ثابت حسب السوق: فاوض على أجرة الصنعة فقط. اطلب فاتورة بالوزن والعيار، والتوصيل إلى Media One يوم الجمعة.", move: "مشي 5 د", dur: "35 د", cost: 0 },
       { t: "22:00", p: "fahidi", title: "العبرة ثم عشاء Al Ustad Special Kabab", desc: "عبرة العودة إلى بر دبي ثم تاكسي قصير أو مشي إلى Al Ustad: كباب إيراني منذ 1978 (40–70). جرّب الكوبيده.", move: "عبرة + تاكسي قصير", dur: "1 س", cost: 70, tag: "est" },
       { t: "23:00", p: "hotel", title: "العودة للفندق", desc: "مترو BurJuman ← الأحمر ← Sobha Realty ← ترام (60 د)، أو تاكسي (~70) إن تأخرت. رتّب الحقائب الليلة: الجمعة ستعود متأخراً.", move: "مترو + ترام", dur: "1 س", cost: 0, tag: "co" }
     ]},
@@ -342,11 +342,11 @@ window.HOTELSRCH = {
     { k: "radbarsha", n: "Radisson Blu Hotel, Dubai Barsha Heights", st: 5, area: "Barsha Heights (ex Media Rotana)", lat: 25.0996943, lng: 55.1793175, lvl: 1, bf: "بعض الأسعار تشمل الفطور.", note: "قرب مترو Dubai Internet City؛ 10 د تاكسي للمكتب." },
     { k: "grandmil", n: "Grand Millennium Dubai", st: 5, area: "Barsha Heights", lat: 25.0979, lng: 55.1776, lvl: 1, bf: "أسعار مع الفطور متوفرة عادة.", note: "قرب مترو Dubai Internet City." },
     { k: "royalcentral", n: "Royal Central Hotel The Palm", st: 5, area: "Palm Jumeirah", lat: 25.1259127, lng: 55.153129, lvl: 2, bf: "تحقق من خيار الفطور.", note: "على النخلة، 15 د تاكسي للمكتب." },
-    { k: "mediaone", n: "Media One Hotel", st: 4, area: "Dubai Media City", lat: 25.0897789, lng: 55.1525559, lvl: 1, bf: "أسعار مع الفطور متوفرة عادة.", note: "4 نجوم فقط، لكن مشياً إلى المكتب." },
+    { k: "mediaone", n: "Media One Hotel", st: 4, area: "Dubai Media City", lat: 25.0897789, lng: 55.1525559, lvl: 1, bf: "أسعار مع الفطور متوفرة عادة.", note: "حجزك الحالي: Hip Room Queen مع الفطور، ≈ 491 AED لليلة." },
     { k: "lemeridien", n: "Le Méridien Mina Seyahi Beach Resort & Waterpark", st: 5, area: "Al Sufouh (شاطئ)", lat: 25.0919543, lng: 55.1471757, lvl: 3, bf: "منتجع؛ الفطور غالباً مشمول في عروض المنتجع.", note: "شاطئ خاص، قريب جداً، لكن ديسمبر غالي." },
     { k: "westin", n: "The Westin Dubai Mina Seyahi Beach Resort", st: 5, area: "Al Sufouh (شاطئ)", lat: 25.0929939, lng: 55.148868, lvl: 3, bf: "تحقق من خيار الفطور.", note: "منتجع شاطئي قريب جداً، غالباً فوق الميزانية." },
     { k: "hiltonpalm", n: "Hilton Dubai Palm Jumeirah", st: 5, area: "Palm Jumeirah", lat: 25.1055436, lng: 55.147101, lvl: 3, bf: "تحقق من خيار الفطور.", note: "شاطئ على جذع النخلة، غالباً فوق الميزانية." },
     { k: "dukes", n: "Dukes The Palm, a Royal Hideaway Hotel", st: 5, area: "Palm Jumeirah", lat: 25.1120798, lng: 55.1377278, lvl: 3, bf: "تحقق من خيار الفطور.", note: "شوهد بحوالي 500 USD في ديسمبر على Expedia." },
-    { k: "arjaan", n: "Arjaan by Rotana – Dubai Media City", st: 4, area: "Dubai Media City", lat: 25.0959964, lng: 55.1535793, lvl: 1, bf: "حجزك الحالي مع الفطور.", note: "المرجع: حجزك الحالي (شقق فندقية)." }
+    { k: "arjaan", n: "Arjaan by Rotana – Dubai Media City", st: 4, area: "Dubai Media City", lat: 25.0959964, lng: 55.1535793, lvl: 1, bf: "كان ممتلئاً.", note: "اخترته أولاً لكنه ممتلئ، فبقي الحجز في Media One." }
   ]
 };
