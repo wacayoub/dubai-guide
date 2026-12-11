@@ -129,11 +129,11 @@
       return '<span class="lgo ' + (R.best === kind ? "rec" : "alt") + '">' + ICON[ic] + "<b>" + label + "</b><i>" + (mins ? mins + " د" : "") + (price ? " · " + price : "") + "</i>" + (R.best === kind ? "<u>✓ الأنسب</u>" : "") + "</span>";
     }
     if (R.walk.km <= 2.5) chips.push(chip("walk", "walk", "مشياً", R.walk.mins, "مجاني"));
-    if (R.rail.ok && (R.walk.mins > 20 || R.rail.fixed)) chips.push(chip("rail", "rail", R.rail.line + (R.rail.tr ? " (" + R.rail.tr + " تبديل)" : ""), R.rail.mins, R.rail.fixed || (co ? "على الشركة" : "3–7.5 AED")));
+    if (R.rail.ok && (R.walk.mins > 20 || R.rail.fixed)) chips.push(chip("rail", "rail", R.rail.line + (R.rail.tr ? " (" + R.rail.tr + " تبديل)" : ""), R.rail.mins, R.rail.fixed || (co ? "Gold · الشركة؟" : "Gold 6–15 AED")));
     else if (!R.rail.ok && R.walk.mins > 20) chips.push('<span class="lgo alt">' + ICON.rail + "<b>ترام / مترو</b><i>" + R.rail.why + "</i></span>");
     if (R.walk.mins > 10 && km(P[leg.from], P[s.p]) > 0.6) chips.push(chip("taxi", "car", "تاكسي", R.taxi.mins, R.taxi.lo + "–" + R.taxi.hi + " AED"));
     return '<button class="legline lg2" data-go="' + s.p + '" data-from="' + leg.from + '" data-h="' + parseInt(s.t, 10) + '" data-mv="' + esc(s.move || "") + '" data-co="' + (co ? 1 : "") + '">' +
-      '<span class="lgh">من <bdi dir="ltr">' + esc(P[leg.from].en) + '</bdi><em>كل الخيارات والتطبيقات ‹</em></span><span class="lgs">' + chips.join("") + "</span></button>";
+      '<span class="lgs">' + (chips.filter(function (c) { return c.indexOf('lgo rec') > 0; })[0] || chips[0] || "") + '<em class="lgm">خيارات أخرى ‹</em></span></button>';
   }
 
   /* ---------- "Go": compare every way, then open the right app ---------- */
@@ -425,26 +425,39 @@
     return h + "</div>";
   }
 
+  function dayMini(d) {
+    var tot = dayTotal(d), today = todayId() === d.id;
+    return '<a class="dmini' + (today ? " today" : "") + '" href="#day-' + d.id + '">' + photo(d.hero) + '<span><small>' + d.label + " · " + d.dm + (today ? " · اليوم" : "") + "</small><b>" + esc(d.title) + '</b><em dir="ltr">' + fmt(tot) + " AED · " + fmt(mad(tot)) + " MAD</em></span></a>";
+  }
+  function tile(href, ic, title, sub, attr) {
+    return '<a class="tile" href="' + href + '"' + (attr || "") + '><i>' + ic + "</i><b>" + title + "</b>" + (sub ? "<small>" + sub + "</small>" : "") + "</a>";
+  }
   function home() {
     var totA = D.reduce(function (a, d) { return a + dayTotal(d); }, 0);
     var picks = X.filter(function (x) { return !x.plan && x.cat !== "mall" && x.tag !== "closed" && imgOf(x.img); }).slice(0, 8);
-    app.innerHTML = '<div class="screen"><header class="hero home">' + photo("dubai") + '<span class="credit">' + esc(creditOf("dubai")) + "</span>" +
-      '<div class="in"><div class="eyebrow">رحلة عمل · Samsung Media City</div><h1>دبي</h1><p>13 – 19 ديسمبر 2026 · 7 ليالٍ في <bdi>Media One Hotel</bdi></p></div></header>' +
-      nowCard() + '<div class="wrap" style="margin-top:12px">' + gpsCardHtml() + "</div>" +
-      '<div class="quick"><button data-go="hotel" data-from="here">' + ICON.car + '<b>إلى الفندق</b></button><button data-go="office" data-from="here">' + ICON.rail + '<b>إلى العمل</b></button><button data-go="dubaimall" data-from="here">' + ICON.pin + '<b>Dubai Mall</b></button><a href="#explore">' + ICON.nav + '<b>مكان آخر</b></a></div>' +
-      '<div class="wrap"><a class="shopban" href="#shop">' + photo("shopping") + '<span><small>الأحد · ' + SHOP.plans.length + ' خطط · ميزانية تقريبية</small><b>خطة التسوق</b><em dir="ltr">' + fmt(shopTotal()) + " AED · " + fmt(mad(shopTotal())) + " MAD · " + fmt(usd(shopTotal())) + " USD" + "</em></span></a>" +
-      '<div class="links" style="margin-top:10px"><a class="card lk" href="#dutyfree"><b dir="ltr" style="text-align:right">Duty Free</b><span>خطة السبت وحدود الجمارك</span></a><a class="card lk" href="#online"><b>تسوّق أونلاين</b><span>Amazon · Noon · Namshi</span></a><a class="card lk" href="#food"><b>أين آكل؟</b><span>مطاعم بسعر مناسب</span></a><a class="card lk" href="#hotels"><b>حجز فندق</b><span>5★ + فطور ≤ 150 USD</span></a></div>' +
-      '<section class="sec"><div class="sec-h"><h2>أيام الرحلة</h2><a href="#days">الكل</a></div><div class="days">' + D.map(dayCard).join("") + "</div></section>" +
-      '<section class="sec"><div class="sec-h"><h2>أماكن أخرى تستحق</h2><a href="#explore">استكشف ' + X.length + "</a></div>" +
+    var tdy = todayId();
+    app.innerHTML = '<div class="screen"><header class="hero home slim">' + photo("dubai") + '<span class="credit">' + esc(creditOf("dubai")) + "</span>" +
+      '<div class="in"><div class="eyebrow">دليلك في دبي · 13–19 ديسمبر</div><h1>دبي</h1><p><bdi>Media One Hotel</bdi> · Media City</p></div></header>' +
+      nowCard() +
+      '<div class="quick"><button data-go="hotel" data-from="here">' + ICON.car + '<b>إلى الفندق</b></button><button data-go="office" data-from="here">' + ICON.rail + '<b>إلى العمل</b></button><button data-drv="hotel">' + ICON.pin + '<b>بطاقة السائق</b></button><a href="#map">' + ICON.nav + '<b>الخريطة</b></a></div>' +
+      '<div class="wrap">' +
+      '<section class="sec"><div class="sec-h"><h2>' + (tdy ? "برنامج الأيام" : "برنامج الرحلة") + '</h2><a href="#days">الكل ‹</a></div><div class="hscroll">' + D.map(dayMini).join("") + "</div></section>" +
+      '<section class="sec"><div class="sec-h"><h2>دليلك العملي</h2></div><div class="tiles">' +
+      tile("#shop", "🛍️", "التسوق", "الأحد · Mall of the Emirates") +
+      tile("#food", "🍽️", "أين آكل؟", "مطاعم بسعر مناسب") +
+      tile("#money", "💱", "الصرف", "أرخص سعر") +
+      tile("#budget", "💰", "الميزانية", fmt(mad(totA)) + " MAD") +
+      tile("#more", "✅", "التحضير", checklistCount()) +
+      tile("#dutyfree", "✈️", "Duty Free", "السبت والجمارك") +
+      tile("#online", "📦", "أونلاين", "Amazon · Noon") +
+      tile("#explore", "🧭", "اكتشف", X.length + " مكاناً") +
+      tile("#more", "📱", "التطبيقات", "Careem · RTA") +
+      "</div></section>" +
+      '<section class="sec"><div class="sec-h"><h2>أماكن أخرى تستحق</h2><a href="#explore">الكل ‹</a></div>' +
       '<div class="hscroll">' + picks.map(function (x) {
         return '<button class="pcard" data-x="' + x.k + '">' + photo(x.img) + '<span><b>' + esc(x.en) + "</b><small>" + (x.price === 0 ? "مجاني" : x.price ? fmt(x.price) + " AED · " + fmt(mad(x.price)) + " MAD" : "") + "</small></span></button>";
       }).join("") + "</div></section>" +
-      '<section class="sec"><div class="big">' +
-      '<a class="card lk" href="#budget"><b class="num">' + fmt(mad(totA)) + ' MAD</b><span>الخطة A · ' + fmt(totA) + " AED · " + fmt(usd(totA)) + " USD" + "</span></a>" +
-      '<a class="card lk" href="#money"><b>صرف العملة</b><span>أين تصرف بأرخص سعر</span></a>' +
-      '<a class="card lk" href="#more" data-drv="hotel"><b>بطاقة السائق</b><span>عنوان الفندق للتاكسي</span></a>' +
-      '<a class="card lk" href="#more"><b>قائمة التحضير</b><span>' + checklistCount() + "</span></a>" +
-      "</div></section></div></div>";
+      '<section class="sec">' + gpsCardHtml() + "</section></div></div>";
   }
 
   function daysList() {
@@ -469,10 +482,11 @@
     var h = '<div class="screen"><header class="hero sm">' + photo(d.hero) +
       '<a class="back" href="#days" aria-label="رجوع">' + ICON.back + "</a>" + '<span class="credit">' + esc(creditOf(d.hero)) + "</span>" +
       '<div class="in"><div class="eyebrow">' + d.label + " · " + d.dm + " 2026</div><h1>" + esc(d.title) + '</h1><p dir="ltr" style="text-align:right">' + esc(d.sub) + "</p></div></header>" +
+      '<nav class="dchips">' + D.map(function (x) { return '<a href="#day-' + x.id + '"' + (x === d ? ' class="on"' : "") + ">" + x.label + "<small>" + x.dm.split(" ")[0] + "</small></a>"; }).join("") + "</nav>" +
       '<div class="daysum"><div><span>مصروفك اليوم</span>' + money(tot, "lg") + '</div><div><span>المواصلات (الشركة)</span>' + money(transit) + "</div></div>" +
       '<div class="prog"><div class="bar"><div style="width:' + Math.round(pr.done / pr.all * 100) + '%"></div></div><span>' + pr.done + " من " + pr.all + " تم</span></div>" +
-      exitBox(d) +
-      '<div class="intro">' + esc(d.intro) + (d.shop ? '<a class="btn gold" style="width:100%;margin-top:10px" href="#shop">خطة التسوق والميزانية</a>' : "") + (FOODDAY[d.id] ? '<a class="btn ghost" style="width:100%;margin-top:10px" href="#food-' + FOODDAY[d.id] + '">أين آكل اليوم؟ مطاعم مشهورة بسعر مناسب</a>' : "") + (d.id === "sat" || d.id === "fri" ? '<a class="btn gold" style="width:100%;margin-top:10px" href="#dutyfree">Duty Free: الخطة والأدوات</a>' : "") + "</div>" +
+      '<div class="intro">' + esc(d.intro) + '<div class="ichips">' + (d.shop ? '<a href="#shop">🛍️ التسوق</a>' : "") + (FOODDAY[d.id] ? '<a href="#food-' + FOODDAY[d.id] + '">🍽️ أين آكل؟</a>' : "") + (d.id === "sat" || d.id === "fri" ? '<a href="#dutyfree">✈️ Duty Free</a>' : "") + '<a href="#map">🗺️ الخريطة</a></div></div>' +
+      (WORK[d.id] ? '<details class="fold"' + (EXIT[d.id] ? " open" : "") + '><summary>🕔 خرجت من العمل باكراً أو متأخراً؟</summary>' + exitBox(d) + "</details>" : "") +
       '<section class="agenda"><div class="agh"><b>جدول اليوم</b><span>اضغط على أي سطر للتفاصيل</span></div><ol>' +
       visible.map(function (s) {
         var pl = P[s.p], e = endT(s), st = s === curStop ? " now" : s === nextStop ? " next" : "";
@@ -482,11 +496,11 @@
       '<div class="map" id="dmap"><div class="mapnote">الخريطة تحتاج إنترنت. الأرقام والاتجاهات تعمل.</div><button class="mapbtn" style="top:10px;left:10px" id="dloc" aria-label="موقعي">' + ICON.loc + "</button></div>" +
       '<div class="switch">' + (hasB ? '<label><input type="checkbox" id="showB"' + (showB ? " checked" : "") + "> الخطة B</label>" : "<span></span>") +
       "</div>" +
-      '<div class="legend"><span class="g">أخضر = الوسيلة الأنسب</span><span class="r">أحمر = أطول أو أعقد أو أغلى</span></div>' +
+
       '<ol class="tl">';
     var prevKey = d.id === "sun" ? null : "hotel";
     visible.forEach(function (s) {
-      var pl = P[s.p], ik = pl.img, tag = TAGS[s.tag], done = isDone(d, s);
+      var pl = P[s.p], ik = /^(ترام|مترو|تاكسي|العودة|مشي)/.test(s.title) ? null : pl.img, tag = TAGS[s.tag], done = isDone(d, s);
       var from = prevKey && LUNCH[prevKey] && !LUNCH[s.p] ? "office" : prevKey;
       var hour = parseInt(s.t, 10);
       var leg = from && s.tag !== "opt" ? legOptions(from, s, hour) : (from && s.tag === "opt" ? legOptions(from, s, hour) : null);
@@ -499,7 +513,7 @@
         (imgOf(ik) ? '<div class="ph">' + photo(ik) + '<span class="num-b">' + num[s.p] + "</span>" + (state === "now" ? '<span class="st">الآن</span>' : state === "next" ? '<span class="st nx">التالي</span>' : "") + "</div>" : "") +
         '<div class="bd"><div class="when" dir="ltr">' + s.t + (et ? " → " + et : "") + (s.dur && s.dur !== "—" ? '<span>' + esc(s.dur) + "</span>" : "") + "</div>" +
         '<h3 class="enh">' + (imgOf(ik) ? "" : '<span class="nb">' + num[s.p] + "</span>") + '<bdi dir="ltr">' + esc(pl.en) + "</bdi></h3>" + '<div class="arn">' + esc(pl.ar) + " " + distSpan(pl) + "</div>" +
-        '<div class="act">' + esc(s.title) + "</div>" + (s._warn ? '<p class="warn">⚠️ ' + esc(s._warn) + "</p>" : "") + (s._slack ? '<p class="slack">⏳ لديك حوالي ' + s._slack + " د إضافية قبل هذا الحجز: تجوّل أو صوّر على مهلك.</p>" : "") + (s.t !== s.t0 ? '<p class="moved">كان ' + s.t0 + "</p>" : "") + (s.desc ? "<p>" + esc(s.desc) + "</p>" : "") +
+        '<div class="act">' + esc(s.title) + "</div>" + (s._warn ? '<p class="warn">⚠️ ' + esc(s._warn) + "</p>" : "") + (s._slack ? '<p class="slack">⏳ لديك حوالي ' + s._slack + " د إضافية قبل هذا الحجز: تجوّل أو صوّر على مهلك.</p>" : "") + (s.t !== s.t0 ? '<p class="moved">كان ' + s.t0 + "</p>" : "") + (s.desc ? '<details class="more"><summary>التفاصيل والنصائح</summary><p>' + esc(s.desc) + "</p></details>" : "") +
         '<div class="tags">' + (s.cost > 0 ? money(s.cost) : '<span class="money free">مجاني / مشمول</span>') + (tag ? '<span class="chip ' + tag[1] + '">' + tag[0] + "</span>" : "") + "</div>" +
         '<div class="acts"><button class="btn sm donebtn' + (done ? " on" : "") + '" data-done="' + s._i + '">' + ICON.check + (done ? "تم" : "تم؟") + "</button>" +
         '<button class="btn sm gobtn" data-go="' + s.p + '" data-from="' + (from || "") + '" data-h="' + hour + '" data-mv="' + esc(s.move || "") + '" data-co="' + (s.tag === "co" ? 1 : "") + '">' + ICON.nav + "اذهب</button>" +
@@ -508,7 +522,7 @@
         "</div></div></div></li>";
       if (s.tag !== "opt") prevKey = s.p;
     });
-    h += '</ol><p class="fine">اضغط «اذهب» لمقارنة كل الوسائل وفتح التطبيق المناسب. أسعار التاكسي تقديرية: 5–5.5 AED بداية (25 من المطار) + 2.1–2.5 AED/كم، حد أدنى 12 من الشارع و13 بالتطبيق + رسوم حجز 4–7.5، وسالك 4–6 خارج 1–6 صباحاً.</p><div class="daynav">' +
+    h += '</ol><details class="fold fine"><summary>كيف أحسب المواصلات؟</summary><p class="fine">اضغط «اذهب» لمقارنة كل الوسائل وفتح التطبيق المناسب. أسعار التاكسي تقديرية: 5–5.5 AED بداية (25 من المطار) + 2.1–2.5 AED/كم، حد أدنى 12 من الشارع و13 بالتطبيق + رسوم حجز 4–7.5، وسالك 4–6 خارج 1–6 صباحاً.</p></details><div class="daynav">' +
       (idx > 0 ? '<a class="btn ghost" href="#day-' + D[idx - 1].id + '">→ ' + D[idx - 1].label + "</a>" : "") +
       (idx < D.length - 1 ? '<a class="btn" href="#day-' + D[idx + 1].id + '">' + D[idx + 1].label + " ←</a>" : "") + "</div></div>";
     var y = window.scrollY;
