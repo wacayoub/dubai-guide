@@ -432,6 +432,23 @@
   function tile(href, ic, title, sub, attr) {
     return '<a class="tile" href="' + href + '"' + (attr || "") + '><i>' + ic + "</i><b>" + title + "</b>" + (sub ? "<small>" + sub + "</small>" : "") + "</a>";
   }
+  function convHtml(p) {
+    return '<section class="sec"><div class="sec-h"><h2>💱 محوّل العملات</h2><span dir="ltr">1 AED = ' + T.rate + " MAD · 1$ = " + MONEY.usdPeg + " AED</span></div>" +
+      '<div class="card conv3"><label>AED<input id="' + p + '-aed" type="number" inputmode="decimal" value="100"></label><label>MAD<input id="' + p + '-mad" type="number" inputmode="decimal"></label><label>USD<input id="' + p + '-usd" type="number" inputmode="decimal"></label></div></section>';
+  }
+  function bindConv(p) {
+    var a = document.getElementById(p + "-aed"), m = document.getElementById(p + "-mad"), u = document.getElementById(p + "-usd");
+    if (!a) return;
+    function r2(n) { return Math.round(n * 100) / 100; }
+    function from(which) {
+      var v = parseFloat(which.value) || 0, aed = which === a ? v : which === m ? v / T.rate : v * MONEY.usdPeg;
+      if (which !== a) a.value = r2(aed);
+      if (which !== m) m.value = r2(mad(aed));
+      if (which !== u) u.value = r2(usd(aed));
+    }
+    [a, m, u].forEach(function (el) { el.oninput = function () { from(el); }; el.onfocus = function () { el.select(); }; });
+    from(a);
+  }
   function home() {
     var totA = D.reduce(function (a, d) { return a + dayTotal(d); }, 0);
     var picks = X.filter(function (x) { return !x.plan && x.cat !== "mall" && x.tag !== "closed" && imgOf(x.img); }).slice(0, 8);
@@ -440,7 +457,7 @@
       '<div class="in"><div class="eyebrow">دليلك في دبي · 13–19 ديسمبر</div><h1>دبي</h1><p><bdi>Media One Hotel</bdi> · Media City</p></div></header>' +
       nowCard() +
       '<div class="quick"><button data-go="hotel" data-from="here">' + ICON.car + '<b>إلى الفندق</b></button><button data-go="office" data-from="here">' + ICON.rail + '<b>إلى العمل</b></button><button data-drv="hotel">' + ICON.pin + '<b>بطاقة السائق</b></button><a href="#map">' + ICON.nav + '<b>الخريطة</b></a></div>' +
-      '<div class="wrap">' +
+      '<div class="wrap">' + convHtml("h") +
       '<section class="sec"><div class="sec-h"><h2>' + (tdy ? "برنامج الأيام" : "برنامج الرحلة") + '</h2><a href="#days">الكل ‹</a></div><div class="hscroll">' + D.map(dayMini).join("") + "</div></section>" +
       '<section class="sec"><div class="sec-h"><h2>دليلك العملي</h2></div><div class="tiles">' +
       tile("#shop", "🛍️", "التسوق", "الأحد · Mall of the Emirates") +
@@ -458,6 +475,7 @@
         return '<button class="pcard" data-x="' + x.k + '">' + photo(x.img) + '<span><b>' + esc(x.en) + "</b><small>" + (x.price === 0 ? "مجاني" : x.price ? fmt(x.price) + " AED · " + fmt(mad(x.price)) + " MAD" : "") + "</small></span></button>";
       }).join("") + "</div></section>" +
       '<section class="sec">' + gpsCardHtml() + "</section></div></div>";
+    bindConv("h");
   }
 
   function daysList() {
@@ -692,18 +710,10 @@
       (nDays > 7 ? (cum = T.allowanceMad * (nDays - 7), '<tr><td>السبت 12 (السفر)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num" style="color:var(--ok)">+' + fmt(cum) + "</td></tr>") : "") +
       rows.map(function (r) { cum += T.allowanceMad - mad(r.aed); return "<tr><td>" + r.d.label + '</td><td class="num">' + fmt(r.aed) + '</td><td class="num">' + fmt(mad(r.aed)) + '</td><td class="num">' + fmt(usd(r.aed)) + '</td><td class="num" style="color:' + (cum < 0 ? "var(--bad)" : "var(--ok)") + '">' + (cum > 0 ? "+" : "") + fmt(cum) + "</td></tr>"; }).join("") +
       "</table></div></section>" +
-      '<section class="sec"><div class="sec-h"><h2>محوّل سريع</h2></div><div class="card conv3"><label>AED<input id="c-aed" type="number" inputmode="decimal" value="100"></label><label>MAD<input id="c-mad" type="number" inputmode="decimal"></label><label>USD<input id="c-usd" type="number" inputmode="decimal"></label></div></section>' +
+      convHtml("c") +
       '<section class="sec"><div class="sec-h"><h2>المواصلات على الشركة</h2></div><div class="card" style="font-size:14px">' +
       "<p style=\"margin:0 0 6px\">بطاقة Nol Gold + رحلات مخططة ≈ " + money(136) + "</p><p style=\"margin:0 0 6px\">تذكرة 7 أيام Gold لكل المناطق + البطاقة = " + money(245) + ' <span class="chip t-off">رسمي RTA</span></p><p style="margin:0">التوصية: ادفع لكل رحلة، واحتفظ بإيصالات الشحن.</p></div></section></div></div>';
-    var a = document.getElementById("c-aed"), m = document.getElementById("c-mad"), u = document.getElementById("c-usd");
-    function from(which) {
-      var v = parseFloat(which.value) || 0, aed = which === a ? v : which === m ? v / T.rate : v * MONEY.usdPeg;
-      if (which !== a) a.value = Math.round(aed * 100) / 100;
-      if (which !== m) m.value = Math.round(mad(aed) * 100) / 100;
-      if (which !== u) u.value = Math.round(usd(aed) * 100) / 100;
-    }
-    [a, m, u].forEach(function (el) { el.oninput = function () { from(el); }; });
-    from(a);
+    bindConv("c");
     bindSpend();
   }
 
