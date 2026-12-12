@@ -461,7 +461,7 @@
       '<section class="sec"><div class="sec-h"><h2>' + (tdy ? "برنامج الأيام" : "برنامج الرحلة") + '</h2><a href="#days">الكل ‹</a></div><div class="hscroll">' + D.map(dayMini).join("") + "</div></section>" +
       '<section class="sec"><div class="sec-h"><h2>دليلك العملي</h2></div><div class="tiles">' +
       tile("#shop", "🛍️", "التسوق", "الأحد · Mall of the Emirates") +
-      tile("#food", "🍽️", "أين آكل؟", "مطاعم بسعر مناسب") +
+      tile("#food", "🍽️", "أين آكل؟", "لبناني · يمني · مصري · إماراتي") +
       tile("#money", "💱", "الصرف", "أرخص سعر") +
       tile("#budget", "💰", "الميزانية", fmt(mad(totA)) + " MAD") +
       tile("#more", "✅", "التحضير", checklistCount()) +

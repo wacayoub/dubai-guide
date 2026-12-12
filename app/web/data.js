@@ -160,7 +160,7 @@ window.SHOP = {
 
 /* tag: off = رسمي، ver = يحتاج تحقق، est = تقدير، opt = اختياري (خطة B)، co = على الشركة */
 window.DAYS = [
-  { id: "sun", date: "2026-12-13", label: "الأحد", dm: "13 ديسمبر", title: "سكي دبي والتسوق ثم المارينا", sub: "Ski Dubai · Mall of the Emirates · JBR · Dhow Cruise", hero: "ski", cost: 535, shop: true,
+  { id: "sun", date: "2026-12-13", label: "الأحد", dm: "13 ديسمبر", title: "سكي دبي والتسوق ثم المارينا", sub: "Ski Dubai · Mall of the Emirates · JBR · Dhow Cruise", hero: "ski", cost: 545, shop: true,
     intro: "يومك الحر الوحيد، كله في مكانين قريبين. الصباح في مول الإمارات: التزلج في الثلج داخل Ski Dubai أولاً (قبل أن تحمل المشتريات)، ثم غداء وكل التسوق الكبير. مساءً أقرب منطقة للفندق بالترام: غروب الشمس على شاطئ JBR، الجسر إلى Bluewaters، ثم عشاء في قارب داو تقليدي بين أبراج المارينا. العودة 22:20 لأن العمل غداً 08:00.",
     stops: [
       { t: "02:00", p: "dxb", title: "الهبوط في مطار دبي", desc: "الجوازات والأمتعة 45–75 دقيقة.", move: "—", dur: "1–1.5 س" },
@@ -168,12 +168,12 @@ window.DAYS = [
       { t: "09:45", p: "hotel", title: "فطور", desc: "نَم حتى 09:15. خذ جوارب طويلة.", move: "—", dur: "40 د", cost: 0 },
       { t: "10:30", p: "moe", title: "ترام + مترو إلى Mall of the Emirates", desc: "💳 اشترِ Nol Gold (25، فيها 19 رصيد) واركب عربة Gold Class في مقدمة القطار والترام من آلة محطة ترام Media City أو مكتب محطة مترو Sobha Realty. ترام إلى Sobha Realty ثم المترو الأحمر باتجاه Centrepoint حتى Mall of the Emirates، والمحطة متصلة بالمول. إن لم تجد آلة تبيع Nol في محطة الترام: تاكسي 15 د (≈35).", move: "ترام + مترو 30 د", dur: "30 د", cost: 35, tag: "ver" },
       { t: "11:00", p: "ski", fix: 1, title: "⛷️ التزلج في الثلج: Ski Dubai", desc: "تذكرة Snow Plus (≈275–325 حسب البائع): Snow Park كاملاً (زلاجات، تلفريك، بطاريق إن توفرت) + إضافة واحدة تختارها: ساعتان على المنحدر (لمن يعرف التزلج فقط) أو جولتان على Snow Bullet (زيبلاين فوق الثلج). ✅ للمبتدئ: اختر Snow Bullet. ⚠️ الدرس غير مشمول: إن أردت تعلّم التزلج فاحجز درس المبتدئين منفصلاً (سعره غير متحقق). الجاكيت والبنطلون والحذاء مشمولة؛ القفازات عادة لا (تُشترى هناك). يفتح 10:00 (09:00 في نهاية الأسبوع). ⚠️ احجز مسبقاً، وبعض البائعين لا يستردون المبلغ.", move: "مشي", dur: "2 س 30 د", cost: 275, tag: "ver" },
-      { t: "13:30", p: "moe", title: "غداء أمام Ski Dubai", desc: "ساحة الطعام (25–40).", move: "مشي", dur: "35 د", cost: 40, tag: "est" },
+      { t: "13:30", p: "moe", title: "🇱🇧 غداء لبناني: Al Hallab", desc: "في ساحة طعام مول الإمارات أمام Ski Dubai: صحن مشاوي مشكّلة أو شاورما صحن مع حمص (≈40–60، تحقق). بديل أسرع: باقي ساحة الطعام (25–40).", move: "مشي", dur: "35 د", cost: 50, tag: "est" },
       { t: "14:05", p: "moe", title: "👕 الملابس والصرف", desc: "Adidas وNike وSun & Sand Sports وسلاسل الملابس. اطلب Tax Free فوق 250 AED واحتفظ بالفواتير. 💱 اصرف ≈ 300 AED نقداً، ودولارات الفندق (≈ 950 USD) إن أردت الدفع بالدرهم، في Al Ansari Exchange (Metro Link) بالطابق 1 قرب مواقف C، على طريقك من المترو. قارن بسعر الربط 3.6725.", move: "مشي", dur: "1 س", cost: 0, tag: "ver" },
       { t: "15:05", p: "moe", title: "🧴 Carrefour: العطور والتمور", desc: "🧳 الحقيبة الكبيرة اشتُريت من المغرب (Worldline GM). حقيبة ثانية فقط إن لم تتسع المشتريات وتذكرتك تسمح: Senator KH134 75 سم ≈ 129 AED بالتخفيض (تحقق). Lattafa ×6 (55–80)، Al Nassma ×6 (≈ 32)، تمور سكري أو مجهول (35–40 للكيلو). ثم Swiss Arabian: Shaghaf Oud (≈ 189، تحقق من الفرع). 🎮 PS5 اختياري: فقط ≤ 2,500 AED نسخة الشرق الأوسط.", move: "مشي", dur: "1 س", cost: 0, tag: "ver" },
       { t: "16:05", p: "hotel", title: "تاكسي إلى الفندق وراحة", desc: "اترك المشتريات في الغرفة واسترح نصف ساعة.", move: "تاكسي 15 د", dur: "55 د", cost: 35, tag: "est" },
       { t: "17:00", p: "jbr", title: "ترام إلى JBR", desc: "من محطة Media City (قرب الفندق) إلى JBR 1. ادفع ببطاقة Nol Gold واركب عربة Gold.", move: "ترام 20 د", dur: "20 د", cost: 10, tag: "est" },
-      { t: "17:20", p: "jbr", title: "🌅 الغروب على شاطئ JBR وThe Walk", desc: "الغروب حوالي 17:30 فوق البحر وعين دبي. 📿 صلِّ المغرب بعده في أقرب مصلّى (The Beach أو ابحث mosque في Google Maps). ثم ممشى المحلات والمطاعم.", move: "مشي 3 د", dur: "55 د", cost: 0 },
+      { t: "17:20", p: "jbr", title: "🌅 الغروب على شاطئ JBR وThe Walk", desc: "الغروب حوالي 17:30 فوق البحر وعين دبي. 📿 صلِّ المغرب بعده في أقرب مصلّى (The Beach أو ابحث mosque في Google Maps). ثم ممشى المحلات والمطاعم. 🧆 وجبة خفيفة إن جعت: Operation: Falafel على The Beach (≈15–30)، فالعشاء في القارب.", move: "مشي 3 د", dur: "55 د", cost: 0 },
       { t: "18:15", p: "bluewaters", title: "الجسر إلى Bluewaters", desc: "10–15 د مشياً، وعين دبي من الأسفل مضاءة. الركوب نفسه مغلق منذ مارس 2026 حسب التقارير: تحقق في aindubai.com.", move: "مشي 15 د", dur: "45 د", cost: 0 },
       { t: "19:05", p: "alrahim", title: "🕌 صلاة العشاء في مسجد الرحيم ثم ممشى المارينا", desc: "من Bluewaters عبر JBR إلى Marina Walk بين اليخوت والأبراج المضاءة. صلِّ العشاء (حوالي 18:50) في مسجد الرحيم على الممشى قبل القارب. وجبة خفيفة فقط: العشاء في القارب.", move: "مشي 20 د", dur: "40 د", cost: 0 },
       { t: "19:45", p: "dhow", fix: 1, title: "⛵ عشاء في قارب داو", desc: "قارب خشبي تقليدي في قناة المارينا حتى عين دبي، مع بوفيه عشاء. السعر ≈120–350 حسب الشركة. ⚠️ احجز مسبقاً، وتأكد من رصيف الانطلاق (عادة قرب Marina Mall) ووقت الصعود (غالباً 19:45–20:00) وأن العشاء مشمول.", move: "مشي", dur: "2 س", cost: 130, tag: "ver" },
@@ -225,7 +225,7 @@ window.DAYS = [
       { t: "20:10", p: "abraDeira", title: "⛵ العبرة إلى ديرة", desc: "قارب خشبي تقليدي عبر الخور. ادفع نقداً.", move: "عبرة", dur: "10 د", cost: 1, tag: "off" },
       { t: "20:20", p: "spicesouk", title: "🧴 سوق التوابل والعطور", desc: "البخور 20–60، الزعفران ≈ 13 AED للغرام (تحت 11 غالباً مغشوش)، دهن العود (فاوض 30–50%).", move: "مشي", dur: "35 د", cost: 0 },
       { t: "20:55", p: "goldsouk", title: "🥇 سوق الذهب: اطلب قلادة الاسم", desc: "عيار 18، حوالي 2 غ: ≈ 850–950 AED مع الضريبة. سعر الغرام ثابت حسب السوق: فاوض على أجرة الصنعة فقط. اطلب فاتورة بالوزن والعيار، والتوصيل إلى Media One يوم الجمعة.", move: "مشي 5 د", dur: "35 د", cost: 0 },
-      { t: "21:30", p: "fahidi", title: "العبرة ثم عشاء Al Ustad Special Kabab", desc: "عبرة العودة إلى بر دبي ثم تاكسي قصير أو مشي إلى Al Ustad: كباب إيراني منذ 1978 (40–70). جرّب الكوبيده.", move: "عبرة + تاكسي قصير", dur: "1 س", cost: 70, tag: "est" },
+      { t: "21:30", p: "fahidi", title: "العبرة ثم عشاء Al Ustad Special Kabab", desc: "عبرة العودة إلى بر دبي ثم تاكسي قصير أو مشي إلى Al Ustad: كباب إيراني منذ 1978 (40–70). جرّب الكوبيده. 🇦🇪 بديل إماراتي: Al Fanar في السيف (≈60–110، تحقق) إن أردت المطبخ المحلي.", move: "عبرة + تاكسي قصير", dur: "1 س", cost: 70, tag: "est" },
       { t: "22:30", p: "hotel", title: "العودة للفندق", desc: "مترو BurJuman ← الأحمر ← Sobha Realty ← ترام (60 د)، أو تاكسي (~70) إن تأخرت. رتّب الحقائب الليلة: الجمعة ستعود متأخراً.", move: "مترو + ترام", dur: "1 س", cost: 0, tag: "co" }
     ]},
   { id: "fri", date: "2026-12-18", label: "الجمعة", dm: "18 ديسمبر", title: "مسجد جميرا والأكواريوم وSky Views", sub: "Jumeirah Mosque · Dubai Aquarium · Sky Views", hero: "jmosque", cost: 494,
@@ -305,9 +305,12 @@ window.FOOD = [
     { n: "Joga", what: "بول وسلطات وراب", lo: 40, hi: 50, q: "Joga Dubai Media City", p: "joga" } ],
     tip: "الفطور مشمول في الفندق: كُل جيداً صباحاً فيكفيك غداء خفيف." },
   { day: "sun", title: "الأحد · مول الإمارات وسكي دبي ثم JBR", area: "Al Barsha · JBR · Marina", items: [
-    { n: "Mall of the Emirates food court", what: "غداء سريع أمام Ski Dubai", lo: 25, hi: 40, q: "Mall of the Emirates food court" },
+    { n: "Al Hallab (الحلاب)", what: "🇱🇧 لبناني في ساحة طعام مول الإمارات: مشاوي مشكّلة، شاورما صحن، حمص، فتة. غداء البرنامج", lo: 40, hi: 60, q: "Al Hallab Mall of the Emirates", ver: 1 },
+    { n: "Karam Beirut", what: "🇱🇧 لبناني بجلسة، الطابق 1 في مول الإمارات: أغلى، إن كان عندك وقت", lo: 70, hi: 120, q: "Karam Beirut Mall of the Emirates", ver: 1 },
+    { n: "Mall of the Emirates food court", what: "بديل سريع إن كان الحلاب مزدحماً", lo: 25, hi: 40, q: "Mall of the Emirates food court" },
+    { n: "Operation: Falafel (JBR)", what: "🧆 وجبة خفيفة أثناء جولة الغروب: فلافل أو منقوشة صغيرة. على The Beach، مفتوح 24 س حسب المصدر", lo: 15, hi: 30, q: "Operation Falafel The Beach JBR", ver: 1 },
     { n: "عشاء قارب الداو", what: "بوفيه مشمول في التذكرة عادة: تأكد عند الحجز", lo: 100, hi: 200, q: "Dubai Marina dhow cruise dinner", ver: 1 } ],
-    tip: "وجبة خفيفة فقط قبل القارب: العشاء فيه." },
+    tip: "وجبة خفيفة فقط قبل القارب: العشاء فيه. عند حجز الداو اختر شركة تذكر «Arabic buffet»." },
   { day: "mon", title: "الاثنين · القرية العالمية", area: "Global Village", items: [
     { n: "أكشاك القرية العالمية", what: "أكل من كل البلدان: كباب تركي، أكل شارع", lo: 30, hi: 60, q: "Global Village Dubai" },
     { n: "🍩 لقيمات + شاي كرك", what: "حلوى إماراتية مقلية بدبس التمر، وشاي بالحليب والهيل: الذوق الإماراتي الذي يُسأل عنه", lo: 10, hi: 25, q: "Luqaimat Global Village Dubai" } ],
@@ -322,8 +325,15 @@ window.FOOD = [
   { day: "thu", title: "الخميس · دبي القديمة (الأرخص والأشهر)", area: "Bur Dubai · Al Fahidi · Deira", items: [
     { n: "Al Ustad Special Kabab", what: "كباب إيراني منذ 1978، مؤسسة في بر دبي. جرّب الكوبيده", lo: 40, hi: 70, q: "Al Ustad Special Kabab Bur Dubai" },
     { n: "Arabian Tea House", what: "فناء تراثي في الفهيدي: شاي، فطائر، أطباق إماراتية. مقابل بريد المصلى", lo: 20, hi: 60, q: "Arabian Tea House Al Fahidi" },
-    { n: "Al Mallah", what: "شاورما ومشاوي شامية، حصص كبيرة", lo: 18, hi: 35, q: "Al Mallah restaurant Dubai", ver: 1 } ],
+    { n: "Al Mallah", what: "شاورما ومشاوي شامية، حصص كبيرة", lo: 18, hi: 35, q: "Al Mallah restaurant Dubai", ver: 1 },
+    { n: "Al Fanar (السيف)", what: "🇦🇪 أكل إماراتي على الخور (مختار في دليل ميشلان، فئة $): مجبوس، هريس، عصيدة التمر. بديل Al Ustad إن أردت المطبخ المحلي", lo: 60, hi: 110, q: "Al Fanar Restaurant Al Seef Dubai", ver: 1 } ],
     tip: "أرخص مناطق دبي للأكل. Al Ustad هو عشاء البرنامج." },
+  { day: "arab", title: "عربي أصيل قرب الفندق (بديل لأي مساء)", area: "Al Barsha · 10–15 د بالتاكسي", items: [
+    { n: "Mandi Man", what: "🇾🇪 مندي يمني: دجاج أو لحم على الأرز. خلف مول الإمارات", lo: 26, hi: 50, q: "Mandi Man Al Barsha 1", ver: 1 },
+    { n: "Jamr Wa Hajar Mandi", what: "🇾🇪 مندي يمني تقليدي، قرب مول الإمارات", lo: 30, hi: 60, q: "Jamr Wa Hajar Mandi Al Barsha", ver: 1 },
+    { n: "Masmat Baha", what: "🇪🇬 مصري: كشري، ملوخية، فتة، مشاوي. حصص كبيرة وجو عائلي", lo: 50, hi: 100, q: "Masmat Baha Al Barsha", ver: 1 },
+    { n: "Koshari Abu Tarek", what: "🇪🇬 كشري مصري رخيص في البرشاء", lo: 20, hi: 50, q: "Koshari Abu Tarek Al Barsha Dubai", ver: 1 } ],
+    tip: "مناسبة لأي مساء ترجع فيه متعباً من العمل. الأسعار من مدونات وتطبيقات توصيل: تحقق في Google Maps." },
   { day: "fri", title: "الجمعة · دبي مول", area: "Downtown", items: [
     { n: "Dubai Mall food court", what: "عشرات السلاسل، الأسرع قبل التاكسي", lo: 25, hi: 40, q: "Dubai Mall food court" } ],
     tip: "عشاء سريع ثم الفندق: الطائرة 07:00." }
