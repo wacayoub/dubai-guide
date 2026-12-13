@@ -26,8 +26,8 @@ window.EXPLORE = [
   { k: "atlantis", cat: "sight", ar: "أتلانتس (من الخارج)", en: "Atlantis The Palm", lat: 25.1304, lng: 55.1171, img: "atlantis", price: 0, hours: "دائماً", tag: "off", plan: "mon" },
   // شواطئ وواجهات
   { k: "marina", cat: "sea", ar: "ممشى دبي مارينا", en: "Dubai Marina Walk", lat: 25.0805, lng: 55.1405, img: "marina", price: 0, hours: "دائماً", tag: "off", plan: "tue" },
-  { k: "jbr", cat: "sea", ar: "ذا ووك وشاطئ JBR", en: "The Walk & JBR Beach", lat: 25.0766345, lng: 55.1326685, img: "jbr", price: 0, note: "اختياري بعد القارب مساء الثلاثاء", hours: "دائماً", tag: "off", plan: null },
-  { k: "bluewaters", cat: "sea", ar: "جزيرة بلوواترز", en: "Bluewaters Island", lat: 25.0806, lng: 55.1196, img: "bluewaters", price: 0, note: "تراها من قارب الداو مساء الثلاثاء", hours: "دائماً", tag: "off", plan: null },
+  { k: "jbr", cat: "sea", ar: "ذا ووك وشاطئ JBR", en: "The Walk & JBR Beach", lat: 25.0766345, lng: 55.1326685, img: "jbr", price: 0, hours: "دائماً", tag: "off", plan: "tue" },
+  { k: "bluewaters", cat: "sea", ar: "جزيرة بلوواترز", en: "Bluewaters Island", lat: 25.0806, lng: 55.1196, img: "bluewaters", price: 0, hours: "دائماً", tag: "off", plan: "tue" },
   { k: "kite", cat: "sea", ar: "كايت بيتش", en: "Kite Beach", lat: 25.1647598, lng: 55.2076246, img: "kite", price: 0, hours: "دائماً", tag: "off", plan: null },
   { k: "lamer", cat: "sea", ar: "لا مير", en: "La Mer", lat: 25.2266634, lng: 55.2557005, img: "lamer", price: 0, note: "الشاطئ مجاني؛ قيد إعادة تطوير جزئي", hours: "دائماً", tag: "ver" },
   { k: "creekharbour", cat: "sea", ar: "خور دبي هاربر", en: "Dubai Creek Harbour", lat: 25.2075, lng: 55.3450, img: "creekharbour", price: 0, note: "ممشى وإطلالة على أفق دبي", hours: "دائماً", tag: "est" },
@@ -95,7 +95,7 @@ window.MONEY = {
     { day: "fri", name: "Al Ansari Exchange (Metro Link) – Mall of the Emirates", where: "Mall of the Emirates, Level 1 near Parking C", lat: 25.118107, lng: 55.200608, note: "الجمعة مساءً إن احتجت نقداً إضافياً للتسوق.", ver: 1 },
     { day: "tue", name: "Al Ansari Exchange – Dubai Marina Mall Branch", where: "Dubai Marina Mall (Marina Promenade)", lat: 25.076503, lng: 55.140374, phone: "+971 4 395 7127", note: "مساء الثلاثاء. قارن مع المكتب المجاور." },
     { day: "tue", name: "Redha Al Ansari Exchange – Dubai Marina", where: "Dubai Marina Mall, PM-013", lat: 25.0764874, lng: 55.1406725, phone: "+971 4 430 8970", note: "شركة مختلفة في نفس المول: قارن السعر بين المكتبين قبل الصرف." },
-    { day: "tue", name: "Al Ansari Exchange – The Beach JBR Branch", where: "The Beach, JBR (Kiosk TB-14)", lat: 25.075773, lng: 55.131419, phone: "+971 4 385 6226", note: "إن ذهبت إلى The Walk بعد القارب." },
+    { day: "tue", name: "Al Ansari Exchange – The Beach JBR Branch", where: "The Beach, JBR (Kiosk TB-14)", lat: 25.075773, lng: 55.131419, phone: "+971 4 385 6226", note: "مساء الثلاثاء على The Walk بعد القارب." },
     { day: "mon", name: "Al Ansari Exchange – Palm Jumeirah Mall Branch", where: "Nakheel Mall, Lower Ground", lat: 25.1140258, lng: 55.1387339, note: "مساء الاثنين قبل The View." },
     { day: "sun", name: "Travelex – DXB Terminal 1 / 3 Arrivals", where: "Dubai International Airport", lat: 25.2497144, lng: 55.3512297, note: "مفتوح 24 ساعة لكن أسعار المطار أسوأ. لا تصرف هنا إلا عند الضرورة: تاكسي RTA يقبل البطاقة.", airport: true }
   ],
