@@ -51,16 +51,15 @@
   function fmt1(n) { return (Math.round(n * 10) / 10).toLocaleString("en-US"); }
   function mad(aed) { return aed * T.rate; }
   function usd(aed) { return aed / MONEY.usdPeg; }
-  function eur(aed) { return aed / MONEY.eurAed; }
-  /* Every price in four currencies: AED · MAD · USD · EUR */
+  /* Every price in three currencies: AED · MAD · USD */
   function money(aed, cls) {
     if (aed === 0) return '<span class="money free">Free · مجاني</span>';
     if (aed == null) return '<span class="money">السعر غير معروف</span>';
-    return '<span class="money ' + (cls || "") + '"><b>' + fmt(aed) + ' AED</b><i>' + fmt(mad(aed)) + ' MAD</i><i>' + fmt(usd(aed)) + ' USD</i><i>' + fmt(eur(aed)) + " EUR</i></span>";
+    return '<span class="money ' + (cls || "") + '"><b>' + fmt(aed) + ' AED</b><i>' + fmt(mad(aed)) + ' MAD</i><i>' + fmt(usd(aed)) + " USD</i></span>";
   }
   function moneyRange(lo, hi) {
     function r(a, b) { var x = fmt(a), y = fmt(b); return x === y ? x : x + "–" + y; }
-    return '<span class="money"><b>' + r(lo, hi) + ' AED</b><i>' + r(mad(lo), mad(hi)) + ' MAD</i><i>' + r(usd(lo), usd(hi)) + " USD</i><i>" + r(eur(lo), eur(hi)) + " EUR</i></span>";
+    return '<span class="money"><b>' + r(lo, hi) + ' AED</b><i>' + r(mad(lo), mad(hi)) + ' MAD</i><i>' + r(usd(lo), usd(hi)) + " USD</i></span>";
   }
   function imgOf(key) { return key && M[key] ? M[key].img : null; }
   function photo(key) { var src = imgOf(key); return src ? '<img src="' + src + '" alt="" loading="lazy" decoding="async">' : ""; }
@@ -758,7 +757,7 @@
   var TDIR = { 5: 20, 4: 15, 3: 10, 2: 7 };
   function hsCfg() { try { return JSON.parse(load("hsCfg") || "null") || {}; } catch (e) { return {}; } }
   function hsQuotes() { try { return JSON.parse(load("hsQ") || "[]"); } catch (e) { return []; } }
-  function toAed(v, c) { return c === "USD" ? v * MONEY.usdPeg : c === "EUR" ? v * (MONEY.eurAed || 4) : c === "MAD" ? v / T.rate : v; }
+  function toAed(v, c) { return c === "USD" ? v * MONEY.usdPeg : c === "MAD" ? v / T.rate : v; }
   /* all-in per night: service 10% + municipality 7%, then VAT 5%, + Tourism Dirham per room/night */
   function allIn(q, relief) {
     var base = toAed(+q.price || 0, q.cur || "AED"); if (q.per === "stay") base = base / HS.nights;
@@ -864,7 +863,7 @@
       '<div class="sprow"><select id="hs-h" style="flex:1;width:0">' + HS.list.map(function (h) { return '<option value="' + h.k + '">' + esc(h.n) + " · " + h.st + "★</option>"; }).join("") + '<option value="_">فندق آخر…</option></select></div>' +
       '<div class="sprow" id="hs-otherrow" style="display:none"><input id="hs-other" type="text" placeholder="اسم الفندق"><select id="hs-st"><option value="5">5★</option><option value="4">4★</option><option value="3">3★</option></select></div>' +
       '<div class="sprow"><select id="hs-site" style="flex:1">' + SITES.filter(function (s) { return !s.meta; }).map(function (s) { return '<option value="' + s.k + '">' + s.n + "</option>"; }).join("") + '<option value="direct">موقع الفندق</option><option value="other">موقع آخر</option></select></div>' +
-      '<div class="sprow"><input id="hs-p" type="number" inputmode="decimal" placeholder="السعر المعروض"><select id="hs-cur"><option>AED</option><option>USD</option><option>EUR</option><option>MAD</option></select><select id="hs-per"><option value="night">لليلة</option><option value="stay">لـ7 ليالٍ</option></select></div>' +
+      '<div class="sprow"><input id="hs-p" type="number" inputmode="decimal" placeholder="السعر المعروض"><select id="hs-cur"><option>AED</option><option>USD</option><option>MAD</option></select><select id="hs-per"><option value="night">لليلة</option><option value="stay">لـ7 ليالٍ</option></select></div>' +
       '<label class="hsck"><input type="checkbox" id="hs-tax"> السعر يشمل كل الضرائب والرسوم</label>' +
       '<label class="hsck"><input type="checkbox" id="hs-bf" checked> الفطور مشمول</label>' +
       '<div class="sprow" id="hs-bfrow" style="display:none"><input id="hs-bfp" type="number" inputmode="decimal" value="100"><span class="muted" style="align-self:center">AED فطور / يوم</span></div>' +
@@ -967,25 +966,23 @@
   function dubaiQuote(who, cur) { return MONEY.dubai.filter(function (q) { return q.who === who && q.cur === cur; })[0]; }
   function fxKey(date) { return "fx-" + date; }
   function fxGet(date) { try { return JSON.parse(load(fxKey(date)) || "null"); } catch (e) { return null; } }
-  function fxRoutes(usdBuy, eurBuy) {
-    var B = MONEY.bam, ans = dubaiQuote("Al Ansari Exchange", "USD"), fard = dubaiQuote("Al Fardan Exchange", "EUR"), mq = dubaiQuote("Al Ansari Exchange", "MAD");
+  function fxRoutes(usdBuy) {
+    var B = MONEY.bam, ans = dubaiQuote("Al Ansari Exchange", "USD"), mq = dubaiQuote("Al Ansari Exchange", "MAD");
     var r = [
       { k: "aed", name: "Buy AED in Morocco", ar: "شراء AED من بنك أو مكتب صرف في المغرب", cost: B.AED.sell, how: "بسعر البيع " + B.AED.sell + " MAD" },
       { k: "mad", name: "Bring MAD → Al Ansari", ar: "حمل MAD وصرفها عند Al Ansari", cost: 1 / mq.buy, how: "Al Ansari يشتري 1 MAD بـ " + mq.buy + " AED", warn: "سقف إخراج الأوراق المغربية: تحقق منه" },
-      { k: "usd", name: "Buy USD in Morocco → Al Ansari", ar: "شراء USD في المغرب ثم صرفها في دبي", cost: B.USD.sell / (usdBuy || ans.buy), how: B.USD.sell + " MAD للدولار ÷ " + (usdBuy || ans.buy) + " AED" },
-      { k: "eur", name: "Buy EUR in Morocco → Al Fardan", ar: "شراء EUR في المغرب ثم صرفها في دبي", cost: B.EUR.sell / (eurBuy || fard.buy), how: B.EUR.sell + " MAD لليورو ÷ " + (eurBuy || fard.buy) + " AED" }
+      { k: "usd", name: "Buy USD in Morocco → Al Ansari", ar: "شراء USD في المغرب ثم صرفها في دبي", cost: B.USD.sell / (usdBuy || ans.buy), how: B.USD.sell + " MAD للدولار ÷ " + (usdBuy || ans.buy) + " AED" }
     ];
     return r.sort(function (a, b) { return a.cost - b.cost; });
   }
   function moneyPage() {
     var B = MONEY.bam, today = dubaiDate(Date.now()), live = fxGet(today);
     var routes = fxRoutes(), best = routes[0];
-    var usdR = routes.filter(function (r) { return r.k === "usd"; })[0], eurR = routes.filter(function (r) { return r.k === "eur"; })[0];
     var dayName = {}; D.forEach(function (d) { dayName[d.id] = d.label + " " + d.dm; });
     var spots = MONEY.spots.slice().sort(function (a, b) { return (a.airport ? 1 : 0) - (b.airport ? 1 : 0); });
-    app.innerHTML = '<div class="screen"><div class="wrap" style="padding-top:18px"><div class="sec-h"><h2 style="font-size:24px">صرف العملة</h2><span>AED · MAD · USD · EUR</span></div>' +
-      '<div class="card verdict"><span class="muted">USD أم EUR؟</span><b>USD أفضل من EUR بحوالي ' + fmt1((eurR.cost / usdR.cost - 1) * 100) + "%</b>" +
-      "<p>الدولار مربوط بـ AED (1 USD = " + MONEY.usdPeg + " AED)، فمكاتب دبي تشتريه بفارق صغير. اليورو يُشترى بفارق أكبر. والأرخص نقداً: " + esc(best.ar) + ".</p></div>" +
+    app.innerHTML = '<div class="screen"><div class="wrap" style="padding-top:18px"><div class="sec-h"><h2 style="font-size:24px">صرف العملة</h2><span>AED · MAD · USD</span></div>' +
+      '<div class="card verdict"><span class="muted">الأرخص نقداً</span><b>' + esc(best.ar) + "</b>" +
+      "<p>الدولار مربوط بـ AED (1 USD = " + MONEY.usdPeg + " AED)، فمكاتب دبي تشتريه بفارق صغير.</p></div>" +
       '<section class="sec"><div class="sec-h"><h2>كم يكلّفك 1 AED؟</h2><span>' + esc(MONEY.checked) + "</span></div><div class=\"routes\">" +
       routes.map(function (r, i) {
         return '<div class="route' + (i === 0 ? " best" : "") + '"><div class="rk">' + (i + 1) + '</div><div class="rt"><b dir="ltr">' + esc(r.name) + "</b><small>" + esc(r.ar) + " · " + esc(r.how) + (r.warn ? " · " + esc(r.warn) : "") + '</small></div><div class="rv num"><b>' + r.cost.toFixed(3) + "</b><small>MAD / AED</small><small>300 AED ≈ " + fmt(r.cost * 300) + " MAD</small></div></div>";
@@ -1001,21 +998,20 @@
       }).join("") + "</div><p class=\"fine\">أوقات الإغلاق غير مؤكدة (مكاتب المولات تعمل عادةً حتى المساء). قارن مكتبين قبل الصرف إن أمكن.</p></section>" +
       '<section class="sec"><div class="sec-h"><h2>أسعار الشراء والبيع اليوم</h2><span>' + esc(MONEY.checked) + "</span></div>" +
       '<div class="card tblwrap"><p class="fine" style="margin:0 0 6px"><b>Buy</b> = ما يعطيك المكتب مقابل عملتك. <b>Sell</b> = ما تدفعه لتحصل على العملة.</p><table class="t"><tr><th>Morocco (Bank Al-Maghrib)</th><th>Buy</th><th>Sell</th></tr>' +
-      ["USD", "EUR", "AED"].map(function (c) { return '<tr><td dir="ltr">1 ' + c + ' → MAD</td><td class="num">' + B[c].buy + '</td><td class="num">' + B[c].sell + "</td></tr>"; }).join("") +
+      ["USD", "AED"].map(function (c) { return '<tr><td dir="ltr">1 ' + c + ' → MAD</td><td class="num">' + B[c].buy + '</td><td class="num">' + B[c].sell + "</td></tr>"; }).join("") +
       '</table><table class="t" style="margin-top:10px"><tr><th>Dubai (cash)</th><th>Buy</th><th>Sell</th></tr>' +
-      MONEY.dubai.map(function (q) { return '<tr><td dir="ltr">' + q.who.replace(" Exchange", "") + ": 1 " + q.cur + ' → AED</td><td class="num">' + q.buy + '</td><td class="num">' + q.sell + "</td></tr>"; }).join("") +
+      MONEY.dubai.filter(function (q) { return q.cur !== "EUR"; }).map(function (q) { return '<tr><td dir="ltr">' + q.who.replace(" Exchange", "") + ": 1 " + q.cur + ' → AED</td><td class="num">' + q.buy + '</td><td class="num">' + q.sell + "</td></tr>"; }).join("") +
       '</table><p class="fine" style="margin:8px 0 0">المغرب: موقع Bank Al-Maghrib الرسمي (الحد الأقصى للبنوك). دبي: موقع fxrates.ae الذي يجمع أسعار المكاتب، وليس مصدراً رسمياً.</p></div></section>' +
       '<section class="sec"><div class="sec-h"><h2>سجل الأسعار لكل يوم</h2><button class="btn sm" id="fxNow">تحديث سعر اليوم</button></div>' +
       '<p class="fine" style="margin:0 0 8px">لا أحد يعرف أسعار 13–19 ديسمبر مسبقاً. اضغط «تحديث» كل يوم (يحتاج إنترنت) لحفظ سعر السوق، واكتب سعر الشراء الذي تراه عند المكتب: التطبيق يحسب لك أفضل خيار.</p>' +
-      (live && live.mid ? '<div class="card livefx"><span class="muted">سعر السوق الآن · ' + today + " · " + new Date(live.at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + '</span><div dir="ltr" class="num">1 USD = ' + live.mid.usd.toFixed(4) + " AED · 1 EUR = " + live.mid.eur.toFixed(4) + " AED · 1 AED = " + live.mid.mad.toFixed(4) + " MAD</div></div>" : "") +
+      (live && live.mid ? '<div class="card livefx"><span class="muted">سعر السوق الآن · ' + today + " · " + new Date(live.at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + '</span><div dir="ltr" class="num">1 USD = ' + live.mid.usd.toFixed(4) + " AED · 1 AED = " + live.mid.mad.toFixed(4) + " MAD</div></div>" : "") +
       '<div class="fxdays">' + D.map(function (d) {
-        var fx = fxGet(d.date) || {}, ub = fx.usdBuy || "", eb = fx.eurBuy || "";
-        var r = fxRoutes(parseFloat(ub) || null, parseFloat(eb) || null), u = r.filter(function (x) { return x.k === "usd"; })[0], e = r.filter(function (x) { return x.k === "eur"; })[0];
+        var fx = fxGet(d.date) || {}, ub = fx.usdBuy || "";
+        var r = fxRoutes(parseFloat(ub) || null), u = r.filter(function (x) { return x.k === "usd"; })[0], a = r.filter(function (x) { return x.k === "aed"; })[0];
         return '<div class="fxd"><div class="fxh"><b>' + d.label + " " + d.dm + "</b>" +
-          (fx.mid ? '<small dir="ltr">Market: 1 USD = ' + fx.mid.usd.toFixed(4) + " AED · 1 EUR = " + fx.mid.eur.toFixed(4) + " AED · 1 AED = " + fx.mid.mad.toFixed(4) + " MAD</small>" : "<small>لا يوجد سعر سوق محفوظ لهذا اليوم بعد</small>") + "</div>" +
+          (fx.mid ? '<small dir="ltr">Market: 1 USD = ' + fx.mid.usd.toFixed(4) + " AED · 1 AED = " + fx.mid.mad.toFixed(4) + " MAD</small>" : "<small>لا يوجد سعر سوق محفوظ لهذا اليوم بعد</small>") + "</div>" +
           '<div class="fxin"><label>USD Buy<input type="number" step="0.001" inputmode="decimal" placeholder="' + dubaiQuote("Al Ansari Exchange", "USD").buy + '" data-fx="' + d.date + '" data-k="usdBuy" value="' + ub + '"></label>' +
-          '<label>EUR Buy<input type="number" step="0.001" inputmode="decimal" placeholder="' + dubaiQuote("Al Fardan Exchange", "EUR").buy + '" data-fx="' + d.date + '" data-k="eurBuy" value="' + eb + '"></label>' +
-          '<div class="fxres num"><span>USD → ' + u.cost.toFixed(3) + '</span><span>EUR → ' + e.cost.toFixed(3) + "</span><em>" + (u.cost <= e.cost ? "USD أفضل" : "EUR أفضل") + "</em></div></div></div>";
+          '<div class="fxres num"><span>USD → ' + u.cost.toFixed(3) + '</span><span>AED (المغرب) → ' + a.cost.toFixed(3) + "</span><em>" + (u.cost <= a.cost ? "USD أفضل" : "AED من المغرب أفضل") + "</em></div></div></div>";
       }).join("") + "</div></section>" +
       '<section class="sec"><div class="sec-h"><h2>نصائح</h2></div><div class="steps">' + MONEY.tips.map(function (t, i) {
         var tg = TAGS[t.tag];
@@ -1035,7 +1031,7 @@
       fetch("https://open.er-api.com/v6/latest/AED").then(function (r) { return r.json(); }).then(function (j) {
         if (!j || !j.rates) throw new Error("no rates");
         var fx = fxGet(today) || {};
-        fx.mid = { usd: 1 / j.rates.USD, eur: 1 / j.rates.EUR, mad: j.rates.MAD }; fx.at = Date.now();
+        fx.mid = { usd: 1 / j.rates.USD, mad: j.rates.MAD }; fx.at = Date.now();
         save(fxKey(today), JSON.stringify(fx)); toast("تم حفظ سعر اليوم");
         var y = window.scrollY; moneyPage(); window.scrollTo(0, y);
       }).catch(function () { toast("تعذّر جلب السعر: تحقق من الإنترنت"); });
@@ -1192,7 +1188,7 @@
       var m = {}; keys.forEach(function (k) { var t = window.CHECKLIST[+k]; if (c[k] && t && !/محوّل كهرباء/.test(t)) m[t] = 1; });
       c = m; save("check", JSON.stringify(c));
     }
-    var RN = { "Nol Gold (25 AED) من محطة ترام Media City أو مترو Sobha Realty صباح الأحد، واشحنها بـ 100 (الرحلة بضعف ثمن Silver)": "بطاقة Nol صباح الأحد (Silver أو Gold، كلاهما 25 AED فيها 19 رصيد) من محطة ترام Media City أو مترو Sobha Realty: اختر النوع في صفحة الميزانية", "الفندق وتاكسي المطار ذهاباً وإياباً على الشركة: احتفظ بالفاتورة وكل الإيصالات، واسأل أيضاً عن تعويض Nol": "الفندق وتاكسي المطار والمترو/الترام (الاثنين–الجمعة) على الشركة: احتفظ بالفاتورة وكل الإيصالات، وصوّر سجل رحلات Nol في تطبيق RTA", "حجز Ski Dubai Snow Plus (اختر Snow Bullet) — الأحد 11:00": "حجز Ski Dubai Snow Plus (اختر Snow Bullet) — الجمعة 19:30", "حجز Ski Dubai Snow Plus (اختر Snow Bullet) — الجمعة 18:30": "حجز Ski Dubai Snow Plus (اختر Snow Bullet) — الجمعة 19:30", "حجز عشاء قارب الداو في المارينا — الأحد 19:45 (مع العشاء)": "حجز عشاء قارب الداو في المارينا — الثلاثاء 20:30 (مع العشاء)", "حجز Dubai Aquarium — الجمعة 19:35 (والتحقق من آخر دخول)": "اختياري: حجز Dubai Aquarium — الأحد 11:15 (الحوض الكبير يُرى مجاناً من المول)", "حجز Dubai Aquarium — الأحد 11:15": "اختياري: حجز Dubai Aquarium — الأحد 11:15 (الحوض الكبير يُرى مجاناً من المول)", "حجز Sky Views مع الزحليقة — الجمعة 20:40 (والتحقق من آخر دخول)": "حجز Sky Views مع الزحليقة — الأحد 16:30 (الغروب)", "حجز The View — الأربعاء 19:00": "حجز The View — الاثنين 19:00", "حجز برج خليفة At The Top — الثلاثاء 20:00": "حجز برج خليفة At The Top — الأحد 18:30", "تذكرة القرية العالمية للاثنين من الموقع الرسمي أو التطبيق": "تذكرة القرية العالمية للخميس من الموقع الرسمي أو التطبيق", "قبل الأحد: التحقق في aindubai.com هل أُعيد فتح عين دبي": "قبل الثلاثاء: التحقق في aindubai.com هل أُعيد فتح عين دبي", "حجز Ski Dubai Snow Plus مع درس المبتدئين — الأحد 11:00": "حجز Ski Dubai Snow Plus (اختر Snow Bullet) — الأحد 11:00", "حجز برج خليفة At The Top — الثلاثاء 19:30": "حجز برج خليفة At The Top — الثلاثاء 20:00", "Nol Silver (25 AED) من محطة ترام Media City أو مترو Sobha Realty صباح الأحد، واشحنها بـ 50": "بطاقة Nol صباح الأحد (Silver أو Gold، كلاهما 25 AED فيها 19 رصيد) من محطة ترام Media City أو مترو Sobha Realty: اختر النوع في صفحة الميزانية", "سؤال الشركة عن تعويض Nol وتاكسي المطار": "الفندق وتاكسي المطار والمترو/الترام (الاثنين–الجمعة) على الشركة: احتفظ بالفاتورة وكل الإيصالات، وصوّر سجل رحلات Nol في تطبيق RTA", "سؤال الشركة عن تعويض Nol وتاكسي العودة إلى المطار (تاكسي الوصول على الشركة: احتفظ بالإيصال)": "الفندق وتاكسي المطار والمترو/الترام (الاثنين–الجمعة) على الشركة: احتفظ بالفاتورة وكل الإيصالات، وصوّر سجل رحلات Nol في تطبيق RTA", "Nol Silver (25 AED) من محطة Mall of the Emirates يوم الأحد، واشحنها بـ 50": "بطاقة Nol صباح الأحد (Silver أو Gold، كلاهما 25 AED فيها 19 رصيد) من محطة ترام Media City أو مترو Sobha Realty: اختر النوع في صفحة الميزانية", "حجز Dubai Aquarium — الجمعة 19:05 (والتحقق من آخر دخول)": "حجز Dubai Aquarium — الجمعة 19:35 (والتحقق من آخر دخول)", "حجز Sky Views مع الزحليقة — الجمعة 20:10 (والتحقق من آخر دخول)": "حجز Sky Views مع الزحليقة — الجمعة 20:40 (والتحقق من آخر دخول)", "حجز The View — الأربعاء 18:45": "حجز The View — الأربعاء 19:00", "حجز برج خليفة At The Top — الثلاثاء 20:15": "حجز برج خليفة At The Top — الثلاثاء 19:30", "حجز برج خليفة At The Top — الجمعة 19:45": "حجز برج خليفة At The Top — الثلاثاء 19:30", "تذكرة القرية العالمية للأحد من الموقع الرسمي أو التطبيق": "تذكرة القرية العالمية للاثنين من الموقع الرسمي أو التطبيق", "Nol Silver (25 AED) من محطة Ibn Battuta يوم الأحد، واشحنها بـ 50": "بطاقة Nol صباح الأحد (Silver أو Gold، كلاهما 25 AED فيها 19 رصيد) من محطة ترام Media City أو مترو Sobha Realty: اختر النوع في صفحة الميزانية", "قبل الاثنين: التحقق في aindubai.com هل أُعيد فتح عين دبي": "قبل الأحد: التحقق في aindubai.com هل أُعيد فتح عين دبي", "قبل الجمعة: التحقق في aindubai.com هل أُعيد فتح عين دبي": "قبل الأحد: التحقق في aindubai.com هل أُعيد فتح عين دبي" };
+    var RN = { "حجز Ski Dubai Snow Plus (اختر Snow Bullet) — الجمعة 19:30": "حجز Ski Dubai Snow Plus (اختر Snow Bullet) — الجمعة 19:45", "الاتفاق مع زميلك على تاكسي أبوظبي ذهاباً وإياباً (≈300–360 لكل اتجاه)": "الاتفاق مع زميلك على تاكسي الذهاب إلى أبوظبي (≈300–360، نصيبك ≈165)", "Nol Gold (25 AED) من محطة ترام Media City أو مترو Sobha Realty صباح الأحد، واشحنها بـ 100 (الرحلة بضعف ثمن Silver)": "بطاقة Nol صباح الأحد (Silver أو Gold، كلاهما 25 AED فيها 19 رصيد) من محطة ترام Media City أو مترو Sobha Realty: اختر النوع في صفحة الميزانية", "الفندق وتاكسي المطار ذهاباً وإياباً على الشركة: احتفظ بالفاتورة وكل الإيصالات، واسأل أيضاً عن تعويض Nol": "الفندق وتاكسي المطار والمترو/الترام (الاثنين–الجمعة) على الشركة: احتفظ بالفاتورة وكل الإيصالات، وصوّر سجل رحلات Nol في تطبيق RTA", "حجز Ski Dubai Snow Plus (اختر Snow Bullet) — الأحد 11:00": "حجز Ski Dubai Snow Plus (اختر Snow Bullet) — الجمعة 19:45", "حجز Ski Dubai Snow Plus (اختر Snow Bullet) — الجمعة 18:30": "حجز Ski Dubai Snow Plus (اختر Snow Bullet) — الجمعة 19:45", "حجز عشاء قارب الداو في المارينا — الأحد 19:45 (مع العشاء)": "حجز عشاء قارب الداو في المارينا — الثلاثاء 20:30 (مع العشاء)", "حجز Dubai Aquarium — الجمعة 19:35 (والتحقق من آخر دخول)": "اختياري: حجز Dubai Aquarium — الأحد 11:15 (الحوض الكبير يُرى مجاناً من المول)", "حجز Dubai Aquarium — الأحد 11:15": "اختياري: حجز Dubai Aquarium — الأحد 11:15 (الحوض الكبير يُرى مجاناً من المول)", "حجز Sky Views مع الزحليقة — الجمعة 20:40 (والتحقق من آخر دخول)": "حجز Sky Views مع الزحليقة — الأحد 16:30 (الغروب)", "حجز The View — الأربعاء 19:00": "حجز The View — الاثنين 19:00", "حجز برج خليفة At The Top — الثلاثاء 20:00": "حجز برج خليفة At The Top — الأحد 18:30", "تذكرة القرية العالمية للاثنين من الموقع الرسمي أو التطبيق": "تذكرة القرية العالمية للخميس من الموقع الرسمي أو التطبيق", "قبل الأحد: التحقق في aindubai.com هل أُعيد فتح عين دبي": "قبل الثلاثاء: التحقق في aindubai.com هل أُعيد فتح عين دبي", "حجز Ski Dubai Snow Plus مع درس المبتدئين — الأحد 11:00": "حجز Ski Dubai Snow Plus (اختر Snow Bullet) — الأحد 11:00", "حجز برج خليفة At The Top — الثلاثاء 19:30": "حجز برج خليفة At The Top — الثلاثاء 20:00", "Nol Silver (25 AED) من محطة ترام Media City أو مترو Sobha Realty صباح الأحد، واشحنها بـ 50": "بطاقة Nol صباح الأحد (Silver أو Gold، كلاهما 25 AED فيها 19 رصيد) من محطة ترام Media City أو مترو Sobha Realty: اختر النوع في صفحة الميزانية", "سؤال الشركة عن تعويض Nol وتاكسي المطار": "الفندق وتاكسي المطار والمترو/الترام (الاثنين–الجمعة) على الشركة: احتفظ بالفاتورة وكل الإيصالات، وصوّر سجل رحلات Nol في تطبيق RTA", "سؤال الشركة عن تعويض Nol وتاكسي العودة إلى المطار (تاكسي الوصول على الشركة: احتفظ بالإيصال)": "الفندق وتاكسي المطار والمترو/الترام (الاثنين–الجمعة) على الشركة: احتفظ بالفاتورة وكل الإيصالات، وصوّر سجل رحلات Nol في تطبيق RTA", "Nol Silver (25 AED) من محطة Mall of the Emirates يوم الأحد، واشحنها بـ 50": "بطاقة Nol صباح الأحد (Silver أو Gold، كلاهما 25 AED فيها 19 رصيد) من محطة ترام Media City أو مترو Sobha Realty: اختر النوع في صفحة الميزانية", "حجز Dubai Aquarium — الجمعة 19:05 (والتحقق من آخر دخول)": "حجز Dubai Aquarium — الجمعة 19:35 (والتحقق من آخر دخول)", "حجز Sky Views مع الزحليقة — الجمعة 20:10 (والتحقق من آخر دخول)": "حجز Sky Views مع الزحليقة — الجمعة 20:40 (والتحقق من آخر دخول)", "حجز The View — الأربعاء 18:45": "حجز The View — الأربعاء 19:00", "حجز برج خليفة At The Top — الثلاثاء 20:15": "حجز برج خليفة At The Top — الثلاثاء 19:30", "حجز برج خليفة At The Top — الجمعة 19:45": "حجز برج خليفة At The Top — الثلاثاء 19:30", "تذكرة القرية العالمية للأحد من الموقع الرسمي أو التطبيق": "تذكرة القرية العالمية للاثنين من الموقع الرسمي أو التطبيق", "Nol Silver (25 AED) من محطة Ibn Battuta يوم الأحد، واشحنها بـ 50": "بطاقة Nol صباح الأحد (Silver أو Gold، كلاهما 25 AED فيها 19 رصيد) من محطة ترام Media City أو مترو Sobha Realty: اختر النوع في صفحة الميزانية", "قبل الاثنين: التحقق في aindubai.com هل أُعيد فتح عين دبي": "قبل الأحد: التحقق في aindubai.com هل أُعيد فتح عين دبي", "قبل الجمعة: التحقق في aindubai.com هل أُعيد فتح عين دبي": "قبل الأحد: التحقق في aindubai.com هل أُعيد فتح عين دبي" };
     Object.keys(RN).forEach(function (o) { if (c[o]) { c[RN[o]] = 1; delete c[o]; save("check", JSON.stringify(c)); } });
     return c;
   }
@@ -1206,7 +1202,7 @@
     app.innerHTML = '<div class="screen"><div class="wrap" style="padding-top:18px">' +
       '<section><div class="sec-h"><h2 style="font-size:24px">قائمة التحضير</h2><span>' + n + " من " + all + ' تم</span></div><div class="prog" style="margin:0 0 10px"><div class="bar"><div style="width:' + Math.round(n / all * 100) + '%"></div></div></div><ul class="check">' +
       window.CHECKLIST.map(function (c, i) { var on = !!checked[c]; return '<li><label class="' + (on ? "ok" : "") + '"><input type="checkbox" data-c="' + i + '"' + (on ? " checked" : "") + "><span>" + esc(c) + "</span>" + (on ? '<em class="chip t-off">تم</em>' : "") + "</label></li>"; }).join("") + "</ul></section>" +
-      '<section class="sec"><div class="links"><a class="card lk" href="#budget"><b>الميزانية</b><span>AED · MAD · USD · EUR</span></a><a class="card lk" href="#money"><b>صرف العملة</b><span>أرخص طريقة</span></a><a class="card lk" href="#shop"><b>خطة التسوق</b><span>4 خطط وميزانية</span></a><a class="card lk" href="#explore"><b>المولات</b><span>13 مولاً</span></a><a class="card lk" href="#dutyfree"><b dir="ltr" style="text-align:right">Duty Free</b><span>المطار والجمارك</span></a><a class="card lk" href="#online"><b>تسوّق أونلاين</b><span>بحث وعروض</span></a><a class="card lk" href="#food"><b>أين آكل؟</b><span>غداء وعشاء بسعر مناسب</span></a><a class="card lk" href="#hotels"><b>حجز فندق (مؤقت)</b><span>محاكي السعر الشامل</span></a><a class="card lk" href="#upd"><b>تحديث التطبيق</b><span>من GitHub</span></a></div></section>' +
+      '<section class="sec"><div class="links"><a class="card lk" href="#budget"><b>الميزانية</b><span>AED · MAD · USD</span></a><a class="card lk" href="#money"><b>صرف العملة</b><span>أرخص طريقة</span></a><a class="card lk" href="#shop"><b>خطة التسوق</b><span>4 خطط وميزانية</span></a><a class="card lk" href="#explore"><b>المولات</b><span>13 مولاً</span></a><a class="card lk" href="#dutyfree"><b dir="ltr" style="text-align:right">Duty Free</b><span>المطار والجمارك</span></a><a class="card lk" href="#online"><b>تسوّق أونلاين</b><span>بحث وعروض</span></a><a class="card lk" href="#food"><b>أين آكل؟</b><span>غداء وعشاء بسعر مناسب</span></a><a class="card lk" href="#hotels"><b>حجز فندق (مؤقت)</b><span>محاكي السعر الشامل</span></a><a class="card lk" href="#upd"><b>تحديث التطبيق</b><span>من GitHub</span></a></div></section>' +
       '<section class="sec"><div class="sec-h"><h2>بطاقة السائق</h2><span>اعرضها على التاكسي</span></div>' +
       '<div class="drv"><div class="ar">' + esc(T.hotel.addrAr) + '</div><div class="en">' + esc(T.hotel.addrEn) + "</div>" +
       '<div style="display:flex;gap:8px;margin-top:14px"><button class="btn gold" data-go="hotel" data-from="here">' + ICON.nav + 'خذني إلى الفندق</button><button class="btn ghost" data-drv="hotel">كبّر</button><button class="btn ghost" id="cpAddr">' + ICON.copy + "نسخ</button></div></div></section>" +
@@ -1358,7 +1354,7 @@
   function conv(a, b) { var x = f(n(a) * R), y = b ? f(n(b) * R) : ""; return x + (y && y !== x ? "–" + y : "") + " MAD"; }
   var rAedAfter = /(\d[\d,]*(?:\.\d+)?)(?:\s*[–-]\s*(\d[\d,]*(?:\.\d+)?))?\s*AED(?!\s*(?:\(≈|·\s*≈?\s*[\d,.–-]+\s*(?:MAD|USD)|=|≈\s*[\d,.–-]+\s*MAD))/g;
   var rAedBefore = /AED\s+(\d[\d,]*(?:\.\d+)?)(?!\s*(?:\(≈|·\s*≈?\s*[\d,.]+\s*(?:MAD|USD)|[\d,.]))/g;
-  var rApprox = /≈\s?(\d[\d,]*(?:\.\d+)?)(?:\s*[–-]\s*(\d[\d,]*(?:\.\d+)?))?(?![\d,.–-]|\s*(?:MAD|USD|EUR|AED|\$|كم|km|د|غ|م|%|س|×|x|\+|=|\(≈|\(\d))/g;
+  var rApprox = /≈\s?(\d[\d,]*(?:\.\d+)?)(?:\s*[–-]\s*(\d[\d,]*(?:\.\d+)?))?(?![\d,.–-]|\s*(?:MAD|USD|AED|\$|كم|km|د|غ|م|%|س|×|x|\+|=|\(≈|\(\d))/g;
   var rParen = /\((\d{1,4})–(\d{1,4})\)/g;
   function madify(t) {
     if (!/\d/.test(t)) return t;

@@ -57,7 +57,7 @@ window.EXPLORE = [
   { k: "safari", cat: "fun", ar: "دبي سفاري بارك", en: "Dubai Safari Park", lat: 25.1718302, lng: 55.445568, img: "safari", price: 50, note: "117 مع جولة الحافلة", hours: "09:00–20:00 شتاءً", tag: "press" },
   { k: "dolphin", cat: "fun", ar: "دبي دولفيناريوم", en: "Dubai Dolphinarium", lat: 25.2346463, lng: 55.3267789, img: "dolphin", price: 95, note: "بين 95 و120 حسب المصدر", hours: "حسب العروض", tag: "ver" },
   { k: "greenplanet", cat: "fun", ar: "ذا جرين بلانيت", en: "The Green Planet", lat: 25.2063658, lng: 55.2606317, img: "greenplanet", price: 102, hours: "نهاراً", tag: "ver" },
-  { k: "ski", cat: "fun", ar: "سكي دبي", en: "Ski Dubai", lat: 25.1170, lng: 55.1985, img: "ski", price: 250, note: "Snow Park ≈265", hours: "10:00–23:00 (آخر تذكرة 21:30)", tag: "ver", plan: "fri" },
+  { k: "ski", cat: "fun", ar: "سكي دبي", en: "Ski Dubai", lat: 25.1170, lng: 55.1985, img: "ski", price: 275, note: "Snow Plus ≈275–325 · الجمعة 19:45 في البرنامج", hours: "الاثنين–الخميس حتى 23:00 · الجمعة–الأحد حتى 00:00 (آخر تذكرة ≈21:30 / ≈22:30)", tag: "ver", plan: "fri" },
   { k: "img", cat: "fun", ar: "آي إم جي وورلدز", en: "IMG Worlds of Adventure", lat: 25.0823984, lng: 55.319675, img: "img", price: 340, note: "≈365 عند البوابة", hours: "نهاراً", tag: "ver" },
   { k: "szgm", cat: "sight", ar: "جامع الشيخ زايد الكبير (أبوظبي)", en: "Sheikh Zayed Grand Mosque", lat: 24.4128, lng: 54.4750, img: null, price: 10, note: "الجمعة 15:30 مع زميلك. تسجيل مسبق في الموقع الرسمي", hours: "الجمعة 14:30–20:30", tag: "ver", link: "https://www.szgmc.gov.ae", plan: "fri" },
   { k: "dhow", cat: "fun", ar: "رحلة داو في المارينا", en: "Marina Dhow Dinner Cruise", lat: 25.0805, lng: 55.1405, img: "marina", price: 150, note: "120–200 حسب القارب", hours: "حوالي 20:00–22:00", tag: "est", plan: "tue" },
@@ -78,16 +78,14 @@ window.EXPLORE = [
 
 window.MONEY = {
   usdPeg: 3.6725,       // AED per USD, fixed peg
-  eurAed: 4.00,         // AED per EUR, mid-market (open.er-api.com, 1 Dec 2026)
   checked: "30 Nov – 1 Dec 2026",
   // Morocco: Bank Al-Maghrib banknote rates (MAD per unit). "buy" = bank buys from you, "sell" = bank sells to you.
-  bam: { USD: { buy: 9.1423, sell: 10.6249 }, EUR: { buy: 9.9853, sell: 11.6045 }, AED: { buy: 2.489, sell: 2.8926 } },
+  bam: { USD: { buy: 9.1423, sell: 10.6249 }, AED: { buy: 2.489, sell: 2.8926 } },
   // Dubai exchange houses, cash (AED per unit). Source: fxrates.ae, 30 Nov 2026 evening.
   dubai: [
     { who: "Al Ansari Exchange", cur: "USD", buy: 3.655, sell: 3.676 },
     { who: "Al Ansari Exchange", cur: "MAD", buy: 0.345, sell: 0.422 },
-    { who: "Al Fardan Exchange", cur: "USD", buy: 3.64, sell: 3.69 },
-    { who: "Al Fardan Exchange", cur: "EUR", buy: 3.92, sell: 4.08 }
+    { who: "Al Fardan Exchange", cur: "USD", buy: 3.64, sell: 3.69 }
   ],
   // Where exactly to exchange, following the itinerary
   spots: [
@@ -101,7 +99,7 @@ window.MONEY = {
   ],
   tips: [
     { h: "الأرخص غالباً: البطاقة الدولية بعملة AED", t: "فعّل المخصص السياحي من تطبيق بنكك (100,000 MAD سنوياً حسب تعليمات الصرف 2026). عند الدفع اختر AED دائماً وارفض التحويل إلى MAD عند الجهاز (DCC). سعر بنكك على البطاقة لم أستطع التحقق منه: اسأله قبل السفر.", tag: "ver" },
-    { h: "للنقد: اشترِ AED أو USD في المغرب، وليس EUR", t: "بأسعار اليوم، الحصول على 1 AED يكلّف تقريباً 2.89 MAD (AED من المغرب) أو 2.91 MAD (USD ثم Al Ansari) مقابل 2.96 MAD (EUR ثم Al Fardan). الدولار مربوط بـ AED، لذلك يضيع فيه أقل.", tag: "ver" },
+    { h: "للنقد: اشترِ AED أو USD في المغرب", t: "بأسعار اليوم، الحصول على 1 AED يكلّف تقريباً 2.89 MAD (AED من المغرب) أو 2.91 MAD (USD ثم Al Ansari). الدولار مربوط بـ AED، لذلك يضيع فيه قليل.", tag: "ver" },
     { h: "Al Ansari يشتري MAD نقداً", t: "Al Ansari يشتري MAD نقداً بسعر 0.345 AED. لكن إخراج الأوراق النقدية المغربية من المغرب له سقف قانوني: تحقق منه قبل حمل مبلغ كبير.", tag: "ver" },
     { h: "لا تصرف أكثر من حاجتك", t: "بيع AED المتبقية في المغرب يتم بسعر شراء 2.489 MAD فقط، أي خسارة حوالي 14% مقارنة بسعر الشراء.", tag: "off" },
     { h: "كم نقداً؟", t: "حوالي 300 AED للعبرة والأسواق والمقاهي الصغيرة والإكراميات. الباقي بالبطاقة.", tag: "est" }
