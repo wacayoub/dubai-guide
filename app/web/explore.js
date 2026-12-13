@@ -59,6 +59,7 @@ window.EXPLORE = [
   { k: "greenplanet", cat: "fun", ar: "ذا جرين بلانيت", en: "The Green Planet", lat: 25.2063658, lng: 55.2606317, img: "greenplanet", price: 102, hours: "نهاراً", tag: "ver" },
   { k: "ski", cat: "fun", ar: "سكي دبي", en: "Ski Dubai", lat: 25.1170, lng: 55.1985, img: "ski", price: 250, note: "Snow Park ≈265", hours: "10:00–23:00 (آخر تذكرة 21:30)", tag: "ver", plan: "fri" },
   { k: "img", cat: "fun", ar: "آي إم جي وورلدز", en: "IMG Worlds of Adventure", lat: 25.0823984, lng: 55.319675, img: "img", price: 340, note: "≈365 عند البوابة", hours: "نهاراً", tag: "ver" },
+  { k: "szgm", cat: "sight", ar: "جامع الشيخ زايد الكبير (أبوظبي)", en: "Sheikh Zayed Grand Mosque", lat: 24.4128, lng: 54.4750, img: null, price: 10, note: "الجمعة 15:30 مع زميلك. تسجيل مسبق في الموقع الرسمي", hours: "الجمعة 14:30–20:30", tag: "ver", link: "https://www.szgmc.gov.ae", plan: "fri" },
   { k: "dhow", cat: "fun", ar: "رحلة داو في المارينا", en: "Marina Dhow Dinner Cruise", lat: 25.0805, lng: 55.1405, img: "marina", price: 150, note: "120–200 حسب القارب", hours: "حوالي 20:00–22:00", tag: "est", plan: "tue" },
   // مولات
   { k: "dubaimall", cat: "mall", ar: "دبي مول", en: "The Dubai Mall", lat: 25.1972295, lng: 55.279747, img: "fountain", price: 0, note: "الأكبر؛ Primark وBateel؛ أغلى", hours: "حوالي 10:00–00:00", tag: "est", metro: "Burj Khalifa/Dubai Mall", plan: "sun" },
