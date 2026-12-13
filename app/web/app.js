@@ -704,12 +704,12 @@
   function budget() {
     var rows = D.map(function (d) { return { d: d, aed: dayTotal(d) }; });
     var totA = rows.reduce(function (a, r) { return a + r.aed; }, 0);
-    var nDays = T.allowanceDays || 8, extraUsd = T.extraUsd || 0, allowance = T.allowanceMad * nDays + Math.round(extraUsd * MONEY.usdPeg * T.rate);
+    var nDays = T.allowanceDays || 8, extraUsd = T.extraUsd || 0, allowance = T.allowanceMad * nDays + Math.round(extraUsd * (T.fxUsd || MONEY.usdPeg) * T.rate);
     var maxMad = Math.max.apply(null, rows.map(function (r) { return mad(r.aed); }).concat([T.allowanceMad]));
     var cum = 0;
     function row3(label, aed) { return "<tr><td>" + label + '</td><td class="num">' + fmt(aed) + '</td><td class="num">' + fmt(mad(aed)) + '</td><td class="num">' + fmt(usd(aed)) + "</td></tr>"; }
     app.innerHTML = '<div class="screen"><div class="wrap" style="padding-top:18px">' +
-      '<div class="sec-h"><h2 style="font-size:24px">الميزانية</h2><span>1 AED = ' + T.rate + " MAD · 1$ = " + MONEY.usdPeg + " AED</span></div>" +
+      '<div class="sec-h"><h2 style="font-size:24px">الميزانية</h2><span>1 AED = ' + T.rate + " MAD · 1$ = " + MONEY.usdPeg + " AED" + (T.fxUsd ? " · صرفت بـ " + T.fxUsd : "") + "</span></div>" +
       spendHtml(allowance, nDays) +
       '<div class="card" style="margin-bottom:10px"><span class="muted">الخطة A لكل الرحلة</span>' + money(totA, "xl") + "</div>" +
       '<div class="big"><div class="card"><b class="num" style="color:' + (mad(totA) > allowance ? "var(--bad)" : "var(--ok)") + '">' + (mad(totA) > allowance ? "+" : "") + fmt(mad(totA) - allowance) + ' MAD</b><span>مقارنة بالمخصص ' + fmt(allowance) + ' MAD (' + nDays + ' أيام × ' + T.allowanceUsd + ' USD' + (extraUsd ? ' + ' + extraUsd + ' USD من مالك' : '') + ')</span></div>' +
@@ -736,7 +736,7 @@
   /* ---------- where to eat ---------- */
   var FOOD = window.FOOD || [], FOODDAY = { sun: "sun", mon: "mon", tue: "tue", wed: "wed", thu: "thu", fri: "fri" };
   function foodPage(focus) {
-    var perDay = T.allowanceUsd * MONEY.usdPeg;
+    var perDay = T.allowanceUsd * (T.fxUsd || MONEY.usdPeg);
     app.innerHTML = '<div class="screen"><div class="wrap" style="padding-top:18px">' +
       '<div class="sec-h"><h2 style="font-size:24px">أين آكل؟</h2><span>مشهور وبسعر مناسب</span></div>' +
       '<div class="card" style="font-size:14px">مصروفك ' + T.allowanceUsd + ' USD يومياً ≈ <b class="num">' + fmt(perDay) + ' AED</b>. غداء 30–45 + عشاء 40–70 ≈ <b class="num">70–115 AED</b> (19–31 USD)، والباقي للتذاكر والهدايا. الأسعار تقديرية للشخص من أدلة المطاعم.</div>' +
