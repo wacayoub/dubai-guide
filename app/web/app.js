@@ -704,8 +704,7 @@
   function budget() {
     var rows = D.map(function (d) { return { d: d, aed: dayTotal(d) }; });
     var totA = rows.reduce(function (a, r) { return a + r.aed; }, 0);
-    var optSum = 0; D.forEach(function (d) { d.stops.forEach(function (s) { if (s.tag === "opt" && /^Dubai Aquarium/.test(s.title)) optSum += s.cost; }); });
-    var totB = totA + optSum, nDays = T.allowanceDays || 8, extraUsd = T.extraUsd || 0, allowance = T.allowanceMad * nDays + Math.round(extraUsd * MONEY.usdPeg * T.rate);
+    var nDays = T.allowanceDays || 8, extraUsd = T.extraUsd || 0, allowance = T.allowanceMad * nDays + Math.round(extraUsd * MONEY.usdPeg * T.rate);
     var maxMad = Math.max.apply(null, rows.map(function (r) { return mad(r.aed); }).concat([T.allowanceMad]));
     var cum = 0;
     function row3(label, aed) { return "<tr><td>" + label + '</td><td class="num">' + fmt(aed) + '</td><td class="num">' + fmt(mad(aed)) + '</td><td class="num">' + fmt(usd(aed)) + "</td></tr>"; }
@@ -721,7 +720,7 @@
         return '<div class="bar"><span>' + r.d.label + '</span><div class="tr"><div class="fl' + (m > T.allowanceMad ? " over" : "") + '" style="width:' + w + '%"></div><div class="lim" style="right:' + lim + '%"></div></div><span class="num">' + fmt(m) + " MAD</span></div>";
       }).join("") + '</div><p class="fine" style="margin:10px 0 0">الخط الأحمر = ' + T.allowanceMad + ' MAD. الأيام الخفيفة تعوّض الثقيلة.</p></div></section>' +
       '<section class="sec"><div class="sec-h"><h2>السيناريوهات</h2></div><div class="card tblwrap"><table class="t"><tr><th>السيناريو</th><th>AED</th><th>MAD</th><th>USD</th></tr>' +
-      row3("الفندق وتاكسي المطار: على الشركة", 0) + row3("<b>الخطة A</b>", totA) + row3("الخطة B (+حوض دبي)", totB) +
+      row3("الفندق وتاكسي المطار: على الشركة", 0) + row3("<b>الخطة A</b>", totA) +
       row3('<a href="#shop">التسوق (منفصل، ' + SHOP.tiers[shopState().tier] + ")</a>", shopTotal()) + row3("<b>A + التسوق</b>", totA + shopTotal()) + "</table></div></section>" +
       '<section class="sec"><div class="sec-h"><h2>يومياً، بالتراكم</h2></div><div class="card tblwrap"><table class="t"><tr><th>اليوم</th><th>AED</th><th>MAD</th><th>USD</th><th>الرصيد MAD</th></tr>' +
       (nDays > 7 ? (cum = T.allowanceMad * (nDays - 7), '<tr><td>السبت 12 (السفر)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num" style="color:var(--ok)">+' + fmt(cum) + "</td></tr>") : "") +
