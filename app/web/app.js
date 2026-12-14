@@ -153,16 +153,55 @@
       '<span class="lgs">' + (chips.filter(function (c) { return c.indexOf('lgo rec') > 0; })[0] || chips[0] || "") + '<em class="lgm">خيارات أخرى ‹</em></span></button>';
   }
 
+  /* ---------- route geometry: stations + coloured segments (schematic straight lines) ---------- */
+  var RMAP = {};
+  var STN = { mctram: [25.0960, 55.1535, "محطة ترام Dubai Media City"], pjtram: [25.1011, 55.1586, "محطة ترام Palm Jumeirah"], sobha: [25.07994, 55.14754, "Sobha Realty (ترام + مترو)"], mmtram: [25.07588, 55.14167, "ترام Dubai Marina Mall"], moem: [25.1211, 55.2007, "مترو Mall of the Emirates"], moebus: [25.12017, 55.19963, "محطة باصات Mall of the Emirates"], imkt: [25.11477, 55.19089, "مترو InsuranceMarket"], burjm: [25.2549, 55.3045, "مترو BurJuman (تبديل)"], sdg: [25.25821, 55.29748, "مترو Sharaf DG"], ibnm: [25.0447, 55.1190, "مترو Ibn Battuta"], bdabra: [25.26469, 55.29304, "محطة عبرة بر دبي"] };
+  function ptOf(k) { if (STN[k]) return [STN[k][0], STN[k][1]]; var p = P[k]; return p ? [p.lat, p.lng] : null; }
+  function legSegs(s, fromKey) {
+    var cur = ptOf(fromKey), out = []; if (!cur || !s.steps) return out;
+    s.steps.forEach(function (x, i) { var end = x[4] ? ptOf(x[4]) : (i === s.steps.length - 1 ? ptOf(s.p) : null); if (!end) return; out.push({ m: x[0], a: cur, b: end, k: x[4] }); cur = end; });
+    return out;
+  }
+  function drawSegs(map, segs) {
+    var all = [];
+    segs.forEach(function (g) {
+      var k = STEP[g.m] || STEP.walk, w = g.m === "walk";
+      if (!w) L.polyline([g.a, g.b], { color: "#fff", weight: 8, opacity: .9 }).addTo(map);
+      L.polyline([g.a, g.b], { color: k[1], weight: w ? 3 : 5, opacity: .95, dashArray: w ? "2 7" : null }).addTo(map);
+      if (g.k && STN[g.k]) L.circleMarker(g.b, { radius: 5, color: "#fff", weight: 2, fillColor: k[1], fillOpacity: 1 }).bindTooltip(STN[g.k][2]).addTo(map);
+      all.push(g.a, g.b);
+    });
+    return all;
+  }
+  function bindRouteMaps() {
+    app.querySelectorAll("details.route").forEach(function (dt) {
+      function init() {
+        var el = dt.querySelector(".rmap"); if (!el || el._m || !dt.open || !window.L) return;
+        var r = RMAP[el.getAttribute("data-rmap")]; if (!r) return;
+        try {
+          var m = baseMap(el); el._m = m;
+          var pts = drawSegs(m, legSegs(r.s, r.from)), a = ptOf(r.from), z = ptOf(r.s.p);
+          if (a) { L.circleMarker(a, { radius: 7, color: "#fff", weight: 3, fillColor: "#0e7a78", fillOpacity: 1 }).bindTooltip(P[r.from] ? P[r.from].ar : "").addTo(m); pts.push(a); }
+          if (z) { L.circleMarker(z, { radius: 8, color: "#fff", weight: 3, fillColor: "#d6202f", fillOpacity: 1 }).bindTooltip(P[r.s.p].ar).addTo(m); pts.push(z); }
+          if (pts.length) m.fitBounds(L.latLngBounds(pts).pad(0.25), { maxZoom: 16 });
+          setTimeout(function () { m.invalidateSize(); }, 60);
+        } catch (e) {}
+      }
+      dt.addEventListener("toggle", init); init();
+    });
+  }
   /* ---------- Google-Maps-style step list for a leg ---------- */
   var STEP = { walk: ["🚶", "#8a9a9c", "مشي"], tram: ["🚋", "#e07b00", "ترام"], red: ["🚇", "#d6202f", "المترو الأحمر"], green: ["🚇", "#16a04a", "المترو الأخضر"], bus: ["🚌", "#1e6fd9", "باص"], mono: ["🚝", "#7b4bb7", "مونوريل"], abra: ["⛵", "#8a5a2b", "عبرة"], taxi: ["🚕", "#d9a400", "تاكسي"] };
   function stepsHtml(s, fromKey, state) {
+    RMAP[s._i] = { s: s, from: fromKey };
     var st = s.steps, tot = st.reduce(function (a, x) { return a + (x[3] || 0); }, 0), a = fromKey && P[fromKey], b = P[s.p];
     var tm = st.some(function (x) { return x[0] === "taxi"; }) ? "driving" : st.every(function (x) { return x[0] === "walk"; }) ? "walking" : "transit";
     var url = "https://www.google.com/maps/dir/?api=1" + (a ? "&origin=" + a.lat + "," + a.lng : "") + "&destination=" + b.lat + "," + b.lng + "&travelmode=" + tm;
     var chain = st.map(function (x) { var k = STEP[x[0]] || STEP.walk; return x[0] === "walk" ? '<span class="rcw">🚶<i>' + (x[3] || "") + "</i></span>" : '<span class="rcm" style="background:' + k[1] + '">' + k[0] + "</span>"; }).join('<span class="rca">‹</span>');
     var rows = st.map(function (x, i) { var k = STEP[x[0]] || STEP.walk; return '<li class="rs-' + x[0] + '" style="--c:' + k[1] + '"><span class="rdot">' + k[0] + '</span><div><b>' + esc(x[1]) + "</b>" + (x[2] ? "<small>" + esc(x[2]) + "</small>" : "") + "</div><em>" + (x[3] ? x[3] + " د" : "") + "</em></li>"; }).join("");
     return '<details class="route"' + (state ? " open" : "") + '><summary><span class="rch">' + chain + '</span><span class="rtot">≈ ' + tot + ' د</span></summary>' +
-      '<ol class="rsteps"><li class="rs-from"><span class="rdot">●</span><div><b>' + esc(a ? a.ar : "أنت") + "</b></div><em>" + esc(s.t) + "</em></li>" + rows + '<li class="rs-to"><span class="rdot">📍</span><div><b>' + esc(b.ar) + "</b></div><em>≈ " + toT(toMin(s.t) + tot) + "</em></li></ol>" +
+      '<ol class="rsteps"><li class="rs-from"><span class="rdot">●</span><div><b>' + esc(a ? a.ar : "أنت") + "</b></div><em>" + esc(s.t) + "</em></li>" + rows + '<li class="rs-to"><span class="rdot">📍</span><div><b>' + esc(b.ar) + "</b></div><em dir=\"ltr\">" + toT(toMin(s.t) + tot) + "</em></li></ol>" +
+      '<div class="rmap" data-rmap="' + s._i + '"><div class="mapnote">الخريطة تحتاج إنترنت.</div></div>' +
       '<a class="btn sm ghost rmaps" href="' + url + '">🗺️ افتح نفس الطريق في Google Maps</a></details>';
   }
   /* ---------- "Go": compare every way, then open the right app ---------- */
@@ -513,6 +552,7 @@
   }
 
   function day(id, keepScroll) {
+    RMAP = {};
     var idx = D.findIndex(function (d) { return d.id === id; }); if (idx < 0) return home();
     var d = D[idx], tot = dayTotal(d), pr = progress(d);
     var visible = d.stops.filter(function (s) { return showB || s.tag !== "opt"; });
@@ -551,6 +591,7 @@
       var pl = P[s.p], ik = /^(ترام|مترو|تاكسي|العودة|مشي)/.test(s.title) ? null : pl.img, tag = TAGS[s.tag], done = isDone(d, s);
       var from = prevKey && LUNCH[prevKey] && !LUNCH[s.p] ? "office" : prevKey;
       var hour = parseInt(s.t, 10);
+      s._from = from;
       var leg = from && s.tag !== "opt" ? legOptions(from, s, hour) : (from && s.tag === "opt" ? legOptions(from, s, hour) : null);
       var state = s === curStop ? "now" : s === nextStop ? "next" : "";
       var et = endT(s);
@@ -584,11 +625,13 @@
       var p = P[k], ll = [p.lat, p.lng]; pts.push(ll); if (!BASE[k]) focus.push(ll);
       markers[k] = L.marker(ll, { icon: pinIcon(num[k], k === "hotel" ? "#c9963a" : color) }).addTo(map).bindPopup(popupPlace(k));
     });
-    if (pts.length > 1) L.polyline(pts, { color: color, weight: 3, opacity: .75, dashArray: "6 7" }).addTo(map);
+    if (pts.length > 1) L.polyline(pts, { color: color, weight: 2, opacity: .3, dashArray: "4 8" }).addTo(map);
+    visible.forEach(function (s) { if (s.steps && s._from && s.tag !== "opt") drawSegs(map, legSegs(s, s._from)); });
     var frame = focus.length >= 2 ? focus : pts;
     if (frame.length) map.fitBounds(L.latLngBounds(frame).pad(0.3), { maxZoom: 15 });
     document.getElementById("dloc").onclick = function () { locate(map); };
     bindExit(d);
+    bindRouteMaps();
     var cb = document.getElementById("showB");
     if (cb) cb.onchange = function () { showB = cb.checked; save("showB", showB ? "1" : "0"); day(id, true); };
     app.querySelectorAll("[data-jump]").forEach(function (b) {
