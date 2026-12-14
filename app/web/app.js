@@ -155,7 +155,7 @@
 
   /* ---------- route geometry: stations + coloured segments (schematic straight lines) ---------- */
   var RMAP = {};
-  var STN = { mctram: [25.0960, 55.1535, "محطة ترام Dubai Media City"], pjtram: [25.1011, 55.1586, "محطة ترام Palm Jumeirah"], sobha: [25.07994, 55.14754, "Sobha Realty (ترام + مترو)"], mmtram: [25.07588, 55.14167, "ترام Dubai Marina Mall"], moem: [25.1211, 55.2007, "مترو Mall of the Emirates"], moebus: [25.12017, 55.19963, "محطة باصات Mall of the Emirates"], imkt: [25.11477, 55.19089, "مترو InsuranceMarket"], burjm: [25.2549, 55.3045, "مترو BurJuman (تبديل)"], sdg: [25.25821, 55.29748, "مترو Sharaf DG"], ibnm: [25.0447, 55.1190, "مترو Ibn Battuta"], bdabra: [25.26469, 55.29304, "محطة عبرة بر دبي"] };
+  var STN = { mctram: [25.0960, 55.1535, "محطة ترام Dubai Media City"], pjtram: [25.1011, 55.1586, "محطة ترام Palm Jumeirah"], sobha: [25.07994, 55.14754, "Sobha Realty (ترام + مترو)"], mmtram: [25.07588, 55.14167, "ترام Dubai Marina Mall"], moem: [25.1211, 55.2007, "مترو Mall of the Emirates"], moebus: [25.12017, 55.19963, "محطة باصات Mall of the Emirates"], imkt: [25.11477, 55.19089, "مترو InsuranceMarket"], burjm: [25.2549, 55.3045, "مترو BurJuman (تبديل)"], sdg: [25.25821, 55.29748, "مترو Sharaf DG"], ibnm: [25.0447, 55.1190, "مترو Ibn Battuta"], bdabra: [25.26469, 55.29304, "محطة عبرة بر دبي"], gsm: [25.2722, 55.3018, "مترو Gold Souk"], unionm: [25.2662, 55.3130, "مترو Union (تبديل)"], rigga: [25.26335, 55.32389, "مترو Al Rigga"] };
   function ptOf(k) { if (STN[k]) return [STN[k][0], STN[k][1]]; var p = P[k]; return p ? [p.lat, p.lng] : null; }
   function legSegs(s, fromKey) {
     var cur = ptOf(fromKey), out = []; if (!cur || !s.steps) return out;
