@@ -348,6 +348,63 @@
     }
     if (false) d.stops.splice(start, 0, { _brk: true, _i: "h", t: toT(cfg.t + 5), t0: toT(cfg.t + 5), p: "hotel", title: "الفندق: دش وراحة", desc: "اترك أغراض العمل، دش وغيّر ملابسك، وارتح قليلاً. خذ الشاحن المتنقل والماء.", move: "مشي 5 د", dur: cfg.b + " د", cost: 0 });
   }
+  /* ---------- running late: shift one stop and the rest of the day ---------- */
+  var LATE = {}; try { LATE = JSON.parse(load("late") || "{}"); } catch (e) {}
+  function applyLate(d) {
+    d._late = null;
+    var c = LATE[d.id]; if (!c || !c.m) return;
+    var start = d.stops.findIndex(function (s) { return String(s._i) === String(c.i); }); if (start < 0) return;
+    d._late = { m: c.m, t: d.stops[start].t, title: d.stops[start].title };
+    var ev = d.stops.slice(start), anchor = null, lastEnd = 0;
+    for (var j = 1; j < ev.length; j++) if (ev[j].fix) { anchor = ev[j]; break; }
+    var am = anchor ? toMin(anchor.t) : 0;
+    ev.forEach(function (s) {
+      if (anchor && (s === anchor || toMin(s.t) >= am)) return;
+      var m = toMin(s.t) + c.m; s.t = toT(m);
+      if (s.tag !== "opt") lastEnd = Math.max(lastEnd, m + parseMin(s.dur));
+      if (s.last && m > toMin(s.last)) s._warn = "آخر دخول حوالي " + s.last + ": قد لا تلحق";
+    });
+    if (anchor) {
+      if (lastEnd > am) anchor._warn = "قد تتأخر عن حجزك " + anchor.t + ": اختصر المحطة التي قبله أو اتصل لتغيير الموعد";
+      else if (am - lastEnd >= 10) anchor._slack = am - lastEnd;
+    }
+  }
+  var _applyExit = applyExit;
+  applyExit = function (d) { _applyExit(d); applyLate(d); };
+  function dubaiNowMin() { var n = new Date(Date.now() + 4 * 36e5); return n.getUTCHours() * 60 + n.getUTCMinutes(); }
+  function lateSheet(d, s) {
+    var bg = sheet('<div class="sheet"><div class="bd" style="padding:18px 16px"><div class="lbl">⏱️ تأخرت؟</div><h2 style="font-size:19px;margin:4px 0 6px">' + esc(s.title) + ' <small dir="ltr" style="color:var(--muted);font-size:14px">' + s.t + "</small></h2>" +
+      '<p class="fine">اختر كم تأخرت عن الوقت المعروض: يتأخر هذا المشوار وكل ما بعده. الحجوزات الثابتة (احجز) لا تتحرك، وسأنبّهك إن كنت ستتأخر عنها.</p>' +
+      '<div class="lategrid">' + [10, 15, 20, 30, 45, 60].map(function (m) { return '<button data-lm="' + m + '">+' + m + " د</button>"; }).join("") +
+      '<button class="lnow" data-lm="now">🚶 أنا أنطلق الآن: ابدأ من هذه اللحظة</button></div>' +
+      (LATE[d.id] ? '<button class="btn ghost" style="width:100%;margin-bottom:8px" data-lm="0">↩️ رجوع إلى الوقت الأصلي</button>' : "") +
+      '<button class="btn ghost" style="width:100%" data-close>إغلاق</button></div></div>');
+    bg.querySelectorAll("[data-lm]").forEach(function (b) {
+      b.onclick = function () {
+        var v = b.getAttribute("data-lm"), old = LATE[d.id], cfg = null;
+        if (v === "0") cfg = null;
+        else {
+          var oldStart = old ? d.stops.findIndex(function (x) { return String(x._i) === String(old.i); }) : -1, here = d.stops.indexOf(s);
+          var keep = old && oldStart >= 0 && here >= oldStart ? old.m : 0;
+          delete LATE[d.id]; applyExit(d);
+          var base = toMin(s.t), m;
+          if (v === "now") { m = Math.round((dubaiNowMin() - base) / 5) * 5; if (m > 720) m -= 1440; if (m < -720) m += 1440; }
+          else m = keep + +v;
+          cfg = m ? { i: s._i, m: m } : null;
+        }
+        if (cfg) LATE[d.id] = cfg; else delete LATE[d.id];
+        save("late", JSON.stringify(LATE)); applyExit(d); buildFlow(); bg.remove(); day(d.id, true);
+        toast(cfg ? (cfg.m > 0 ? "تأخر البرنامج " + cfg.m + " د" : "تقدّم البرنامج " + (-cfg.m) + " د") : "رجع البرنامج الأصلي");
+      };
+    });
+  }
+  function bindLate(d) {
+    app.querySelectorAll("[data-late]").forEach(function (b) {
+      b.onclick = function () { var s = d.stops.filter(function (x) { return String(x._i) === b.getAttribute("data-late"); })[0]; if (s) lateSheet(d, s); };
+    });
+    var r = document.getElementById("lateReset");
+    if (r) r.onclick = function () { delete LATE[d.id]; save("late", JSON.stringify(LATE)); applyExit(d); buildFlow(); day(d.id, true); toast("رجع البرنامج الأصلي"); };
+  }
   applyNol(); D.forEach(applyExit); buildFlow();
   function dubaiDate(ts) { return new Date(ts + 4 * 36e5).toISOString().slice(0, 10); }
   function todayId() { var k = dubaiDate(Date.now()); var d = D.filter(function (x) { return x.date === k; })[0]; return d ? d.id : null; }
@@ -574,6 +631,7 @@
       '<div class="daysum"><div><span>مصروفك اليوم</span>' + money(tot, "lg") + '</div><div><span>المواصلات (الشركة)</span>' + money(transit) + "</div></div>" +
       '<div class="prog"><div class="bar"><div style="width:' + Math.round(pr.done / pr.all * 100) + '%"></div></div><span>' + pr.done + " من " + pr.all + " تم</span></div>" +
       '<div class="intro">' + esc(d.intro) + '<div class="ichips">' + (d.shop ? '<a href="#shop">🛍️ التسوق</a>' : "") + (FOODDAY[d.id] ? '<a href="#food-' + FOODDAY[d.id] + '">🍽️ أين آكل؟</a>' : "") + (d.id === "sat" || d.id === "fri" ? '<a href="#dutyfree">✈️ Duty Free</a>' : "") + '<a href="#map">🗺️ الخريطة</a></div></div>' +
+      (d._late ? '<div class="latebar">⏱️ <span>البرنامج ' + (d._late.m > 0 ? "مؤخَّر" : "مقدَّم") + ' <b>' + Math.abs(d._late.m) + ' د</b> ابتداءً من «' + esc(d._late.title) + '»</span><button id="lateReset">↩️ الأصلي</button></div>' : "") +
       (WORK[d.id] ? '<details class="fold"' + (EXIT[d.id] ? " open" : "") + '><summary>🕔 خرجت من العمل باكراً أو متأخراً؟</summary>' + exitBox(d) + "</details>" : "") +
       '<section class="agenda"><div class="agh"><b>جدول اليوم</b><span>اضغط على أي سطر للتفاصيل</span></div><ol>' +
       visible.map(function (s) {
@@ -606,6 +664,7 @@
         '<div class="tags">' + (s.cost > 0 ? money(s.cost) : '<span class="money free">مجاني / مشمول</span>') + (tag ? '<span class="chip ' + tag[1] + '">' + tag[0] + "</span>" : "") + (s.nol || (s.tag === "co" && /ترام|مترو/.test(s.move || "")) ? nolSw() : "") + "</div>" +
         '<div class="acts"><button class="btn sm donebtn' + (done ? " on" : "") + '" data-done="' + s._i + '">' + ICON.check + (done ? "تم" : "تم؟") + "</button>" +
         '<button class="btn sm gobtn" data-go="' + s.p + '" data-from="' + (from || "") + '" data-h="' + hour + '" data-mv="' + esc(s.move || "") + '" data-co="' + (s.tag === "co" ? 1 : "") + '">' + ICON.nav + "اذهب</button>" +
+        '<button class="btn sm ghost latebtn" data-late="' + s._i + '">⏱️ تأخرت</button>' +
         '<button class="btn sm ghost" data-place="' + s.p + '">' + ICON.info + "</button>" +
         '<button class="btn sm ghost" data-focus="' + s.p + '">' + ICON.pin + "</button></div>" +
         "</div></div></div></li>";
@@ -632,6 +691,7 @@
     document.getElementById("dloc").onclick = function () { locate(map); };
     bindExit(d);
     bindRouteMaps();
+    bindLate(d);
     var cb = document.getElementById("showB");
     if (cb) cb.onchange = function () { showB = cb.checked; save("showB", showB ? "1" : "0"); day(id, true); };
     app.querySelectorAll("[data-jump]").forEach(function (b) {
