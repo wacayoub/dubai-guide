@@ -66,7 +66,7 @@
   function creditOf(key) { var m = M[key]; return m && m.credit ? "صورة: " + m.credit : ""; }
   function personal(s) { return s.cost > 0 && s.tag !== "co" && s.tag !== "opt"; }
   function dayTotal(d) { return d.stops.reduce(function (a, s) { return a + (personal(s) ? s.cost : 0); }, 0); }
-  function mode(s) { return /تاكسي|سيارة/.test(s.move) ? "driving" : /ترام|مترو|مونوريل|عبرة/.test(s.move) ? "transit" : "walking"; }
+  function mode(s) { return /تاكسي|سيارة/.test(s.move) ? "driving" : /ترام|مترو|مونوريل|عبرة|باص/.test(s.move) ? "transit" : "walking"; }
   function dirUrl(lat, lng, m) { return "https://www.google.com/maps/dir/?api=1&destination=" + lat + "," + lng + "&travelmode=" + (m || "walking"); }
   function dirTo(key, m) { var p = P[key]; return dirUrl(p.lat, p.lng, m); }
   function searchUrl(lat, lng) { return "https://www.google.com/maps/search/?api=1&query=" + lat + "," + lng; }
@@ -153,6 +153,18 @@
       '<span class="lgs">' + (chips.filter(function (c) { return c.indexOf('lgo rec') > 0; })[0] || chips[0] || "") + '<em class="lgm">خيارات أخرى ‹</em></span></button>';
   }
 
+  /* ---------- Google-Maps-style step list for a leg ---------- */
+  var STEP = { walk: ["🚶", "#8a9a9c", "مشي"], tram: ["🚋", "#e07b00", "ترام"], red: ["🚇", "#d6202f", "المترو الأحمر"], green: ["🚇", "#16a04a", "المترو الأخضر"], bus: ["🚌", "#1e6fd9", "باص"], mono: ["🚝", "#7b4bb7", "مونوريل"], abra: ["⛵", "#8a5a2b", "عبرة"], taxi: ["🚕", "#d9a400", "تاكسي"] };
+  function stepsHtml(s, fromKey, state) {
+    var st = s.steps, tot = st.reduce(function (a, x) { return a + (x[3] || 0); }, 0), a = fromKey && P[fromKey], b = P[s.p];
+    var tm = st.some(function (x) { return x[0] === "taxi"; }) ? "driving" : st.every(function (x) { return x[0] === "walk"; }) ? "walking" : "transit";
+    var url = "https://www.google.com/maps/dir/?api=1" + (a ? "&origin=" + a.lat + "," + a.lng : "") + "&destination=" + b.lat + "," + b.lng + "&travelmode=" + tm;
+    var chain = st.map(function (x) { var k = STEP[x[0]] || STEP.walk; return x[0] === "walk" ? '<span class="rcw">🚶<i>' + (x[3] || "") + "</i></span>" : '<span class="rcm" style="background:' + k[1] + '">' + k[0] + "</span>"; }).join('<span class="rca">‹</span>');
+    var rows = st.map(function (x, i) { var k = STEP[x[0]] || STEP.walk; return '<li class="rs-' + x[0] + '" style="--c:' + k[1] + '"><span class="rdot">' + k[0] + '</span><div><b>' + esc(x[1]) + "</b>" + (x[2] ? "<small>" + esc(x[2]) + "</small>" : "") + "</div><em>" + (x[3] ? x[3] + " د" : "") + "</em></li>"; }).join("");
+    return '<details class="route"' + (state ? " open" : "") + '><summary><span class="rch">' + chain + '</span><span class="rtot">≈ ' + tot + ' د</span></summary>' +
+      '<ol class="rsteps"><li class="rs-from"><span class="rdot">●</span><div><b>' + esc(a ? a.ar : "أنت") + "</b></div><em>" + esc(s.t) + "</em></li>" + rows + '<li class="rs-to"><span class="rdot">📍</span><div><b>' + esc(b.ar) + "</b></div><em>≈ " + toT(toMin(s.t) + tot) + "</em></li></ol>" +
+      '<a class="btn sm ghost rmaps" href="' + url + '">🗺️ افتح نفس الطريق في Google Maps</a></details>';
+  }
   /* ---------- "Go": compare every way, then open the right app ---------- */
   var APPS_GO = {
     maps: { n: "Google Maps", pkg: "com.google.android.apps.maps" },
@@ -280,12 +292,13 @@
     d.stops.forEach(function (s) { s.t = s.t0; s._warn = null; s._slack = 0; });
     d._delta = 0;
     var cfg = EXIT[d.id]; if (!cfg || !WORK[d.id]) return;
-    var start = d.stops.findIndex(function (s) { return s.t0 === "18:05"; }); if (start < 0) return;
-    var delta = cfg.t - 1080 + (cfg.b ? 5 + cfg.b : 0); d._delta = delta;
+    var start = d.stops.findIndex(function (s) { return s.t0 === "17:00" && s.p === "hotel"; }); if (start < 0) return;
+    var base = cfg.t - 1020, delta = base + (cfg.b ? cfg.b - 60 : 0); d._delta = delta;
+    if (cfg.b) d.stops[start].dur = cfg.b + " د";
     var ev = d.stops.slice(start), anchor = ev.filter(function (s) { return s.fix; })[0] || null, lastEnd = 0;
     ev.forEach(function (s) {
       if (anchor && (s === anchor || toMin(s.t0) >= toMin(anchor.t0))) return;
-      var m = toMin(s.t0) + delta; s.t = toT(m);
+      var m = toMin(s.t0) + (s === ev[0] ? base : delta); s.t = toT(m);
       if (s.tag !== "opt") lastEnd = Math.max(lastEnd, m + parseMin(s.dur));
       if (s.last && m > toMin(s.last)) s._warn = "آخر دخول حوالي " + s.last + ": قد لا تلحق";
     });
@@ -294,7 +307,7 @@
       if (lastEnd > am) anchor._warn = "قد تتأخر عن حجزك " + anchor.t0 + ": اختصر المحطات قبله أو غيّر الحجز";
       else if (am - lastEnd >= 10) anchor._slack = am - lastEnd;
     }
-    if (cfg.b) d.stops.splice(start, 0, { _brk: true, _i: "h", t: toT(cfg.t + 5), t0: toT(cfg.t + 5), p: "hotel", title: "الفندق: دش وراحة", desc: "اترك أغراض العمل، دش وغيّر ملابسك، وارتح قليلاً. خذ الشاحن المتنقل والماء.", move: "مشي 5 د", dur: cfg.b + " د", cost: 0 });
+    if (false) d.stops.splice(start, 0, { _brk: true, _i: "h", t: toT(cfg.t + 5), t0: toT(cfg.t + 5), p: "hotel", title: "الفندق: دش وراحة", desc: "اترك أغراض العمل، دش وغيّر ملابسك، وارتح قليلاً. خذ الشاحن المتنقل والماء.", move: "مشي 5 د", dur: cfg.b + " د", cost: 0 });
   }
   applyNol(); D.forEach(applyExit); buildFlow();
   function dubaiDate(ts) { return new Date(ts + 4 * 36e5).toISOString().slice(0, 10); }
@@ -543,7 +556,7 @@
       var et = endT(s);
       h += '<li class="stop' + (done ? " done" : "") + (s.tag === "opt" ? " optional" : "") + '" id="st-' + s._i + '">' +
         '<div class="tm"><b>' + s.t + "</b>" + (et ? '<small class="te">' + et + "</small>" : "") + '<i class="dot ' + state + '"></i></div><div class="col">' +
-        legHtml(leg, s) +
+        (s.steps ? stepsHtml(s, from, state) : legHtml(leg, s)) +
         '<div class="sc' + (state ? " " + state : "") + '">' +
         (imgOf(ik) ? '<div class="ph">' + photo(ik) + '<span class="num-b">' + num[s.p] + "</span>" + (state === "now" ? '<span class="st">الآن</span>' : state === "next" ? '<span class="st nx">التالي</span>' : "") + "</div>" : "") +
         '<div class="bd"><div class="when" dir="ltr">' + s.t + (et ? " → " + et : "") + (s.dur && s.dur !== "—" ? '<span>' + esc(s.dur) + "</span>" : "") + "</div>" +
@@ -591,10 +604,10 @@
 
   function exitBox(d) {
     if (!WORK[d.id]) return "";
-    var cfg = EXIT[d.id], t = cfg ? toT(cfg.t) : "18:00", b = cfg ? cfg.b : 0;
-    var first = d.stops.filter(function (s) { return s.t0 === "18:05"; })[0];
+    var cfg = EXIT[d.id], t = cfg ? toT(cfg.t) : "17:00", b = cfg ? cfg.b : 0;
+    var first = d.stops.filter(function (s) { return s.t0 === "18:00"; })[0];
     var warns = d.stops.filter(function (s) { return s._warn && s.tag !== "opt"; }).length;
-    var sum = cfg ? "المساء يبدأ <b dir=\"ltr\">" + (b ? toT(cfg.t + 5) : first ? first.t : "") + "</b> بدل 18:05" + (b ? " (مع " + b + " د في الفندق)" : "") + (warns ? ' · <span class="bad">' + warns + " تنبيه</span>" : "") : "الافتراضي: الخروج 18:00. غيّره إن خرجت باكراً أو متأخراً.";
+    var sum = cfg ? "المساء يبدأ <b dir=\"ltr\">" + (b ? toT(cfg.t + 5) : first ? first.t : "") + "</b> بدل 18:00" + (b ? " (راحة " + b + " د في الفندق)" : "") + (warns ? ' · <span class="bad">' + warns + " تنبيه</span>" : "") : "الافتراضي: الخروج من العمل 17:00، راحة ساعة في الفندق، والانطلاق 18:00. غيّره إن خرجت باكراً أو متأخراً.";
     return '<div class="exitbox"><div class="exh"><b>🕔 خروجي من العمل</b>' + (cfg ? '<span class="chip t-co">البرنامج معدّل</span>' : "") + "</div>" +
       '<div class="exrow"><input type="time" id="exT" value="' + t + '" step="300"><button class="btn sm ghost" id="exNow">خرجت الآن</button></div>' +
       '<div class="exrow"><label class="exck"><input type="checkbox" id="exH"' + (b ? " checked" : "") + '> أمرّ على الفندق (دش / راحة)</label><select id="exB">' + [20, 30, 45, 60, 90].map(function (m) { return '<option value="' + m + '"' + ((b || 45) === m ? " selected" : "") + ">" + m + " د</option>"; }).join("") + "</select></div>" +
