@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop'
 # Version: bump both for every release. versionCode must always grow, and the
 # GitHub release tag must be "v" + versionName so the app can see the update.
-$verCode = 82
-$verName = '15.4'
+$verCode = 83
+$verName = '15.5'
 
 $root = $PSScriptRoot
 Set-Location $root
@@ -59,3 +59,4 @@ if ($LASTEXITCODE) { throw 'apksigner failed' }
 & "$bt\apksigner.bat" verify $apk
 if ($LASTEXITCODE) { throw 'verify failed' }
 Get-Item $apk | Select-Object Name, Length
+
