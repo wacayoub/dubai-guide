@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البرنامج النهائي — دبي</title>
+<meta name="claude:search" content="برنامج رحلة عمل إلى دبي من الأحد إلى السبت، يوماً بيوم مع المواعيد والتكلفة بالدرهم الإماراتي والمغربي. شريط أسبوع يبيّن مصروف كل يوم، وقائمة الحجوزات المطلوبة، ويُبرز المحطة الحالية حسب توقيت دبي. يشبه جدول رحلة أو مسار سفر مطبوع.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1416);--ink:light-dark(#15191c,#eef0ef);--mut:light-dark(#5b6469,#a3acb0);--sand:light-dark(#ecdcb8,#3a3122);--sea:light-dark(#0e5a73,#5fb3cf);--red:light-dark(#c8102e,#ff5a6e);--line:light-dark(#e4e0d6,#263034);--card:light-dark(#faf7f0,#161d20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--sand);padding:28px 0 22px}
+h1{font-size:clamp(32px,6vw,50px);font-weight:800}
+.lead{margin:8px 0 18px;color:var(--ink);max-width:62ch}
+.tot{display:flex;flex-wrap:wrap;gap:10px 26px;margin-bottom:18px}
+.tot div{display:flex;flex-direction:column}
+.tot b{font:800 clamp(24px,4vw,34px)/1.1 "Noto Kufi Arabic",sans-serif}
+.tot span{font-size:14px;color:var(--mut)}
+.tot .ok b{color:var(--sea)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:150px}
+.week a{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-decoration:none;color:var(--ink);text-align:center}
+.week i{display:block;background:var(--sea);border-radius:6px 6px 0 0;min-height:4px}
+.week a.today i{background:var(--red)}
+.week small{font-size:13px;margin-top:4px}
+.week em{font-style:normal;font-size:13px;font-weight:600}
+.lim{font-size:13px;color:var(--mut);margin-top:6px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav a{flex:none;padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a.today{background:var(--red);color:#fff}
+section{padding:26px 0;border-bottom:1px solid var(--line)}
+.dh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-bottom:12px}
+h2{font-size:clamp(24px,4vw,32px)}
+.dh p{margin:2px 0 0;color:var(--mut)}
+.dc{font-weight:600;font-size:17px}
+.dc span{color:var(--mut);font-weight:400;font-size:14px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:4px 12px;padding:10px 12px;border-radius:10px;align-items:baseline}
+li:nth-child(odd){background:var(--card)}
+li time{font-weight:600;direction:ltr;text-align:start;font-variant-numeric:tabular-nums}
+li .t small{display:block;color:var(--mut);font-size:13px}
+li .m{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+li .m small{display:block;color:var(--mut);font-size:13px}
+li.now{outline:2px solid var(--red);background:light-dark(#fff1f3,#2a1418)}
+li.past{opacity:.55}
+.tg{display:inline-block;font-size:13px;padding:0 8px;border-radius:999px;margin-inline-start:6px;border:1px solid var(--line);color:var(--mut)}
+.tg.fix{background:var(--red);border-color:var(--red);color:#fff}
+.tg.co{color:var(--sea);border-color:var(--sea)}
+.bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.bk div{background:var(--card);border-radius:12px;padding:12px 14px;border-inline-start:4px solid var(--red)}
+.bk b{display:block}.bk span{color:var(--mut);font-size:14px}
+.note{color:var(--mut);font-size:14px;max-width:70ch}
+footer{padding:22px 0 40px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>برنامجك النهائي في دبي</h1>
+<p class="lead">من الأحد 13 إلى السبت 19 ديسمبر. كل يوم في منطقة واحدة. الفندق وتاكسي المطار والمترو من الاثنين إلى الجمعة على الشركة، والتاكسي مقسوم مع زميلك.</p>
+<div class="tot">
+<div><b id="tA"></b><span id="tM"></span></div>
+<div><span>المصروف المتاح (620 USD بسعر 3.65)</span><b>2,262 AED</b></div>
+<div class="ok"><span>يبقى للتسوق والهدايا</span><b id="tR"></b></div>
+</div>
+<div class="week" id="wk"></div>
+<p class="lim">طول العمود = مصروفك في ذلك اليوم بالدرهم الإماراتي. المصروف اليومي 237 AED.</p>
+</div></header>
+<nav><div class="w" id="nv"></div></nav>
+<main class="w" id="days"></main>
+<section><div class="w">
+<div class="dh"><h2>احجز بنفسك</h2></div>
+<div class="bk" id="bk"></div>
+<p class="note">الأسعار المعلّمة «تقدير» أو «تحقق» غير مؤكدة: جدول قطار الاتحاد يوم الجمعة من مصادر غير رسمية، وسعر تاكسي الجامع إلى المحطة تقدير. 1 AED ≈ 2.75 MAD.</p>
+</div></section>
+<footer><div class="w">مأخوذ من تطبيق «دليل دبي» v15.1.</div></footer>
+<script>
+{
+const D=__DATA__;
+const R=2.75,fmt=n=>Math.round(n).toLocaleString('en-US');
+const TG={co:['على الشركة','co'],est:['تقدير',''],ver:['تحقق',''],off:['رسمي','']};
+const now=new Date(Date.now()+4*3600e3),today=now.toISOString().slice(0,10),hm=now.toISOString().slice(11,16);
+const tot=D.reduce((a,d)=>a+d.c,0),max=Math.max(...D.map(d=>d.c));
+document.getElementById('tA').textContent=fmt(tot)+' AED';
+document.getElementById('tM').textContent='مصروف الأسبوع ≈ '+fmt(tot*R)+' MAD ≈ '+fmt(tot/3.65)+' USD';
+document.getElementById('tR').textContent=fmt(2262-tot)+' AED ≈ '+fmt((2262-tot)*R)+' MAD';
+document.getElementById('wk').innerHTML=D.map(d=>`<a href="#${d.id}" class="${d.date===today?'today':''}"><em>${fmt(d.c)}</em><i style="height:${Math.max(3,d.c/max*100)}%"></i><small>${d.l}</small></a>`).join('');
+document.getElementById('nv').innerHTML=D.map(d=>`<a href="#${d.id}" class="${d.date===today?'today':''}">${d.l} ${d.dm.split(' ')[0]}</a>`).join('');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('days').innerHTML=D.map(d=>{
+  const isT=d.date===today;let cur=-1;
+  if(isT)d.s.forEach((s,i)=>{if(s[0]<=hm)cur=i});
+  return `<section id="${d.id}"><div class="dh"><div><h2>${d.l} ${esc(d.dm)}</h2><p>${esc(d.ti)}</p></div><div class="dc">${fmt(d.c)} AED <span>≈ ${fmt(d.c*R)} MAD</span></div></div><ol>`+
+  d.s.map((s,i)=>{const [t,ti,du,c,tg,fx]=s,g=TG[tg];
+    return `<li class="${isT&&i===cur?'now':isT&&i<cur?'past':''}"><time>${t}</time><div class="t">${esc(ti)}${fx?'<span class="tg fix">احجز</span>':''}${g?`<span class="tg ${g[1]}">${g[0]}</span>`:''}${du&&du!=='—'?`<small>${esc(du)}</small>`:''}</div><div class="m">${c?fmt(c)+' AED<small>≈ '+fmt(c*R)+' MAD</small>':'—'}</div></li>`}).join('')+'</ol></section>'}).join('');
+const B=[];D.forEach(d=>d.s.forEach(s=>{if(s[5])B.push([s[1],d.l+' '+s[0]])}));
+B.push(['شوكولاتة FIX (اطلبها)','الخميس 14:00']);
+document.getElementById('bk').innerHTML=B.filter((b,i,a)=>a.findIndex(x=>x[0]===b[0])===i).map(b=>`<div><b>${esc(b[0])}</b><span>${esc(b[1])}</span></div>`).join('');
+}
+</script>
+</body>
+</html>

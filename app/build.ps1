@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop'
 # Version: bump both for every release. versionCode must always grow, and the
 # GitHub release tag must be "v" + versionName so the app can see the update.
-$verCode = 79
-$verName = '15.1'
+$verCode = 80
+$verName = '15.2'
 
 $root = $PSScriptRoot
 Set-Location $root
